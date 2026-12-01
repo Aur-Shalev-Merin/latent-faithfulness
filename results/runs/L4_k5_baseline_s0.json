@@ -1,0 +1,123 @@
+{
+ "name": "L4_k5_baseline_s0",
+ "config": {
+  "L": 4,
+  "kstar": 5,
+  "cond": "baseline",
+  "seed": 0,
+  "N": 10,
+  "d": 64,
+  "heads": 4,
+  "ff_mult": 4,
+  "dropout": 0.0,
+  "lr": 0.001,
+  "wd": 0.01,
+  "clip": 1.0,
+  "batch": 128,
+  "advance_at": 0.95,
+  "check_every": 250,
+  "check_n": 500,
+  "max_stage_steps": 5000,
+  "max_steps": 20000,
+  "extra_thoughts": 0
+ },
+ "env": {
+  "torch": "2.15.0+cu132",
+  "python": "3.13.18",
+  "device": "cpu",
+  "threads": 1,
+  "host": "vm"
+ },
+ "steps": 9250,
+ "reached_final_stage": true,
+ "curriculum_log": [
+  {
+   "stage_kmax": 1,
+   "steps": 500,
+   "stage_steps": 500,
+   "mastered": true,
+   "last_check_acc": 1.0,
+   "acc": {
+    "1": 1.0,
+    "2": 0.193,
+    "3": 0.347,
+    "4": 0.336,
+    "5": 0.464
+   },
+   "sec": 22.7
+  },
+  {
+   "stage_kmax": 2,
+   "steps": 750,
+   "stage_steps": 250,
+   "mastered": true,
+   "last_check_acc": 1.0,
+   "acc": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 0.251,
+    "4": 0.465,
+    "5": 0.38
+   },
+   "sec": 34.1
+  },
+  {
+   "stage_kmax": 3,
+   "steps": 1250,
+   "stage_steps": 500,
+   "mastered": true,
+   "last_check_acc": 0.998,
+   "acc": {
+    "1": 1.0,
+    "2": 0.982,
+    "3": 0.999,
+    "4": 0.35,
+    "5": 0.544
+   },
+   "sec": 56.7
+  },
+  {
+   "stage_kmax": 4,
+   "steps": 4250,
+   "stage_steps": 3000,
+   "mastered": true,
+   "last_check_acc": 0.96,
+   "acc": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 1.0,
+    "4": 0.947,
+    "5": 0.465
+   },
+   "sec": 187.1
+  },
+  {
+   "stage_kmax": 5,
+   "steps": 9250,
+   "stage_steps": 5000,
+   "mastered": false,
+   "last_check_acc": 0.912,
+   "acc": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 1.0,
+    "4": 0.982,
+    "5": 0.902
+   },
+   "sec": 388.8
+  }
+ ],
+ "wallclock_train_s": 388.8,
+ "acc_at_kstar": 0.89175,
+ "n_eval": 4000,
+ "converged": false,
+ "chance_at_kstar": 0.4964500069618225,
+ "acc_by_k": {
+  "1": 1.0,
+  "2": 1.0,
+  "3": 1.0,
+  "4": 0.985,
+  "5": 0.8885
+ },
+ "wallclock_s": 392.2
+}

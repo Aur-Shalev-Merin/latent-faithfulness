@@ -1,0 +1,2 @@
+  [baseline L=1 k*=1 s2] stage 1 done at step 5000 (mastered=False): {1: 0.259} (42s)
+RESULT L1_k1_baseline_s2: acc=0.263 chance=0.274 converged=False steps=5000 43s

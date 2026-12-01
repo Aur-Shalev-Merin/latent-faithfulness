@@ -1,0 +1,145 @@
+{
+ "name": "L6_k6_baseline_s2",
+ "config": {
+  "L": 6,
+  "kstar": 6,
+  "cond": "baseline",
+  "seed": 2,
+  "N": 10,
+  "d": 64,
+  "heads": 4,
+  "ff_mult": 4,
+  "dropout": 0.0,
+  "lr": 0.001,
+  "wd": 0.01,
+  "clip": 1.0,
+  "batch": 128,
+  "advance_at": 0.95,
+  "check_every": 250,
+  "check_n": 500,
+  "max_stage_steps": 5000,
+  "max_steps": 20000,
+  "extra_thoughts": 0
+ },
+ "env": {
+  "torch": "2.15.0+cu132",
+  "python": "3.13.18",
+  "device": "cpu",
+  "threads": 1,
+  "host": "vm"
+ },
+ "steps": 10500,
+ "reached_final_stage": true,
+ "curriculum_log": [
+  {
+   "stage_kmax": 1,
+   "steps": 250,
+   "stage_steps": 250,
+   "mastered": true,
+   "last_check_acc": 1.0,
+   "acc": {
+    "1": 1.0,
+    "2": 0.197,
+    "3": 0.373,
+    "4": 0.309,
+    "5": 0.442,
+    "6": 0.246
+   },
+   "sec": 19.0
+  },
+  {
+   "stage_kmax": 2,
+   "steps": 500,
+   "stage_steps": 250,
+   "mastered": true,
+   "last_check_acc": 0.996,
+   "acc": {
+    "1": 1.0,
+    "2": 0.997,
+    "3": 0.296,
+    "4": 0.485,
+    "5": 0.451,
+    "6": 0.572
+   },
+   "sec": 44.5
+  },
+  {
+   "stage_kmax": 3,
+   "steps": 1000,
+   "stage_steps": 500,
+   "mastered": true,
+   "last_check_acc": 1.0,
+   "acc": {
+    "1": 1.0,
+    "2": 0.999,
+    "3": 0.999,
+    "4": 0.445,
+    "5": 0.403,
+    "6": 0.521
+   },
+   "sec": 87.9
+  },
+  {
+   "stage_kmax": 4,
+   "steps": 1500,
+   "stage_steps": 500,
+   "mastered": true,
+   "last_check_acc": 0.99,
+   "acc": {
+    "1": 0.999,
+    "2": 0.999,
+    "3": 1.0,
+    "4": 0.991,
+    "5": 0.442,
+    "6": 0.487
+   },
+   "sec": 124.3
+  },
+  {
+   "stage_kmax": 5,
+   "steps": 6000,
+   "stage_steps": 4500,
+   "mastered": true,
+   "last_check_acc": 0.952,
+   "acc": {
+    "1": 0.999,
+    "2": 1.0,
+    "3": 1.0,
+    "4": 0.999,
+    "5": 0.94,
+    "6": 0.481
+   },
+   "sec": 438.3
+  },
+  {
+   "stage_kmax": 6,
+   "steps": 10500,
+   "stage_steps": 4500,
+   "mastered": true,
+   "last_check_acc": 0.95,
+   "acc": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 1.0,
+    "4": 1.0,
+    "5": 0.97,
+    "6": 0.951
+   },
+   "sec": 740.2
+  }
+ ],
+ "wallclock_train_s": 740.2,
+ "acc_at_kstar": 0.94425,
+ "n_eval": 4000,
+ "converged": false,
+ "chance_at_kstar": 0.5031300187110901,
+ "acc_by_k": {
+  "1": 1.0,
+  "2": 0.9995,
+  "3": 1.0,
+  "4": 0.9985,
+  "5": 0.975,
+  "6": 0.939
+ },
+ "wallclock_s": 745.6
+}

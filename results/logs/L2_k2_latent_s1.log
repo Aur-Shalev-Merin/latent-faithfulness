@@ -1,0 +1,3 @@
+  [latent L=2 k*=2 s1] stage 1 done at step 500 (mastered=True): {1: 1.0, 2: 0.262} (12s)
+  [latent L=2 k*=2 s1] stage 2 done at step 1000 (mastered=True): {1: 1.0, 2: 1.0} (25s)
+RESULT L2_k2_latent_s1: acc=1.000 chance=0.368 converged=True steps=1000 41s ISR_first=0.098 ISR_mean=0.542

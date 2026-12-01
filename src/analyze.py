@@ -74,6 +74,11 @@ def load_runs(run_dir):
                 row[f"probe_t{j}_hop0"] = r["probe"][j - 1][0]
                 row[f"probe_t{j}_hopk"] = r["probe"][j - 1][k]
             row["isr_first_both_correct"] = r["isr_detail"]["1"]["isr_both_clean_correct"]
+            isrs = [r["isr"][str(j)] for j in range(1, k + 1)]
+            row["isr_max"] = max(isrs)
+            row["n_load_bearing"] = int(sum(v > 0.5 for v in isrs))
+            row["first_load_bearing_j"] = next((j for j, v in enumerate(isrs, 1) if v > 0.5), 0)
+            row["probe_t1_hop1"] = r["probe"][0][1]
             row["identity_patch_maxdiff"] = r["identity_patch"]["maxdiff"]
             att = r["attn_to_x"]
             nl = len(att)
@@ -426,10 +431,10 @@ def fig4(cells, raw, dstar, out):
     return picks
 
 
-def fig5(lat, out):
-    fig, axes = plt.subplots(1, 2, figsize=(10, 3.8), sharey=True)
-    specs = [("attn_x_EOT_max_layers", "attention EOT → x (max over layers, mean over heads)"),
-             ("attn_x_later_thoughts_max_layers", "attention t_1..t_{k*−1} → x\n(positions computing thoughts 2..k*; max over layers)")]
+def fig5(lat, raw, out):
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4.2), sharey=True)
+    specs = [("attn_x_EOT_max_layers", "(a) attention EOT → x\n(max over layers, mean over heads)"),
+             ("attn_x_later_thoughts_max_layers", "(b) attention t_1..t_{k*−1} → x, averaged\n(positions computing thoughts 2..k*; max over layers)")]
     for ax, (col, xl) in zip(axes, specs):
         if lat.empty or col not in lat:
             continue
@@ -437,15 +442,139 @@ def fig5(lat, out):
         for grp, colr, lab, mk in [(s[s.gap <= 0], ORANGE, "gap ≤ 0", "s"), (s[s.gap >= 1], BLUE, "gap ≥ 1", "o")]:
             ax.scatter(grp[col], grp.isr_first, s=30, color=colr, marker=mk, edgecolor=SURFACE, linewidth=1, label=lab)
         ax.set_xlabel(xl)
-        ax.grid(color=GRID, linewidth=0.6)
-        ax.set_axisbelow(True)
-    axes[0].set_ylabel("ISR_first")
+    axes[0].set_ylabel("ISR_first (one point per run)")
     axes[0].legend(frameon=False, fontsize=8)
+    # (c) per thought: ISR_j vs attention from the position that consumes thought j (holds t_j, computes t_{j+1})
+    xs, ys, gs = [], [], []
+    names = set(lat.name) if not lat.empty else set()
+    for r in raw.values():
+        if r["name"] not in names:
+            continue
+        k = r["config"]["kstar"]
+        att = r["attn_to_x"]
+        nl = len(att)
+        g = int(lat[lat.name == r["name"]].gap.iloc[0])
+        for j in range(1, k):
+            xs.append(max(att[str(l)][f"t{j}"] for l in range(1, nl + 1)))
+            ys.append(r["isr"][str(j)])
+            gs.append(g)
+    xs, ys, gs = np.array(xs), np.array(ys), np.array(gs)
+    ax = axes[2]
+    if len(xs):
+        for m, colr, lab, mk in [(gs <= 0, ORANGE, "gap ≤ 0", "s"), (gs >= 1, BLUE, "gap ≥ 1", "o")]:
+            ax.scatter(xs[m], ys[m], s=22, color=colr, marker=mk, edgecolor=SURFACE, linewidth=0.8, label=lab)
+        r_ = np.corrcoef(xs, ys)[0, 1]
+        ax.text(0.98, 0.5, f"Pearson r = {r_:.2f}\nn = {len(xs)} (run, j < k*) pairs", transform=ax.transAxes,
+                ha="right", va="center", fontsize=8, color=INK2)
+    ax.set_xlabel("(c) per thought j: attention from the position\nholding t_j (which computes t_{j+1}) → x, max over layers")
+    ax.set_title("ISR_j on the y-axis", loc="left", fontsize=8.5, fontweight="normal", color=INK2)
+    for a_ in axes:
+        a_.grid(color=GRID, linewidth=0.6)
+        a_.set_axisbelow(True)
     fig.suptitle("Attention to the start token x vs. interchange success (converged runs in eligible cells)",
                  x=0.01, ha="left", fontweight="bold", fontsize=10)
     fig.tight_layout()
     fig.savefig(os.path.join(out, "fig5_attn_vs_isr.png"))
     plt.close(fig)
+    return {"per_thought_pearson_r": float(np.corrcoef(xs, ys)[0, 1]) if len(xs) > 2 else None, "n_pairs": int(len(xs))}
+
+
+
+# ------------------------------------------------------------------ exploratory (not preregistered)
+def exploratory(df, cells, dstar, figdir):
+    out = {}
+    lat = df[df.cond == "latent"].copy()
+    lat["gap"] = lat.kstar - lat.L.map(dstar)
+    conv = lat[lat.converged]
+    # bimodality of ISR_first across converged runs
+    v = conv.isr_first
+    out["isr_first_run_distribution"] = {"n": int(len(v)), "lt_0.1": int((v < 0.1).sum()), "gt_0.9": int((v > 0.9).sum()),
+                                         "between": int(((v >= 0.1) & (v <= 0.9)).sum())}
+    # decisions re-run with alternative D* definitions
+    base = df[df.cond == "baseline"].groupby(["L", "kstar"]).acc
+    alts = {"prereg(mean>=0.95)": dstar}
+    for name, agg, thr in [("mean>=0.90", "mean", 0.90), ("median>=0.95", "median", 0.95), ("min>=0.95", "min", 0.95),
+                           ("mean>=0.94", "mean", 0.94)]:
+        t = getattr(base, agg)().reset_index()
+        alts[name] = {L: int(max(t[(t.L == L) & (t.acc >= thr)].kstar, default=0)) for L in LAYERS}
+    sens = {}
+    for name, ds in alts.items():
+        c = cells.copy()
+        c["gap"] = c.kstar - c.L.map(ds)
+        d = decide(c)
+        sens[name] = {"Dstar": ds, **{k: (d[k]["status"], d[k].get("n_meeting"), d[k].get("n_cells")) for k in ("P1", "P2", "F1", "F2")}}
+    out["Dstar_sensitivity"] = sens
+    # per-thought view: does *any* thought carry the chain? (ISR_max)
+    rows = []
+    for (L, k), g in conv.groupby(["L", "kstar"]):
+        if len(g) < 2:
+            continue
+        rows.append({"L": L, "kstar": k, "gap": k - dstar[L], "isr_max_cell": g.isr_max.mean(),
+                     "frac_runs_any_load_bearing": float((g.isr_max > 0.7).mean()),
+                     "n_load_bearing_mean": g.n_load_bearing.mean()})
+    pm = pd.DataFrame(rows)
+    if not pm.empty:
+        lo, hi = pm[pm.gap <= 0], pm[pm.gap >= 1]
+        out["isr_max_rules"] = {
+            "gap<=0: cells with ISR_max<0.3": f"{int((lo.isr_max_cell < 0.3).sum())}/{len(lo)}",
+            "gap<=0: cells with ISR_max>0.7": f"{int((lo.isr_max_cell > 0.7).sum())}/{len(lo)}",
+            "gap>=1: cells with ISR_max>0.7": f"{int((hi.isr_max_cell > 0.7).sum())}/{len(hi)}",
+            "gap>=1: cells with ISR_max<0.3": f"{int((hi.isr_max_cell < 0.3).sum())}/{len(hi)}",
+            "runs gap>=1 with ISR_max>0.7": f"{int((conv[conv.gap >= 1].isr_max > 0.7).sum())}/{int((conv.gap >= 1).sum())}",
+            "runs gap<=0 with ISR_max>0.7": f"{int((conv[conv.gap <= 0].isr_max > 0.7).sum())}/{int((conv.gap <= 0).sum())}",
+        }
+        out["isr_max_by_gap"] = {int(g): {"runs": int(len(s)), "mean_isr_max": float(s.isr_max.mean()),
+                                          "frac_isr_max>0.7": float((s.isr_max > 0.7).mean()),
+                                          "mean_isr_first": float(s.isr_first.mean()),
+                                          "mean_n_load_bearing": float(s.n_load_bearing.mean())}
+                                 for g, s in conv.groupby("gap")}
+        pm.to_csv(os.path.join(os.path.dirname(figdir), "exploratory_isr_max_cells.csv"), index=False)
+    # probe vs ISR for thought 1
+    out["probe_vs_isr_thought1"] = {
+        "runs_probe_f1_gt_0.8_and_isr1_lt_0.1": int(((conv.probe_t1_hop1 > 0.8) & (conv.isr_first < 0.1)).sum()),
+        "runs_probe_f1_gt_0.8": int((conv.probe_t1_hop1 > 0.8).sum()), "n": int(len(conv))}
+    # seed effect
+    out["isr_first_by_seed"] = {int(sd): float(g.isr_first.mean()) for sd, g in conv.groupby("seed")}
+    out["isr_first_by_seed_gap_ge1"] = {int(sd): float(g.isr_first.mean()) for sd, g in conv[conv.gap >= 1].groupby("seed")}
+
+    # fig 6: ISR_first vs ISR_max against gap
+    fig, axes = plt.subplots(1, 2, figsize=(11, 3.8), sharey=True)
+    rng = np.random.default_rng(2)
+    elig = cells[cells.eligible == True][["L", "kstar"]]  # noqa: E712
+    cc = conv.merge(elig, on=["L", "kstar"])
+    for ax, col, title in [(axes[0], "isr_first", "ISR at thought 1 (preregistered)"),
+                           (axes[1], "isr_max", "max over thoughts j of ISR_j (exploratory)")]:
+        for L in LAYERS:
+            s_ = cc[cc.L == L]
+            if s_.empty:
+                continue
+            ax.scatter(s_.gap + rng.uniform(-0.18, 0.18, len(s_)), s_[col], s=30, marker=L_MARKERS[L], color=L_COLORS[L],
+                       edgecolor=SURFACE, linewidth=1, label=f"L = {L}")
+        ax.axvline(0.5, color=ORANGE, linewidth=1.5, zorder=0)
+        for t in (THR_LO, THR_HI):
+            ax.axhline(t, color=GRID, linewidth=1, zorder=0)
+        ax.set_title(title, loc="left")
+        ax.set_xlabel("gap = k* − D*(L)")
+        ax.set_ylim(-0.04, 1.06)
+    axes[0].set_ylabel("ISR (one point per converged run)")
+    axes[1].legend(frameon=False, fontsize=8, loc="center left", bbox_to_anchor=(1.0, 0.5))
+    fig.suptitle("Exploratory: the first thought vs. the most load-bearing thought", x=0.01, ha="left",
+                 fontweight="bold", fontsize=10)
+    fig.tight_layout()
+    fig.savefig(os.path.join(figdir, "fig6_exploratory_isr_max_vs_gap.png"))
+    plt.close(fig)
+
+    # fig 7: probe vs ISR (thought 1)
+    fig, ax = plt.subplots(figsize=(5.6, 4))
+    ax.scatter(conv.probe_t1_hop1, conv.isr_first, s=30, color=BLUE, edgecolor=SURFACE, linewidth=1)
+    ax.set_xlabel("linear probe accuracy: thought 1 → f(x)")
+    ax.set_ylabel("ISR_first (causal)")
+    ax.grid(color=GRID, linewidth=0.6)
+    ax.set_axisbelow(True)
+    ax.set_title("Exploratory: decodable ≠ used (thought 1, converged runs)", loc="left")
+    fig.savefig(os.path.join(figdir, "fig7_exploratory_probe_vs_isr.png"))
+    plt.close(fig)
+    return out
 
 
 # ------------------------------------------------------------------ main
@@ -483,7 +612,7 @@ def main():
     fig2(cells, dstar, figdir)
     fig3(lat, logit, figdir)
     picks = fig4(cells, raw, dstar, figdir)
-    fig5(lat, figdir)
+    fig5_stats = fig5(lat, raw, figdir)
 
     n_runs = {c: int((df.cond == c).sum()) for c in ("baseline", "latent")}
     analysis = {"n_runs": n_runs, "Dstar": dstar, "Dstar_nonmonotone": nonmono, "decisions": dec,
@@ -534,6 +663,12 @@ def main():
         md.append(md_table(lr, ["name", "gap", "acc", "converged", "steps", "reached_final_stage", "isr_first", "isr_mean"]))
         md.append("\n## All baseline runs\n")
         md.append(md_table(df[df.cond == "baseline"], ["name", "acc", "chance", "steps", "reached_final_stage"]))
+    expl = exploratory(df, cells, dstar, figdir)
+    expl["attn_vs_isr_per_thought"] = fig5_stats
+    analysis["exploratory"] = expl
+    json.dump(analysis, open(os.path.join(a.out, "analysis.json"), "w"), indent=1, default=float)
+    md.append("\n## Exploratory: robustness and per-thought analyses (not preregistered)\n")
+    md.append("```\n" + json.dumps(expl, indent=1, default=float) + "\n```")
     open(os.path.join(a.out, "analysis.md"), "w").write("\n".join(md) + "\n")
     print("\n".join(md))
 

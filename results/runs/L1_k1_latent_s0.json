@@ -1,0 +1,122 @@
+{
+ "name": "L1_k1_latent_s0",
+ "config": {
+  "L": 1,
+  "kstar": 1,
+  "cond": "latent",
+  "seed": 0,
+  "N": 10,
+  "d": 64,
+  "heads": 4,
+  "ff_mult": 4,
+  "dropout": 0.0,
+  "lr": 0.001,
+  "wd": 0.01,
+  "clip": 1.0,
+  "batch": 128,
+  "advance_at": 0.95,
+  "check_every": 250,
+  "check_n": 500,
+  "max_stage_steps": 5000,
+  "max_steps": 20000,
+  "extra_thoughts": 0
+ },
+ "env": {
+  "torch": "2.15.0+cu132",
+  "python": "3.13.18",
+  "device": "cpu",
+  "threads": 1,
+  "host": "vm"
+ },
+ "steps": 5000,
+ "reached_final_stage": true,
+ "curriculum_log": [
+  {
+   "stage_kmax": 1,
+   "steps": 5000,
+   "stage_steps": 5000,
+   "mastered": false,
+   "last_check_acc": 0.324,
+   "acc": {
+    "1": 0.331
+   },
+   "sec": 65.9
+  }
+ ],
+ "wallclock_train_s": 65.9,
+ "acc_at_kstar": 0.336,
+ "n_eval": 4000,
+ "converged": false,
+ "chance_at_kstar": 0.27434399724006653,
+ "acc_by_k": {
+  "1": 0.342
+ },
+ "identity_patch": {
+  "maxdiff": 0.0,
+  "bitwise_equal": true
+ },
+ "isr": {
+  "1": 0.3155
+ },
+ "isr_outcomes": {
+  "1": {
+   "B": 631,
+   "A": 359,
+   "other": 1010
+  }
+ },
+ "isr_detail": {
+  "1": {
+   "n_pairs": 2000,
+   "pair_accept_rate": 0.8115,
+   "isr_both_clean_correct": 0.984,
+   "outcomes_both_clean_correct": {
+    "B": 123,
+    "A": 0,
+    "other": 2
+   },
+   "n_both_clean_correct": 125
+  }
+ },
+ "isr_first": 0.3155,
+ "isr_mean": 0.3155,
+ "ablation_clean_acc": 0.3332499861717224,
+ "ablation_mean": {
+  "1": 0.2592499852180481
+ },
+ "ablation_zero": {
+  "1": 0.26499998569488525
+ },
+ "ablation_mean_drop": {
+  "1": 0.07400000095367432
+ },
+ "ablation_zero_drop": {
+  "1": 0.06825000047683716
+ },
+ "probe": [
+  [
+   1.0,
+   0.202
+  ]
+ ],
+ "probe_majority_baseline": [
+  0.1055,
+  0.101
+ ],
+ "attn_to_x": {
+  "1": {
+   "BOT": 0.63114,
+   "t1": 0.33406,
+   "EOT": 0.00959
+  }
+ },
+ "attn_to_x_maxhead": {
+  "1": {
+   "BOT": 0.9861,
+   "t1": 0.48451,
+   "EOT": 0.03025
+  }
+ },
+ "instrumented_forward_maxdiff": 3.814697265625e-06,
+ "wallclock_s": 71.3
+}
