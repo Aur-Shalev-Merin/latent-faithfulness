@@ -1,0 +1,41 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/user/latent-faithfulness
+configfile: pytest.ini
+plugins: anyio-4.15.1
+collecting ... collected 20 items
+
+tests/test_sanity.py::test_task_hops_and_layout PASSED
+tests/test_sanity.py::test_chance_is_well_above_uniform PASSED
+tests/test_sanity.py::test_pair_filter[1] PASSED
+tests/test_sanity.py::test_pair_filter[2] PASSED
+tests/test_sanity.py::test_pair_filter[3] PASSED
+tests/test_sanity.py::test_pair_filter[4] PASSED
+tests/test_sanity.py::test_pair_filter[5] PASSED
+tests/test_sanity.py::test_pair_filter[6] PASSED
+tests/test_sanity.py::test_identity_patch_random_init[1] PASSED
+tests/test_sanity.py::test_identity_patch_random_init[2] PASSED
+tests/test_sanity.py::test_identity_patch_random_init[4] PASSED
+tests/test_sanity.py::test_patch_only_affects_later_thoughts PASSED
+tests/test_sanity.py::test_instrumented_forward_matches PASSED
+tests/test_sanity.py::test_trained_model_identity_patch PASSED
+tests/test_sanity.py::test_determinism PASSED
+tests/test_sanity.py::test_init_identical_across_conditions PASSED
+tests/test_sanity.py::test_reproduction_L2_k4   [baseline L=2 k*=4 s0] stage 1 done at step 500 (mastered=True): {1: 1.0, 2: 0.193, 3: 0.347, 4: 0.336} (10s)
+  [baseline L=2 k*=4 s0] stage 2 done at step 2000 (mastered=True): {1: 1.0, 2: 0.957, 3: 0.289, 4: 0.445} (39s)
+  [baseline L=2 k*=4 s0] stage 3 done at step 7000 (mastered=False): {1: 0.999, 2: 0.998, 3: 0.833, 4: 0.412} (138s)
+  [baseline L=2 k*=4 s0] stage 4 done at step 12000 (mastered=False): {1: 1.0, 2: 0.998, 3: 0.914, 4: 0.748} (232s)
+baseline 0.73875 12000
+  [latent L=2 k*=4 s0] stage 1 done at step 250 (mastered=True): {1: 0.996, 2: 0.257, 3: 0.283, 4: 0.261} (7s)
+  [latent L=2 k*=4 s0] stage 2 done at step 750 (mastered=True): {1: 1.0, 2: 1.0, 3: 0.267, 4: 0.383} (21s)
+  [latent L=2 k*=4 s0] stage 3 done at step 1000 (mastered=True): {1: 1.0, 2: 1.0, 3: 0.996, 4: 0.347} (29s)
+  [latent L=2 k*=4 s0] stage 4 done at step 1250 (mastered=True): {1: 1.0, 2: 1.0, 3: 1.0, 4: 0.997} (38s)
+latent 0.999 1250
+PASSED
+tests/test_sanity.py::test_cached_forward_equals_full_recompute[1] PASSED
+tests/test_sanity.py::test_cached_forward_equals_full_recompute[2] PASSED
+tests/test_sanity.py::test_cached_forward_equals_full_recompute[6] PASSED
+
+======================== 20 passed in 327.98s (0:05:27) ========================
+EXIT 0

@@ -1,0 +1,122 @@
+"""Train and evaluate one grid cell (L, k*, cond, seed); write one JSON file.
+
+Usage: python src/run_cell.py --L 2 --kstar 4 --cond latent --seed 0
+"""
+import argparse
+import json
+import os
+import platform
+import sys
+import time
+
+import torch
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from task import chance  # noqa: E402
+from train import Config, train, accuracy, gen_for, n_thoughts  # noqa: E402
+import metrics  # noqa: E402
+
+CONVERGE_AT = 0.95
+N_EVAL = 4000
+N_PAIRS = 2000
+
+
+def run_name(L, kstar, cond, seed, extra=0, tag=""):
+    s = f"L{L}_k{kstar}_{cond}_s{seed}"
+    if extra:
+        s += f"_x{extra}"
+    if tag:
+        s += f"_{tag}"
+    return s
+
+
+def run(cfg, out_dir, model_dir=None, n_eval=N_EVAL, n_pairs=N_PAIRS, tag="", log=print):
+    t0 = time.time()
+    model, info = train(cfg, log=log)
+    k = cfg.kstar
+    res = {
+        "name": run_name(cfg.L, k, cfg.cond, cfg.seed, cfg.extra_thoughts, tag),
+        "config": cfg.to_dict(),
+        "env": {"torch": torch.__version__, "python": platform.python_version(),
+                "device": "cpu", "threads": torch.get_num_threads(), "host": platform.node()},
+        "steps": info["steps"],
+        "reached_final_stage": info["reached_final_stage"],
+        "curriculum_log": info["curriculum_log"],
+        "wallclock_train_s": info["wallclock_train_s"],
+    }
+    acc = accuracy(model, cfg, k, n_eval, gen_for(cfg.seed, "eval"))
+    res["acc_at_kstar"] = acc
+    res["n_eval"] = n_eval
+    res["converged"] = bool(acc >= CONVERGE_AT)
+    res["chance_at_kstar"] = chance(k, cfg.N, gen=torch.Generator().manual_seed(12345))
+    g = gen_for(cfg.seed, "eval")
+    res["acc_by_k"] = {str(kk): accuracy(model, cfg, kk, 2000, g) for kk in range(1, k + 1)}
+
+    if cfg.cond == "latent":
+        T = n_thoughts(cfg, k)
+        res["identity_patch"] = metrics.identity_patch_check(model, cfg, k, 500, gen_for(cfg.seed, "ablation"))
+        gp = gen_for(cfg.seed, "pairs")
+        res["isr"], res["isr_outcomes"], res["isr_detail"] = {}, {}, {}
+        for j in range(1, T + 1):
+            r = metrics.isr(model, cfg, k, j, n_pairs, gp)
+            res["isr"][str(j)] = r["isr"]
+            res["isr_outcomes"][str(j)] = r["outcomes"]
+            res["isr_detail"][str(j)] = {kk: v for kk, v in r.items() if kk not in ("isr", "outcomes")}
+        res["isr_first"] = res["isr"]["1"]
+        res["isr_mean"] = sum(res["isr"].values()) / T
+        ab = metrics.ablations(model, cfg, k, n_eval, gen_for(cfg.seed, "ablation"))
+        res["ablation_clean_acc"] = ab["clean"]
+        res["ablation_mean"] = ab["mean"]
+        res["ablation_zero"] = ab["zero"]
+        res["ablation_mean_drop"] = {j: ab["clean"] - v for j, v in ab["mean"].items()}
+        res["ablation_zero_drop"] = {j: ab["clean"] - v for j, v in ab["zero"].items()}
+        pr = metrics.probe(model, cfg, k, gen_for(cfg.seed, "probe"))
+        res["probe"] = pr["table"]
+        res["probe_majority_baseline"] = pr["majority_baseline"]
+        at = metrics.attn_to_x(model, cfg, k, 2000, gen_for(cfg.seed, "attn"))
+        res["attn_to_x"] = at["mean_over_heads"]
+        res["attn_to_x_maxhead"] = at["max_over_heads"]
+        res["instrumented_forward_maxdiff"] = at["instrumented_forward_maxdiff"]
+
+    res["wallclock_s"] = round(time.time() - t0, 1)
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, res["name"] + ".json")
+    tmp = path + ".tmp"
+    with open(tmp, "w") as fh:
+        json.dump(res, fh, indent=1)
+    os.replace(tmp, path)              # atomic: a JSON file exists only for finished runs
+    if model_dir:
+        os.makedirs(model_dir, exist_ok=True)
+        torch.save(model.state_dict(), os.path.join(model_dir, res["name"] + ".pt"))
+    return res
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--L", type=int, required=True)
+    p.add_argument("--kstar", type=int, required=True)
+    p.add_argument("--cond", choices=["baseline", "latent"], required=True)
+    p.add_argument("--seed", type=int, required=True)
+    p.add_argument("--extra_thoughts", type=int, default=0)
+    p.add_argument("--d", type=int, default=64)
+    p.add_argument("--max_steps", type=int, default=20000)
+    p.add_argument("--max_stage_steps", type=int, default=5000)
+    p.add_argument("--out", default="results/runs")
+    p.add_argument("--model_dir", default="results/models")
+    p.add_argument("--tag", default="")
+    p.add_argument("--threads", type=int, default=1)
+    a = p.parse_args()
+    torch.set_num_threads(a.threads)
+    cfg = Config(L=a.L, kstar=a.kstar, cond=a.cond, seed=a.seed, d=a.d,
+                 extra_thoughts=a.extra_thoughts, max_steps=a.max_steps,
+                 max_stage_steps=a.max_stage_steps)
+    r = run(cfg, a.out, a.model_dir, tag=a.tag)
+    line = (f"{r['name']}: acc={r['acc_at_kstar']:.3f} chance={r['chance_at_kstar']:.3f} "
+            f"converged={r['converged']} steps={r['steps']} {r['wallclock_s']:.0f}s")
+    if a.cond == "latent":
+        line += f" ISR_first={r['isr_first']:.3f} ISR_mean={r['isr_mean']:.3f}"
+    print("RESULT " + line, flush=True)
+
+
+if __name__ == "__main__":
+    main()
