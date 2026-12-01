@@ -279,7 +279,7 @@ def _heat(ax, M, title, annot, vmin=0, vmax=1, mask=None, cbar_label=None, fig=N
 
 def fig1(cells, out):
     chance = cells.groupby("kstar").chance.first().reindex(KS)
-    fig, axes = plt.subplots(1, 2, figsize=(11, 3.4))
+    fig, axes = plt.subplots(1, 2, figsize=(13.5, 3.6))
     for ax, (col, mn, mx, title) in zip(axes, [("base_acc_mean", "base_acc_min", "base_acc_max", "Baseline (T = 0): accuracy at k*"),
                                                ("lat_acc_mean", "lat_acc_min", "lat_acc_max", "Latent (T = k): accuracy at k*")]):
         M = np.full((len(LAYERS), len(KS)), np.nan)
@@ -290,7 +290,7 @@ def fig1(cells, out):
             M[i, j] = v
             annot[i][j] = f"{v:.2f}\n[{getattr(r, mn):.2f}–{getattr(r, mx):.2f}]"
         _heat(ax, M, title, annot, fig=fig, cbar_label="accuracy (mean over 3 seeds)")
-        ax.set_xticklabels([f"k*={k}\nchance {chance[k]:.2f}" for k in KS])
+        ax.set_xticklabels([f"k*={k}\nchance {chance[k]:.2f}" for k in KS], fontsize=7.5)
         for i in range(len(LAYERS)):
             for j in range(len(KS)):
                 if M[i, j] >= CONV:
@@ -325,10 +325,9 @@ def fig2(cells, dstar, out):
         x = dstar[L] + 0.5 - 1   # column index of k = D* is D*-1; boundary at its right edge
         xs += [x, x]; ys += [i - 0.5, i + 0.5]
     ax.plot(xs, ys, color=ORANGE, linewidth=2.5, solid_capstyle="butt")
-    ax.text(len(KS) - 0.5, -0.75, "orange line = D*(L): right of it, gap ≥ 1 (depth alone fails)",
-            ha="right", va="bottom", fontsize=8, color=INK2)
     ax.set_xlim(-0.5, len(KS) - 0.5)
-    fig.text(0.01, -0.04, "Hatched: fewer than 2 of 3 latent seeds converged (excluded from the falsification tests).",
+    fig.text(0.01, -0.07, "Orange line = D*(L): cells to its right have gap ≥ 1 (depth alone fails). Cells show mean [min–max] over converged seeds.\n"
+             "Hatched: fewer than 2 of 3 latent seeds converged (excluded from the falsification tests).",
              color=INK2, fontsize=8)
     fig.savefig(os.path.join(out, "fig2_isr_first_heatmap.png"))
     plt.close(fig)
@@ -411,6 +410,7 @@ def fig4(cells, raw, dstar, out):
             ax.bar(js, frac[o], bottom=bottom, color=col, width=0.72, edgecolor=SURFACE, linewidth=1, label=lab)
             bottom += np.array(frac[o])
         ax.set_xticks(js)
+        ax.set_xlim(0.4, max(k, 4) + 0.6)
         ax.set_title(f"L={L}, k*={k} (gap {k - dstar[L]:+d})", loc="left", fontsize=9)
         ax.set_xlabel("patched thought j")
         ax.set_ylim(0, 1)
@@ -506,6 +506,34 @@ def main():
         md.append(f"- **{k}**: {json.dumps(dec[k])}")
     md.append(f"- **P3**: {json.dumps(dec['P3'], default=float)}")
     md.append(f"- **H1 falsified**: {dec['H1_falsified']}")
+    # ---------------- exploratory (not part of any preregistered decision rule)
+    lat_c = df[(df.cond == "latent") & df.converged]
+    ex = []
+    for (L, k), g in lat_c.groupby(["L", "kstar"]):
+        row = {"L": L, "kstar": k, "gap": k - dstar[L], "n_conv": len(g)}
+        for j in range(1, 7):
+            row[f"ISR_j{j}"] = g[f"isr_j{j}"].mean() if j <= k else float("nan")
+        row["ISR_last"] = g[f"isr_j{k}"].mean()
+        row["bypass_first"] = g["bypass_j1"].mean()
+        row["mean_abl_drop_first"] = g["abl_mean_drop_j1"].mean()
+        row["mean_abl_drop_last"] = g[f"abl_mean_drop_j{k}"].mean()
+        row["probe_t1_hop1"] = g["probe_t1_hop1"].mean()
+        row["probe_tk_hopk"] = g[f"probe_t{k}_hopk"].mean()
+        row["attn_EOT_x_max"] = g["attn_x_EOT_max_layers"].mean()
+        row["isr_first_both_correct"] = g["isr_first_both_correct"].mean()
+        ex.append(row)
+    ex = pd.DataFrame(ex)
+    if not ex.empty:
+        ex.to_csv(os.path.join(a.out, "exploratory_cells.csv"), index=False)
+        md.append("\n## Exploratory per-cell table (converged seeds only; not used in decisions)\n")
+        md.append(md_table(ex, list(ex.columns), {c: "{:.2f}" for c in ex.columns}))
+        # per-run listing
+        md.append("\n## All latent runs\n")
+        lr = df[df.cond == "latent"].copy()
+        lr["gap"] = lr.kstar - lr.L.map(dstar)
+        md.append(md_table(lr, ["name", "gap", "acc", "converged", "steps", "reached_final_stage", "isr_first", "isr_mean"]))
+        md.append("\n## All baseline runs\n")
+        md.append(md_table(df[df.cond == "baseline"], ["name", "acc", "chance", "steps", "reached_final_stage"]))
     open(os.path.join(a.out, "analysis.md"), "w").write("\n".join(md) + "\n")
     print("\n".join(md))
 
