@@ -1,0 +1,7 @@
+  [latent L=3 k*=6 s101] stage 1 done at step 250 (mastered=True): {1: 1.0, 2: 0.219, 3: 0.269, 4: 0.266, 5: 0.351, 6: 0.232} (14s)
+  [latent L=3 k*=6 s101] stage 2 done at step 750 (mastered=True): {1: 1.0, 2: 1.0, 3: 0.266, 4: 0.292, 5: 0.307, 6: 0.291} (41s)
+  [latent L=3 k*=6 s101] stage 3 done at step 1750 (mastered=True): {1: 1.0, 2: 1.0, 3: 0.952, 4: 0.389, 5: 0.521, 6: 0.373} (95s)
+  [latent L=3 k*=6 s101] stage 4 done at step 3250 (mastered=True): {1: 1.0, 2: 1.0, 3: 1.0, 4: 0.999, 5: 0.482, 6: 0.556} (187s)
+  [latent L=3 k*=6 s101] stage 5 done at step 3500 (mastered=True): {1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 0.406} (204s)
+  [latent L=3 k*=6 s101] stage 6 done at step 3750 (mastered=True): {1: 1.0, 2: 1.0, 3: 1.0, 4: 0.999, 5: 1.0, 6: 0.996} (221s)
+RESULT L3_k6_latent_s101: acc=0.998 chance=0.503 converged=True steps=3750 291s ISR_first=0.001 ISR_mean=0.664

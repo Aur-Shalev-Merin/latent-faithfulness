@@ -1,0 +1,7 @@
+  [latent L=2 k*=6 s103] stage 1 done at step 250 (mastered=True): {1: 1.0, 2: 0.239, 3: 0.292, 4: 0.237, 5: 0.316, 6: 0.244} (7s)
+  [latent L=2 k*=6 s103] stage 2 done at step 1000 (mastered=True): {1: 1.0, 2: 1.0, 3: 0.292, 4: 0.408, 5: 0.394, 6: 0.566} (31s)
+  [latent L=2 k*=6 s103] stage 3 done at step 1250 (mastered=True): {1: 1.0, 2: 1.0, 3: 1.0, 4: 0.414, 5: 0.522, 6: 0.557} (40s)
+  [latent L=2 k*=6 s103] stage 4 done at step 1500 (mastered=True): {1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 0.485, 6: 0.61} (50s)
+  [latent L=2 k*=6 s103] stage 5 done at step 1750 (mastered=True): {1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 0.478} (60s)
+  [latent L=2 k*=6 s103] stage 6 done at step 2000 (mastered=True): {1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0} (70s)
+RESULT L2_k6_latent_s103: acc=1.000 chance=0.503 converged=True steps=2000 130s ISR_first=1.000 ISR_mean=0.835

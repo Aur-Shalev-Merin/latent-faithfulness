@@ -1,0 +1,3 @@
+  [baseline L=2 k*=2 s103] stage 1 done at step 250 (mastered=True): {1: 1.0, 2: 0.187} (6s)
+  [baseline L=2 k*=2 s103] stage 2 done at step 2250 (mastered=True): {1: 1.0, 2: 0.963} (50s)
+RESULT L2_k2_baseline_s103: acc=0.954 chance=0.368 converged=True steps=2250 51s

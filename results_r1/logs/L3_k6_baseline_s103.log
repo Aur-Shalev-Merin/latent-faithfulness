@@ -1,0 +1,7 @@
+  [baseline L=3 k*=6 s103] stage 1 done at step 500 (mastered=True): {1: 1.0, 2: 0.202, 3: 0.35, 4: 0.337, 5: 0.443, 6: 0.227} (21s)
+  [baseline L=3 k*=6 s103] stage 2 done at step 750 (mastered=True): {1: 1.0, 2: 1.0, 3: 0.324, 4: 0.476, 5: 0.415, 6: 0.347} (31s)
+  [baseline L=3 k*=6 s103] stage 3 done at step 3000 (mastered=True): {1: 1.0, 2: 1.0, 3: 0.947, 4: 0.424, 5: 0.488, 6: 0.509} (123s)
+  [baseline L=3 k*=6 s103] stage 4 done at step 7750 (mastered=True): {1: 0.998, 2: 0.998, 3: 0.991, 4: 0.928, 5: 0.434, 6: 0.557} (310s)
+  [baseline L=3 k*=6 s103] stage 5 done at step 12750 (mastered=False): {1: 1.0, 2: 0.99, 3: 0.997, 4: 0.975, 5: 0.76, 6: 0.444} (501s)
+  [baseline L=3 k*=6 s103] stage 6 done at step 17750 (mastered=False): {1: 1.0, 2: 1.0, 3: 0.997, 4: 0.979, 5: 0.887, 6: 0.784} (678s)
+RESULT L3_k6_baseline_s103: acc=0.771 chance=0.503 converged=False steps=17750 682s

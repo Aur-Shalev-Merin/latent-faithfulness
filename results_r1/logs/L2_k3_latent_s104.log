@@ -1,0 +1,4 @@
+  [latent L=2 k*=3 s104] stage 1 done at step 250 (mastered=True): {1: 1.0, 2: 0.22, 3: 0.269} (8s)
+  [latent L=2 k*=3 s104] stage 2 done at step 1000 (mastered=True): {1: 1.0, 2: 1.0, 3: 0.3} (34s)
+  [latent L=2 k*=3 s104] stage 3 done at step 1250 (mastered=True): {1: 1.0, 2: 1.0, 3: 1.0} (44s)
+RESULT L2_k3_latent_s104: acc=1.000 chance=0.439 converged=True steps=1250 67s ISR_first=1.000 ISR_mean=0.667

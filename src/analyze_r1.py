@@ -284,8 +284,12 @@ def fig_main(lat, sh, figdir):
                      linewidth=1.8, zorder=2, label=f"4-param fit: midpoint {sh['m']:.2f}, b {sh['b']:.1f}")
     axes[0].text(-0.45, 1.04, "predicted boundary (between gap −1 and 0)", color=A.INK2, fontsize=7.5)
     axes[0].set_ylabel("ISR (one point per converged latent run)")
-    axes[1].legend(frameon=False, fontsize=8, loc="center left", bbox_to_anchor=(1.0, 0.5))
-    axes[0].legend(frameon=False, fontsize=7.5, loc="lower right")
+    h, lab = axes[0].get_legend_handles_labels()
+    fit = [i for i, l in enumerate(lab) if l.startswith("4-param")]
+    axes[0].legend([h[i] for i in fit], [lab[i] for i in fit], frameon=False, fontsize=7.5, loc="upper left",
+                   bbox_to_anchor=(0.0, 0.93))
+    axes[1].legend(*axes[1].get_legend_handles_labels(), frameon=False, fontsize=8, loc="center left",
+                   bbox_to_anchor=(1.0, 0.5))
     fig.suptitle("Replication R1: interchange success against gap", x=0.01, ha="left", fontweight="bold", fontsize=10)
     fig.tight_layout()
     fig.savefig(os.path.join(figdir, "figR1_2_isr_vs_gap.png"))

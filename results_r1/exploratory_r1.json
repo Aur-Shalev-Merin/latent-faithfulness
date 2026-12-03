@@ -1,0 +1,276 @@
+{
+ "cell_agreement": {
+  "n_cells": 24,
+  "pearson_share_load_bearing": 0.9547240854746483,
+  "pearson_baseline_mean": 0.984855396733577,
+  "cells": [
+   {
+    "L": 2,
+    "kstar": 1,
+    "base_mean_p1": 1.0,
+    "share_isr_any_gt_0.7_p1": 0.0,
+    "base_mean_r1": 0.9986,
+    "share_isr_any_gt_0.7_r1": 0.0
+   },
+   {
+    "L": 2,
+    "kstar": 2,
+    "base_mean_p1": 0.9548,
+    "share_isr_any_gt_0.7_p1": 1.0,
+    "base_mean_r1": 0.9672,
+    "share_isr_any_gt_0.7_r1": 0.8333
+   },
+   {
+    "L": 2,
+    "kstar": 3,
+    "base_mean_p1": 0.7947,
+    "share_isr_any_gt_0.7_p1": 1.0,
+    "base_mean_r1": 0.7878,
+    "share_isr_any_gt_0.7_r1": 1.0
+   },
+   {
+    "L": 2,
+    "kstar": 4,
+    "base_mean_p1": 0.7028,
+    "share_isr_any_gt_0.7_p1": 1.0,
+    "base_mean_r1": 0.7112,
+    "share_isr_any_gt_0.7_r1": 1.0
+   },
+   {
+    "L": 2,
+    "kstar": 5,
+    "base_mean_p1": 0.6837,
+    "share_isr_any_gt_0.7_p1": 1.0,
+    "base_mean_r1": 0.6805,
+    "share_isr_any_gt_0.7_r1": 1.0
+   },
+   {
+    "L": 2,
+    "kstar": 6,
+    "base_mean_p1": 0.7092,
+    "share_isr_any_gt_0.7_p1": 1.0,
+    "base_mean_r1": 0.624,
+    "share_isr_any_gt_0.7_r1": 1.0
+   },
+   {
+    "L": 3,
+    "kstar": 1,
+    "base_mean_p1": 1.0,
+    "share_isr_any_gt_0.7_p1": 0.0,
+    "base_mean_r1": 1.0,
+    "share_isr_any_gt_0.7_r1": 0.0
+   },
+   {
+    "L": 3,
+    "kstar": 2,
+    "base_mean_p1": 1.0,
+    "share_isr_any_gt_0.7_p1": 0.0,
+    "base_mean_r1": 0.9999,
+    "share_isr_any_gt_0.7_r1": 0.0
+   },
+   {
+    "L": 3,
+    "kstar": 3,
+    "base_mean_p1": 0.9664,
+    "share_isr_any_gt_0.7_p1": 1.0,
+    "base_mean_r1": 0.9427,
+    "share_isr_any_gt_0.7_r1": 1.0
+   },
+   {
+    "L": 3,
+    "kstar": 4,
+    "base_mean_p1": 0.8792,
+    "share_isr_any_gt_0.7_p1": 1.0,
+    "base_mean_r1": 0.8916,
+    "share_isr_any_gt_0.7_r1": 0.8333
+   },
+   {
+    "L": 3,
+    "kstar": 5,
+    "base_mean_p1": 0.7907,
+    "share_isr_any_gt_0.7_p1": 1.0,
+    "base_mean_r1": 0.7668,
+    "share_isr_any_gt_0.7_r1": 1.0
+   },
+   {
+    "L": 3,
+    "kstar": 6,
+    "base_mean_p1": 0.7774,
+    "share_isr_any_gt_0.7_p1": 1.0,
+    "base_mean_r1": 0.7904,
+    "share_isr_any_gt_0.7_r1": 1.0
+   },
+   {
+    "L": 4,
+    "kstar": 1,
+    "base_mean_p1": 1.0,
+    "share_isr_any_gt_0.7_p1": 0.0,
+    "base_mean_r1": 1.0,
+    "share_isr_any_gt_0.7_r1": 0.0
+   },
+   {
+    "L": 4,
+    "kstar": 2,
+    "base_mean_p1": 0.9992,
+    "share_isr_any_gt_0.7_p1": 0.0,
+    "base_mean_r1": 0.9999,
+    "share_isr_any_gt_0.7_r1": 0.1667
+   },
+   {
+    "L": 4,
+    "kstar": 3,
+    "base_mean_p1": 0.9991,
+    "share_isr_any_gt_0.7_p1": 0.0,
+    "base_mean_r1": 0.9968,
+    "share_isr_any_gt_0.7_r1": 0.1667
+   },
+   {
+    "L": 4,
+    "kstar": 4,
+    "base_mean_p1": 0.9515,
+    "share_isr_any_gt_0.7_p1": 0.6667,
+    "base_mean_r1": 0.9283,
+    "share_isr_any_gt_0.7_r1": 0.8333
+   },
+   {
+    "L": 4,
+    "kstar": 5,
+    "base_mean_p1": 0.8006,
+    "share_isr_any_gt_0.7_p1": 1.0,
+    "base_mean_r1": 0.7944,
+    "share_isr_any_gt_0.7_r1": 0.8333
+   },
+   {
+    "L": 4,
+    "kstar": 6,
+    "base_mean_p1": 0.8284,
+    "share_isr_any_gt_0.7_p1": 1.0,
+    "base_mean_r1": 0.7868,
+    "share_isr_any_gt_0.7_r1": 1.0
+   },
+   {
+    "L": 6,
+    "kstar": 1,
+    "base_mean_p1": 0.9997,
+    "share_isr_any_gt_0.7_p1": 0.0,
+    "base_mean_r1": 1.0,
+    "share_isr_any_gt_0.7_r1": 0.0
+   },
+   {
+    "L": 6,
+    "kstar": 2,
+    "base_mean_p1": 0.9826,
+    "share_isr_any_gt_0.7_p1": 0.0,
+    "base_mean_r1": 1.0,
+    "share_isr_any_gt_0.7_r1": 0.0
+   },
+   {
+    "L": 6,
+    "kstar": 3,
+    "base_mean_p1": 0.9839,
+    "share_isr_any_gt_0.7_p1": 0.6667,
+    "base_mean_r1": 0.9907,
+    "share_isr_any_gt_0.7_r1": 0.3333
+   },
+   {
+    "L": 6,
+    "kstar": 4,
+    "base_mean_p1": 0.981,
+    "share_isr_any_gt_0.7_p1": 1.0,
+    "base_mean_r1": 0.9747,
+    "share_isr_any_gt_0.7_r1": 0.6667
+   },
+   {
+    "L": 6,
+    "kstar": 5,
+    "base_mean_p1": 0.9483,
+    "share_isr_any_gt_0.7_p1": 1.0,
+    "base_mean_r1": 0.9245,
+    "share_isr_any_gt_0.7_r1": 1.0
+   },
+   {
+    "L": 6,
+    "kstar": 6,
+    "base_mean_p1": 0.8878,
+    "share_isr_any_gt_0.7_p1": 1.0,
+    "base_mean_r1": 0.8903,
+    "share_isr_any_gt_0.7_r1": 0.6667
+   }
+  ]
+ },
+ "run_level_agreement": {
+  "gap>=0, R1 D*": {
+   "R1_runs": 0.8461538461538461,
+   "Phase1_runs": null
+  },
+  "gap>=0, Phase 1 D*": {
+   "R1_runs": 0.916083916083916,
+   "Phase1_runs": 0.9571428571428572
+  },
+  "cell baseline mean < 0.95": {
+   "R1_runs": 0.8741258741258742,
+   "Phase1_runs": 0.8285714285714286
+  },
+  "cell baseline mean < 0.96": {
+   "R1_runs": 0.8741258741258742,
+   "Phase1_runs": 0.8857142857142857
+  },
+  "cell baseline mean < 0.97": {
+   "R1_runs": 0.9020979020979021,
+   "Phase1_runs": 0.9142857142857143
+  },
+  "cell baseline mean < 0.98": {
+   "R1_runs": 0.916083916083916,
+   "Phase1_runs": 0.9142857142857143
+  },
+  "cell baseline mean < 0.99": {
+   "R1_runs": 0.916083916083916,
+   "Phase1_runs": 0.9285714285714286
+  },
+  "cell baseline mean < 0.995": {
+   "R1_runs": 0.9020979020979021,
+   "Phase1_runs": 0.9285714285714286
+  },
+  "cell baseline mean < 0.999": {
+   "R1_runs": 0.8321678321678322,
+   "Phase1_runs": 0.9285714285714286
+  }
+ },
+ "run_level_agreement_note": "post hoc: the baseline-accuracy thresholds were scanned on both datasets, so the best one is optimistically biased",
+ "paired_baseline_within_mixed_cells": {
+  "mixed_cells": [
+   "L2k2",
+   "L3k4",
+   "L4k2",
+   "L4k3",
+   "L4k4",
+   "L4k5",
+   "L6k3",
+   "L6k4",
+   "L6k6"
+  ],
+  "n_runs": 54,
+  "spearman_rho": 0.19945073937653407,
+  "p": 0.14819512778671334
+ },
+ "bypass_at_positive_gap": [
+  {
+   "name": "L4_k4_latent_s103",
+   "gap": 1,
+   "latent_acc": 0.9515,
+   "isr_any": 0.017,
+   "max_mean_ablation_drop": 0.0009999871253967285,
+   "max_zero_ablation_drop": 0.00700002908706665,
+   "best_baseline_acc_in_cell": 0.95775
+  },
+  {
+   "name": "L6_k6_latent_s100",
+   "gap": 2,
+   "latent_acc": 0.98725,
+   "isr_any": 0.007,
+   "max_mean_ablation_drop": 0.00025004148483276367,
+   "max_zero_ablation_drop": 0.0792500376701355,
+   "best_baseline_acc_in_cell": 0.9445
+  }
+ ]
+}
