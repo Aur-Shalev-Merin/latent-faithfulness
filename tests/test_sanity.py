@@ -203,3 +203,16 @@ def test_cell_seeding_independent_across_cells_paired_across_conditions():
     pa, pb, pc = (torch.cat([p.flatten() for p in m.parameters()]) for m in (a, b, c))
     assert torch.equal(pa, pb)          # baseline/latent paired within a cell
     assert not torch.equal(pb, pc)      # different k* -> different init
+
+
+# ---------------------------------------------------------------- round R2: new seeds and L = 5
+def test_r2_seeds_distinct_from_all_earlier_runs():
+    r2 = {Config(L=L, kstar=k, seed=s, cell_seeded=True).eff_seed()
+          for s in range(200, 206) for L in (2, 3, 4, 5, 6) for k in range(1, 7)}
+    r1 = {Config(L=L, kstar=k, seed=s, cell_seeded=True).eff_seed()
+          for s in range(100, 106) for L in (2, 3, 4, 6) for k in range(1, 7)}
+    assert len(r2) == 6 * 5 * 6
+    assert not (r2 & r1) and not (r2 & {0, 1, 2, 7})
+    assert max(r2) < 2 ** 32                                         # numpy seed range
+    m = build_model(Config(L=5, kstar=3, cond="latent", seed=200, cell_seeded=True))
+    assert len(m.body.layers) == 5

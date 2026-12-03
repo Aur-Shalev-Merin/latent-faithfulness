@@ -1,0 +1,461 @@
+{
+ "Dstar": {
+  "2": 2,
+  "3": 3,
+  "4": 4,
+  "5": 0,
+  "6": 4
+ },
+ "primary": {
+  "n_S": 20,
+  "n_M": 17,
+  "n_F": 33,
+  "M_share_isr_any_gt_0.7": {
+   "n": 17,
+   "hits": 12,
+   "frac": 0.7058823529411765,
+   "wilson95": [
+    0.468664666737861,
+    0.8672020613444361
+   ]
+  },
+  "Q1_detail": {
+   "n": 20,
+   "hits": 20,
+   "frac": 1.0,
+   "wilson95": [
+    0.8388698745050667,
+    1.0
+   ]
+  },
+  "Q2_detail": {
+   "n": 33,
+   "hits": 33,
+   "frac": 1.0,
+   "wilson95": [
+    0.8957265699643882,
+    1.0
+   ]
+  },
+  "K1_detail": {
+   "n": 20,
+   "hits": 0,
+   "frac": 0.0,
+   "wilson95": [
+    -1.3877787807814457e-17,
+    0.16113012549493322
+   ]
+  },
+  "K2_detail": {
+   "n": 33,
+   "hits": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0.0,
+    0.10427343003561192
+   ]
+  },
+  "Q1": "holds",
+  "Q2": "holds",
+  "K1": "not triggered",
+  "K2": "not triggered",
+  "verdict": "supported"
+ },
+ "secondary": {
+  "T1": {
+   "status": "holds",
+   "n": 33,
+   "hits": 17,
+   "frac": 0.5151515151515151,
+   "wilson95": [
+    0.3521810458621024,
+    0.6749621835307578
+   ]
+  },
+  "T2": {
+   "status": "holds",
+   "pearson_r": -0.5856683877653935,
+   "ci95": [
+    -0.6958995741641353,
+    -0.4541650985185672
+   ],
+   "n_pairs": 176,
+   "n_runs": 58
+  },
+  "T3": {
+   "status": "holds",
+   "n": 70,
+   "hits": 19,
+   "frac": 0.2714285714285714,
+   "wilson95": [
+    0.18119460808784751,
+    0.38544533470862496
+   ]
+  },
+  "T4": {
+   "status": "holds",
+   "spearman_rho": 0.6148415851093629,
+   "ci95": [
+    0.4570812628913997,
+    0.7636349691842873
+   ],
+   "n": 33
+  },
+  "T5": {
+   "Q1": {
+    "status": "not evaluable",
+    "n": 0
+   },
+   "Q2": {
+    "status": "not evaluable",
+    "n": 0
+   },
+   "zones_by_cell": {}
+  },
+  "T6": {
+   "status": "fails",
+   "margin_rule_agreement": 0.9142857142857143,
+   "gap_rule_agreement": 0.9571428571428572,
+   "difference": -0.04285714285714293,
+   "difference_ci95_descriptive": [
+    -0.04285714285714293,
+    -0.042857142857142816
+   ],
+   "n": 70
+  }
+ },
+ "sensitivity_zone_thresholds": {
+  "S>=0.98,F<0.95": {
+   "verdict": "partial",
+   "Q1": "fails",
+   "Q2": "holds",
+   "K1": "not triggered",
+   "K2": "not triggered",
+   "n_S": 29,
+   "n_M": 8,
+   "n_F": 33,
+   "Q1_frac": 0.7586206896551724,
+   "Q2_frac": 1.0
+  },
+  "S>=0.995,F<0.95": {
+   "verdict": "supported",
+   "Q1": "holds",
+   "Q2": "holds",
+   "K1": "not triggered",
+   "K2": "not triggered",
+   "n_S": 20,
+   "n_M": 17,
+   "n_F": 33,
+   "Q1_frac": 1.0,
+   "Q2_frac": 1.0
+  },
+  "S>=0.99,F<0.94": {
+   "verdict": "supported",
+   "Q1": "holds",
+   "Q2": "holds",
+   "K1": "not triggered",
+   "K2": "not triggered",
+   "n_S": 20,
+   "n_M": 20,
+   "n_F": 30,
+   "Q1_frac": 1.0,
+   "Q2_frac": 1.0
+  },
+  "S>=0.99,F<0.96": {
+   "verdict": "supported",
+   "Q1": "holds",
+   "Q2": "holds",
+   "K1": "not triggered",
+   "K2": "not triggered",
+   "n_S": 20,
+   "n_M": 11,
+   "n_F": 39,
+   "Q1_frac": 1.0,
+   "Q2_frac": 0.9743589743589743
+  }
+ },
+ "robustness_pooled_baselines": {
+  "n_S": 20,
+  "n_M": 17,
+  "n_F": 33,
+  "M_share_isr_any_gt_0.7": {
+   "n": 17,
+   "hits": 12,
+   "frac": 0.7058823529411765,
+   "wilson95": [
+    0.468664666737861,
+    0.8672020613444361
+   ]
+  },
+  "Q1_detail": {
+   "n": 20,
+   "hits": 20,
+   "frac": 1.0,
+   "wilson95": [
+    0.8388698745050667,
+    1.0
+   ]
+  },
+  "Q2_detail": {
+   "n": 33,
+   "hits": 33,
+   "frac": 1.0,
+   "wilson95": [
+    0.8957265699643882,
+    1.0
+   ]
+  },
+  "K1_detail": {
+   "n": 20,
+   "hits": 0,
+   "frac": 0.0,
+   "wilson95": [
+    -1.3877787807814457e-17,
+    0.16113012549493322
+   ]
+  },
+  "K2_detail": {
+   "n": 33,
+   "hits": 0,
+   "frac": 0.0,
+   "wilson95": [
+    0.0,
+    0.10427343003561192
+   ]
+  },
+  "Q1": "holds",
+  "Q2": "holds",
+  "K1": "not triggered",
+  "K2": "not triggered",
+  "verdict": "supported"
+ },
+ "PREREG_R1_rules_on_R2": {
+  "Dstar": {
+   "2": 2,
+   "3": 3,
+   "4": 4,
+   "5": 0,
+   "6": 4
+  },
+  "primary": {
+   "n_gap_le_-1": 26,
+   "n_gap_ge_0": 44,
+   "R1_detail": {
+    "n": 44,
+    "hits": 43,
+    "frac": 0.9772727272727273,
+    "wilson95": [
+     0.8819202086846235,
+     0.9959768516143629
+    ]
+   },
+   "R2_detail": {
+    "n": 26,
+    "hits": 22,
+    "frac": 0.8461538461538461,
+    "wilson95": [
+     0.6646841558168644,
+     0.9385006600107053
+    ]
+   },
+   "G1_detail": {
+    "n": 26,
+    "hits": 2,
+    "frac": 0.07692307692307693,
+    "wilson95": [
+     0.02135463918337556,
+     0.24141947480515052
+    ]
+   },
+   "G2_detail": {
+    "n": 44,
+    "hits": 1,
+    "frac": 0.022727272727272728,
+    "wilson95": [
+     0.004023148385637013,
+     0.11807979131537633
+    ]
+   },
+   "R1": "holds",
+   "R2": "holds",
+   "G1": "not triggered",
+   "G2": "not triggered",
+   "verdict": "replicates"
+  },
+  "R3": {
+   "status": "holds",
+   "n_runs": 70,
+   "n_boot": 2000,
+   "lo": 0.07673188781821025,
+   "hi": 0.9877503432875897,
+   "b": 4.360028417594945,
+   "m": -0.5000000000000195,
+   "rise": 0.9110184554693794,
+   "rise_ci95": [
+    0.8715117258608267,
+    0.987563674325873
+   ],
+   "b_ci95": [
+    2.6240720855477835,
+    18.06871567320783
+   ],
+   "m_ci95": [
+    -0.7500000000000187,
+    -0.10000000000002096
+   ],
+   "frac_boot_b_at_bound": 0.019,
+   "checks": {
+    "rise>=0.6": true,
+    "b_ci_lo>=1.695": true,
+    "m_ci_within[-1,0]": true
+   }
+  },
+  "secondary": {
+   "S1": {
+    "status": "holds",
+    "n": 33,
+    "hits": 17,
+    "frac": 0.5151515151515151,
+    "wilson95": [
+     0.3521810458621024,
+     0.6749621835307578
+    ]
+   },
+   "S2": {
+    "status": "holds",
+    "pearson_r": -0.5856683877653935,
+    "ci95": [
+     -0.7004569352139021,
+     -0.4576603719288305
+    ],
+    "n_pairs": 176,
+    "n_runs": 58
+   },
+   "S3": {
+    "status": "holds",
+    "n": 70,
+    "hits": 19,
+    "frac": 0.2714285714285714,
+    "wilson95": [
+     0.18119460808784751,
+     0.38544533470862496
+    ]
+   },
+   "S4": {
+    "status": "holds",
+    "spearman_rho": 0.45336475983170976,
+    "ci95": [
+     0.23191340248410747,
+     0.6559705244667062
+    ],
+    "n": 44,
+    "count_spearman_rho_descriptive": 0.7624858504341134
+   }
+  }
+ },
+ "descriptive": {
+  "by_zone_and_L": {
+   "F_L2": {
+    "runs": 12,
+    "share_isr_any>0.7": 1.0,
+    "share_isr_any<0.3": 0.0
+   },
+   "F_L3": {
+    "runs": 9,
+    "share_isr_any>0.7": 1.0,
+    "share_isr_any<0.3": 0.0
+   },
+   "F_L4": {
+    "runs": 6,
+    "share_isr_any>0.7": 1.0,
+    "share_isr_any<0.3": 0.0
+   },
+   "F_L6": {
+    "runs": 6,
+    "share_isr_any>0.7": 1.0,
+    "share_isr_any<0.3": 0.0
+   },
+   "M_L2": {
+    "runs": 3,
+    "share_isr_any>0.7": 1.0,
+    "share_isr_any<0.3": 0.0
+   },
+   "M_L3": {
+    "runs": 2,
+    "share_isr_any>0.7": 1.0,
+    "share_isr_any<0.3": 0.0
+   },
+   "M_L4": {
+    "runs": 3,
+    "share_isr_any>0.7": 0.6666666666666666,
+    "share_isr_any<0.3": 0.3333333333333333
+   },
+   "M_L6": {
+    "runs": 9,
+    "share_isr_any>0.7": 0.5555555555555556,
+    "share_isr_any<0.3": 0.2222222222222222
+   },
+   "S_L2": {
+    "runs": 3,
+    "share_isr_any>0.7": 0.0,
+    "share_isr_any<0.3": 1.0
+   },
+   "S_L3": {
+    "runs": 6,
+    "share_isr_any>0.7": 0.0,
+    "share_isr_any<0.3": 1.0
+   },
+   "S_L4": {
+    "runs": 8,
+    "share_isr_any>0.7": 0.0,
+    "share_isr_any<0.3": 1.0
+   },
+   "S_L6": {
+    "runs": 3,
+    "share_isr_any>0.7": 0.0,
+    "share_isr_any<0.3": 1.0
+   }
+  },
+  "isr_first_distribution": {
+   "lt_0.1": 40,
+   "gt_0.9": 19,
+   "between": 11
+  },
+  "isr_any_by_seed": {
+   "0": 0.6787727272727273,
+   "1": 0.5878333333333333,
+   "2": 0.6837916666666667
+  },
+  "latent_converged_by_L": {
+   "2": "18/18",
+   "3": "17/18",
+   "4": "17/18",
+   "6": "18/18"
+  },
+  "non_converged_latent": [
+   {
+    "name": "L3_k3_latent_s0",
+    "acc": 0.9445,
+    "steps": 1500,
+    "reached_final_stage": true
+   },
+   {
+    "name": "L4_k3_latent_s0",
+    "acc": 0.9495,
+    "steps": 1000,
+    "reached_final_stage": true
+   }
+  ],
+  "identity_patch_maxdiff_max": 0.0,
+  "zone_exceptions": []
+ },
+ "n_runs": {
+  "baseline": 72,
+  "latent": 72
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ]
+}
