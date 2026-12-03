@@ -21,22 +21,22 @@ KSTARS = [1, 2, 3, 4, 5, 6]
 SEEDS = [0, 1, 2]
 
 
-def cells():
+def cells(layers=LAYERS, kstars=KSTARS, seeds=SEEDS):
     out = []
     for cond in ["baseline", "latent"]:              # baselines first: D*(L) known early
-        for L in sorted(LAYERS, reverse=True):        # expensive cells first, for packing
-            for k in sorted(KSTARS, reverse=True):
-                for s in SEEDS:
+        for L in sorted(layers, reverse=True):        # expensive cells first, for packing
+            for k in sorted(kstars, reverse=True):
+                for s in seeds:
                     out.append((L, k, cond, s))
     return out
 
 
-def run_one(cell, out_dir, log_dir):
+def run_one(cell, out_dir, log_dir, model_dir, cell_seeded=False):
     L, k, cond, s = cell
     name = run_name(L, k, cond, s)
     cmd = [sys.executable, os.path.join(HERE, "run_cell.py"), "--L", str(L), "--kstar", str(k),
            "--cond", cond, "--seed", str(s), "--out", out_dir,
-           "--model_dir", os.path.join(ROOT, "results", "models"), "--threads", "1"]
+           "--model_dir", model_dir, "--threads", "1"] + (["--cell_seeded"] if cell_seeded else [])
     env = dict(os.environ, OMP_NUM_THREADS="1", MKL_NUM_THREADS="1")
     t0 = time.time()
     with open(os.path.join(log_dir, name + ".log"), "w") as fh:
@@ -47,13 +47,21 @@ def run_one(cell, out_dir, log_dir):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--workers", type=int, default=os.cpu_count())
-    p.add_argument("--out", default=os.path.join(ROOT, "results", "runs"))
+    p.add_argument("--root", default=os.path.join(ROOT, "results"),
+                   help="results root: runs/, logs/, models/ go under it")
+    p.add_argument("--layers", type=int, nargs="+", default=LAYERS)
+    p.add_argument("--kstars", type=int, nargs="+", default=KSTARS)
+    p.add_argument("--seeds", type=int, nargs="+", default=SEEDS)
+    p.add_argument("--cell_seeded", action="store_true")
     p.add_argument("--dry", action="store_true")
     a = p.parse_args()
-    log_dir = os.path.join(ROOT, "results", "logs")
+    a.out = os.path.join(a.root, "runs")
+    log_dir = os.path.join(a.root, "logs")
+    model_dir = os.path.join(a.root, "models")
+    grid = cells(a.layers, a.kstars, a.seeds)
     os.makedirs(a.out, exist_ok=True); os.makedirs(log_dir, exist_ok=True)
-    todo = [c for c in cells() if not os.path.exists(os.path.join(a.out, run_name(*c) + ".json"))]
-    total = len(cells())
+    todo = [c for c in grid if not os.path.exists(os.path.join(a.out, run_name(*c) + ".json"))]
+    total = len(grid)
     print(f"grid: {total} cells, {total - len(todo)} done, {len(todo)} to run, {a.workers} workers", flush=True)
     if a.dry:
         for c in todo:
@@ -62,13 +70,13 @@ def main():
     done = total - len(todo)
     t0 = time.time()
     with ThreadPoolExecutor(a.workers) as ex:
-        futs = {ex.submit(run_one, c, a.out, log_dir): c for c in todo}
+        futs = {ex.submit(run_one, c, a.out, log_dir, model_dir, a.cell_seeded): c for c in todo}
         for fut in as_completed(futs):
             name, rc, dt = fut.result()
             done += 1
             path = os.path.join(a.out, name + ".json")
             if rc != 0 or not os.path.exists(path):
-                print(f"[{done}/{total}] {name}: FAILED rc={rc} ({dt:.0f}s), see results/logs/{name}.log", flush=True)
+                print(f"[{done}/{total}] {name}: FAILED rc={rc} ({dt:.0f}s), see {log_dir}/{name}.log", flush=True)
                 continue
             r = json.load(open(path))
             line = (f"[{done}/{total}] {name}: acc={r['acc_at_kstar']:.3f} (chance {r['chance_at_kstar']:.3f}) "

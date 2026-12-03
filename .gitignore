@@ -2,3 +2,4 @@ results/models/
 __pycache__/
 *.pyc
 .pytest_cache/
+results_r1/models/

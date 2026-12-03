@@ -39,9 +39,19 @@ class Config:
     max_stage_steps: int = 5000
     max_steps: int = 20000
     extra_thoughts: int = 0    # robustness check only (T = k + extra); 0 in Phase 1
+    cell_seeded: bool = False  # replication R1: init/data streams depend on (seed, L, k*), not seed alone
 
     def to_dict(self):
         return asdict(self)
+
+    def eff_seed(self):
+        """Seed actually used for init and all random streams. Phase 1: the seed
+        itself, so runs with equal seed share init, data and curriculum prefix
+        across k* (and across conditions). With cell_seeded, every (L, k*) cell
+        gets its own streams; baseline and latent in the same cell stay paired."""
+        if not self.cell_seeded:
+            return self.seed
+        return 1_000_003 * self.seed + 10_007 * self.L + 101 * self.kstar + 7
 
 
 # Independent random streams per purpose, derived from the run seed.
@@ -65,7 +75,7 @@ def n_thoughts(cfg, k):
 
 
 def build_model(cfg):
-    seed_everything(cfg.seed)
+    seed_everything(cfg.eff_seed())
     return ThoughtModel(cfg.N, cfg.d, cfg.L, cfg.heads, cfg.ff_mult, cfg.dropout)
 
 
@@ -86,7 +96,7 @@ def accuracy(model, cfg, k, n, gen, chunk=2000):
 def train(cfg, log=print):
     model = build_model(cfg)
     opt = torch.optim.AdamW(model.parameters(), lr=cfg.lr, weight_decay=cfg.wd)
-    g_train, g_check, g_stage = gen_for(cfg.seed, "train"), gen_for(cfg.seed, "check"), gen_for(cfg.seed, "stage_eval")
+    g_train, g_check, g_stage = gen_for(cfg.eff_seed(), "train"), gen_for(cfg.eff_seed(), "check"), gen_for(cfg.eff_seed(), "stage_eval")
     curriculum_log, t0, step = [], time.time(), 0
     model.train()
     for kmax in range(1, cfg.kstar + 1):

@@ -37,6 +37,7 @@ def run(cfg, out_dir, model_dir=None, n_eval=N_EVAL, n_pairs=N_PAIRS, tag="", lo
     res = {
         "name": run_name(cfg.L, k, cfg.cond, cfg.seed, cfg.extra_thoughts, tag),
         "config": cfg.to_dict(),
+        "eff_seed": cfg.eff_seed(),
         "env": {"torch": torch.__version__, "python": platform.python_version(),
                 "device": "cpu", "threads": torch.get_num_threads(), "host": platform.node()},
         "steps": info["steps"],
@@ -44,18 +45,18 @@ def run(cfg, out_dir, model_dir=None, n_eval=N_EVAL, n_pairs=N_PAIRS, tag="", lo
         "curriculum_log": info["curriculum_log"],
         "wallclock_train_s": info["wallclock_train_s"],
     }
-    acc = accuracy(model, cfg, k, n_eval, gen_for(cfg.seed, "eval"))
+    acc = accuracy(model, cfg, k, n_eval, gen_for(cfg.eff_seed(), "eval"))
     res["acc_at_kstar"] = acc
     res["n_eval"] = n_eval
     res["converged"] = bool(acc >= CONVERGE_AT)
     res["chance_at_kstar"] = chance(k, cfg.N, gen=torch.Generator().manual_seed(12345))
-    g = gen_for(cfg.seed, "eval")
+    g = gen_for(cfg.eff_seed(), "eval")
     res["acc_by_k"] = {str(kk): accuracy(model, cfg, kk, 2000, g) for kk in range(1, k + 1)}
 
     if cfg.cond == "latent":
         T = n_thoughts(cfg, k)
-        res["identity_patch"] = metrics.identity_patch_check(model, cfg, k, 500, gen_for(cfg.seed, "ablation"))
-        gp = gen_for(cfg.seed, "pairs")
+        res["identity_patch"] = metrics.identity_patch_check(model, cfg, k, 500, gen_for(cfg.eff_seed(), "ablation"))
+        gp = gen_for(cfg.eff_seed(), "pairs")
         res["isr"], res["isr_outcomes"], res["isr_detail"] = {}, {}, {}
         for j in range(1, T + 1):
             r = metrics.isr(model, cfg, k, j, n_pairs, gp)
@@ -64,16 +65,16 @@ def run(cfg, out_dir, model_dir=None, n_eval=N_EVAL, n_pairs=N_PAIRS, tag="", lo
             res["isr_detail"][str(j)] = {kk: v for kk, v in r.items() if kk not in ("isr", "outcomes")}
         res["isr_first"] = res["isr"]["1"]
         res["isr_mean"] = sum(res["isr"].values()) / T
-        ab = metrics.ablations(model, cfg, k, n_eval, gen_for(cfg.seed, "ablation"))
+        ab = metrics.ablations(model, cfg, k, n_eval, gen_for(cfg.eff_seed(), "ablation"))
         res["ablation_clean_acc"] = ab["clean"]
         res["ablation_mean"] = ab["mean"]
         res["ablation_zero"] = ab["zero"]
         res["ablation_mean_drop"] = {j: ab["clean"] - v for j, v in ab["mean"].items()}
         res["ablation_zero_drop"] = {j: ab["clean"] - v for j, v in ab["zero"].items()}
-        pr = metrics.probe(model, cfg, k, gen_for(cfg.seed, "probe"))
+        pr = metrics.probe(model, cfg, k, gen_for(cfg.eff_seed(), "probe"))
         res["probe"] = pr["table"]
         res["probe_majority_baseline"] = pr["majority_baseline"]
-        at = metrics.attn_to_x(model, cfg, k, 2000, gen_for(cfg.seed, "attn"))
+        at = metrics.attn_to_x(model, cfg, k, 2000, gen_for(cfg.eff_seed(), "attn"))
         res["attn_to_x"] = at["mean_over_heads"]
         res["attn_to_x_maxhead"] = at["max_over_heads"]
         res["instrumented_forward_maxdiff"] = at["instrumented_forward_maxdiff"]
@@ -105,11 +106,12 @@ def main():
     p.add_argument("--model_dir", default="results/models")
     p.add_argument("--tag", default="")
     p.add_argument("--threads", type=int, default=1)
+    p.add_argument("--cell_seeded", action="store_true")
     a = p.parse_args()
     torch.set_num_threads(a.threads)
     cfg = Config(L=a.L, kstar=a.kstar, cond=a.cond, seed=a.seed, d=a.d,
                  extra_thoughts=a.extra_thoughts, max_steps=a.max_steps,
-                 max_stage_steps=a.max_stage_steps)
+                 max_stage_steps=a.max_stage_steps, cell_seeded=a.cell_seeded)
     r = run(cfg, a.out, a.model_dir, tag=a.tag)
     line = (f"{r['name']}: acc={r['acc_at_kstar']:.3f} chance={r['chance_at_kstar']:.3f} "
             f"converged={r['converged']} steps={r['steps']} {r['wallclock_s']:.0f}s")

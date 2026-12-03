@@ -181,3 +181,25 @@ def test_cached_forward_equals_full_recompute(L):
         torch.nn.functional.cross_entropy(m(prompt, 4, recompute=rec)[0], hops[:, -1]).backward()
         grads.append(torch.cat([p.grad.flatten() for p in m.parameters() if p.grad is not None]))
     assert (grads[0] - grads[1]).abs().max().item() < 1e-5 * max(1.0, grads[1].abs().max().item())
+
+
+# ---------------------------------------------------------------- replication R1: per-cell seeding
+def test_phase1_seeding_unchanged():
+    for s in (0, 1, 2):
+        assert Config(seed=s, L=4, kstar=3).eff_seed() == s
+
+
+def test_cell_seeding_independent_across_cells_paired_across_conditions():
+    base = dict(seed=100, cell_seeded=True)
+    seeds = {(L, k): Config(L=L, kstar=k, **base).eff_seed() for L in (2, 3, 4, 6) for k in range(1, 7)}
+    assert len(set(seeds.values())) == len(seeds)                       # every cell distinct
+    others = {Config(L=L, kstar=k, seed=s, cell_seeded=True).eff_seed()
+              for s in (101, 102, 103, 104, 105) for L in (2, 3, 4, 6) for k in range(1, 7)}
+    assert not (set(seeds.values()) & others)                           # distinct across replicate seeds
+    assert not ({0, 1, 2, 7} & (set(seeds.values()) | others))          # disjoint from Phase 1 / trial seeds
+    a = build_model(Config(L=2, kstar=3, cond="baseline", **base))
+    b = build_model(Config(L=2, kstar=3, cond="latent", **base))
+    c = build_model(Config(L=2, kstar=4, cond="latent", **base))
+    pa, pb, pc = (torch.cat([p.flatten() for p in m.parameters()]) for m in (a, b, c))
+    assert torch.equal(pa, pb)          # baseline/latent paired within a cell
+    assert not torch.equal(pb, pc)      # different k* -> different init
