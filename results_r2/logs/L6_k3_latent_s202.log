@@ -1,0 +1,4 @@
+  [latent L=6 k*=3 s202] stage 1 done at step 250 (mastered=True): {1: 1.0, 2: 0.194, 3: 0.227} (28s)
+  [latent L=6 k*=3 s202] stage 2 done at step 750 (mastered=True): {1: 1.0, 2: 1.0, 3: 0.299} (83s)
+  [latent L=6 k*=3 s202] stage 3 done at step 1250 (mastered=True): {1: 1.0, 2: 1.0, 3: 0.997} (145s)
+RESULT L6_k3_latent_s202: acc=0.996 chance=0.439 converged=True steps=1250 189s ISR_first=0.211 ISR_mean=0.101

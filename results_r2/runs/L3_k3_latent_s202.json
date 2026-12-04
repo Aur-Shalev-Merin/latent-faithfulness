@@ -1,0 +1,244 @@
+{
+ "name": "L3_k3_latent_s202",
+ "config": {
+  "L": 3,
+  "kstar": 3,
+  "cond": "latent",
+  "seed": 202,
+  "N": 10,
+  "d": 64,
+  "heads": 4,
+  "ff_mult": 4,
+  "dropout": 0.0,
+  "lr": 0.001,
+  "wd": 0.01,
+  "clip": 1.0,
+  "batch": 128,
+  "advance_at": 0.95,
+  "check_every": 250,
+  "check_n": 500,
+  "max_stage_steps": 5000,
+  "max_steps": 20000,
+  "extra_thoughts": 0,
+  "cell_seeded": true
+ },
+ "eff_seed": 202030937,
+ "env": {
+  "torch": "2.15.0+cu132",
+  "python": "3.13.18",
+  "device": "cpu",
+  "threads": 1,
+  "host": "vm"
+ },
+ "steps": 1750,
+ "reached_final_stage": true,
+ "curriculum_log": [
+  {
+   "stage_kmax": 1,
+   "steps": 250,
+   "stage_steps": 250,
+   "mastered": true,
+   "last_check_acc": 1.0,
+   "acc": {
+    "1": 1.0,
+    "2": 0.173,
+    "3": 0.348
+   },
+   "sec": 13.3
+  },
+  {
+   "stage_kmax": 2,
+   "steps": 750,
+   "stage_steps": 500,
+   "mastered": true,
+   "last_check_acc": 1.0,
+   "acc": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 0.335
+   },
+   "sec": 40.1
+  },
+  {
+   "stage_kmax": 3,
+   "steps": 1750,
+   "stage_steps": 1000,
+   "mastered": true,
+   "last_check_acc": 0.964,
+   "acc": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 0.96
+   },
+   "sec": 102.7
+  }
+ ],
+ "wallclock_train_s": 102.7,
+ "acc_at_kstar": 0.961,
+ "n_eval": 4000,
+ "converged": true,
+ "chance_at_kstar": 0.43859004974365234,
+ "acc_by_k": {
+  "1": 1.0,
+  "2": 0.9995,
+  "3": 0.965
+ },
+ "identity_patch": {
+  "maxdiff": 0.0,
+  "bitwise_equal": true
+ },
+ "isr": {
+  "1": 0.0095,
+  "2": 0.0125,
+  "3": 0.012
+ },
+ "isr_outcomes": {
+  "1": {
+   "B": 19,
+   "A": 1936,
+   "other": 45
+  },
+  "2": {
+   "B": 25,
+   "A": 1916,
+   "other": 59
+  },
+  "3": {
+   "B": 24,
+   "A": 1913,
+   "other": 63
+  }
+ },
+ "isr_detail": {
+  "1": {
+   "n_pairs": 2000,
+   "pair_accept_rate": 0.6735,
+   "isr_both_clean_correct": 0.0,
+   "outcomes_both_clean_correct": {
+    "B": 0,
+    "A": 1860,
+    "other": 0
+   },
+   "n_both_clean_correct": 1860
+  },
+  "2": {
+   "n_pairs": 2000,
+   "pair_accept_rate": 0.66225,
+   "isr_both_clean_correct": 0.0,
+   "outcomes_both_clean_correct": {
+    "B": 0,
+    "A": 1849,
+    "other": 0
+   },
+   "n_both_clean_correct": 1849
+  },
+  "3": {
+   "n_pairs": 2000,
+   "pair_accept_rate": 0.66,
+   "isr_both_clean_correct": 0.0,
+   "outcomes_both_clean_correct": {
+    "B": 0,
+    "A": 1824,
+    "other": 0
+   },
+   "n_both_clean_correct": 1824
+  }
+ },
+ "isr_first": 0.0095,
+ "isr_mean": 0.011333333333333334,
+ "ablation_clean_acc": 0.9674999713897705,
+ "ablation_mean": {
+  "1": 0.9629999995231628,
+  "2": 0.9674999713897705,
+  "3": 0.9649999737739563
+ },
+ "ablation_zero": {
+  "1": 0.9587500095367432,
+  "2": 0.9307500123977661,
+  "3": 0.9570000171661377
+ },
+ "ablation_mean_drop": {
+  "1": 0.004499971866607666,
+  "2": 0.0,
+  "3": 0.002499997615814209
+ },
+ "ablation_zero_drop": {
+  "1": 0.008749961853027344,
+  "2": 0.036749958992004395,
+  "3": 0.010499954223632812
+ },
+ "probe": [
+  [
+   0.1285,
+   0.2205,
+   0.2625,
+   0.289
+  ],
+  [
+   0.128,
+   0.2225,
+   0.29,
+   0.315
+  ],
+  [
+   0.124,
+   0.2045,
+   0.2815,
+   0.2875
+  ]
+ ],
+ "probe_majority_baseline": [
+  0.1015,
+  0.0995,
+  0.1115,
+  0.108
+ ],
+ "attn_to_x": {
+  "1": {
+   "BOT": 0.01323,
+   "t1": 0.02507,
+   "t2": 0.03278,
+   "t3": 0.05872,
+   "EOT": 0.50986
+  },
+  "2": {
+   "BOT": 0.0218,
+   "t1": 0.01268,
+   "t2": 0.0145,
+   "t3": 0.01944,
+   "EOT": 0.00674
+  },
+  "3": {
+   "BOT": 0.004,
+   "t1": 0.01069,
+   "t2": 0.00207,
+   "t3": 0.00647,
+   "EOT": 0.02427
+  }
+ },
+ "attn_to_x_maxhead": {
+  "1": {
+   "BOT": 0.02653,
+   "t1": 0.05142,
+   "t2": 0.07881,
+   "t3": 0.09718,
+   "EOT": 0.89796
+  },
+  "2": {
+   "BOT": 0.02719,
+   "t1": 0.03177,
+   "t2": 0.03458,
+   "t3": 0.04706,
+   "EOT": 0.02322
+  },
+  "3": {
+   "BOT": 0.01246,
+   "t1": 0.03935,
+   "t2": 0.00776,
+   "t3": 0.01478,
+   "EOT": 0.04031
+  }
+ },
+ "instrumented_forward_maxdiff": 8.821487426757812e-06,
+ "wallclock_s": 133.7
+}

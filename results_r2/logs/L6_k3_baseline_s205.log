@@ -1,0 +1,4 @@
+  [baseline L=6 k*=3 s205] stage 1 done at step 250 (mastered=True): {1: 1.0, 2: 0.21, 3: 0.361} (25s)
+  [baseline L=6 k*=3 s205] stage 2 done at step 750 (mastered=True): {1: 1.0, 2: 1.0, 3: 0.336} (73s)
+  [baseline L=6 k*=3 s205] stage 3 done at step 1250 (mastered=True): {1: 1.0, 2: 0.995, 3: 0.984} (121s)
+RESULT L6_k3_baseline_s205: acc=0.986 chance=0.439 converged=True steps=1250 125s

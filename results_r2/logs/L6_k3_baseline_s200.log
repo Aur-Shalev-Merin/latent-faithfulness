@@ -1,0 +1,4 @@
+  [baseline L=6 k*=3 s200] stage 1 done at step 250 (mastered=True): {1: 1.0, 2: 0.197, 3: 0.336} (25s)
+  [baseline L=6 k*=3 s200] stage 2 done at step 500 (mastered=True): {1: 1.0, 2: 1.0, 3: 0.299} (50s)
+  [baseline L=6 k*=3 s200] stage 3 done at step 1000 (mastered=True): {1: 1.0, 2: 0.999, 3: 0.987} (99s)
+RESULT L6_k3_baseline_s200: acc=0.987 chance=0.439 converged=True steps=1000 103s

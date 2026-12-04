@@ -1,0 +1,125 @@
+{
+ "name": "L6_k5_baseline_s205",
+ "config": {
+  "L": 6,
+  "kstar": 5,
+  "cond": "baseline",
+  "seed": 205,
+  "N": 10,
+  "d": 64,
+  "heads": 4,
+  "ff_mult": 4,
+  "dropout": 0.0,
+  "lr": 0.001,
+  "wd": 0.01,
+  "clip": 1.0,
+  "batch": 128,
+  "advance_at": 0.95,
+  "check_every": 250,
+  "check_n": 500,
+  "max_stage_steps": 5000,
+  "max_steps": 20000,
+  "extra_thoughts": 0,
+  "cell_seeded": true
+ },
+ "eff_seed": 205061169,
+ "env": {
+  "torch": "2.15.0+cu132",
+  "python": "3.13.18",
+  "device": "cpu",
+  "threads": 1,
+  "host": "vm"
+ },
+ "steps": 3500,
+ "reached_final_stage": true,
+ "curriculum_log": [
+  {
+   "stage_kmax": 1,
+   "steps": 250,
+   "stage_steps": 250,
+   "mastered": true,
+   "last_check_acc": 1.0,
+   "acc": {
+    "1": 1.0,
+    "2": 0.194,
+    "3": 0.348,
+    "4": 0.292,
+    "5": 0.434
+   },
+   "sec": 25.0
+  },
+  {
+   "stage_kmax": 2,
+   "steps": 500,
+   "stage_steps": 250,
+   "mastered": true,
+   "last_check_acc": 0.998,
+   "acc": {
+    "1": 1.0,
+    "2": 0.994,
+    "3": 0.272,
+    "4": 0.488,
+    "5": 0.425
+   },
+   "sec": 49.8
+  },
+  {
+   "stage_kmax": 3,
+   "steps": 1000,
+   "stage_steps": 500,
+   "mastered": true,
+   "last_check_acc": 0.998,
+   "acc": {
+    "1": 1.0,
+    "2": 0.999,
+    "3": 0.999,
+    "4": 0.38,
+    "5": 0.514
+   },
+   "sec": 95.8
+  },
+  {
+   "stage_kmax": 4,
+   "steps": 1750,
+   "stage_steps": 750,
+   "mastered": true,
+   "last_check_acc": 0.952,
+   "acc": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 1.0,
+    "4": 0.944,
+    "5": 0.466
+   },
+   "sec": 165.6
+  },
+  {
+   "stage_kmax": 5,
+   "steps": 3500,
+   "stage_steps": 1750,
+   "mastered": true,
+   "last_check_acc": 0.984,
+   "acc": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 0.997,
+    "4": 0.998,
+    "5": 0.982
+   },
+   "sec": 324.7
+  }
+ ],
+ "wallclock_train_s": 324.7,
+ "acc_at_kstar": 0.986,
+ "n_eval": 4000,
+ "converged": true,
+ "chance_at_kstar": 0.4964500069618225,
+ "acc_by_k": {
+  "1": 1.0,
+  "2": 1.0,
+  "3": 0.9935,
+  "4": 0.9995,
+  "5": 0.986
+ },
+ "wallclock_s": 330.1
+}

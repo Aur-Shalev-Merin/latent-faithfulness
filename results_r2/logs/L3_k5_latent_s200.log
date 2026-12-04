@@ -1,0 +1,6 @@
+  [latent L=3 k*=5 s200] stage 1 done at step 250 (mastered=True): {1: 1.0, 2: 0.211, 3: 0.268, 4: 0.287, 5: 0.255} (13s)
+  [latent L=3 k*=5 s200] stage 2 done at step 500 (mastered=True): {1: 1.0, 2: 1.0, 3: 0.343, 4: 0.334, 5: 0.337} (27s)
+  [latent L=3 k*=5 s200] stage 3 done at step 1250 (mastered=True): {1: 0.993, 2: 1.0, 3: 0.99, 4: 0.34, 5: 0.443} (75s)
+  [latent L=3 k*=5 s200] stage 4 done at step 2000 (mastered=True): {1: 1.0, 2: 1.0, 3: 0.999, 4: 0.976, 5: 0.424} (121s)
+  [latent L=3 k*=5 s200] stage 5 done at step 2250 (mastered=True): {1: 1.0, 2: 1.0, 3: 0.997, 4: 0.989, 5: 0.976} (136s)
+RESULT L3_k5_latent_s200: acc=0.973 chance=0.496 converged=True steps=2250 192s ISR_first=0.017 ISR_mean=0.447

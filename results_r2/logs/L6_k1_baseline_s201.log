@@ -1,0 +1,2 @@
+  [baseline L=6 k*=1 s201] stage 1 done at step 250 (mastered=True): {1: 1.0} (24s)
+RESULT L6_k1_baseline_s201: acc=1.000 chance=0.274 converged=True steps=250 27s

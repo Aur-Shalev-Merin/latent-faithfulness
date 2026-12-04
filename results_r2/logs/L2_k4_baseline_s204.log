@@ -1,0 +1,5 @@
+  [baseline L=2 k*=4 s204] stage 1 done at step 250 (mastered=True): {1: 0.993, 2: 0.198, 3: 0.366, 4: 0.332} (7s)
+  [baseline L=2 k*=4 s204] stage 2 done at step 1750 (mastered=True): {1: 1.0, 2: 0.978, 3: 0.35, 4: 0.322} (46s)
+  [baseline L=2 k*=4 s204] stage 3 done at step 6750 (mastered=False): {1: 1.0, 2: 0.998, 3: 0.803, 4: 0.346} (170s)
+  [baseline L=2 k*=4 s204] stage 4 done at step 11750 (mastered=False): {1: 1.0, 2: 0.999, 3: 0.882, 4: 0.681} (294s)
+RESULT L2_k4_baseline_s204: acc=0.686 chance=0.477 converged=False steps=11750 296s

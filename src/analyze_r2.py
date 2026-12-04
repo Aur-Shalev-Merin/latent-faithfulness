@@ -264,7 +264,8 @@ def fig_main(lat, prior, figdir):
         ax.set_title(title, loc="left")
         ax.set_ylim(-0.04, 1.09)
     axes[0].set_ylabel("ISR_any (one point per converged latent run)")
-    axes[1].legend(frameon=False, fontsize=8, loc="center left", bbox_to_anchor=(1.0, 0.5))
+    h, lab = axes[0].get_legend_handles_labels()   # R2 has every L, including L = 5
+    axes[1].legend(h, lab, frameon=False, fontsize=8, loc="center left", bbox_to_anchor=(1.0, 0.5))
     fig.suptitle("Thought use against the no-thought baseline's margin", x=0.01, ha="left", fontweight="bold", fontsize=10)
     fig.tight_layout()
     fig.savefig(os.path.join(figdir, "figR2_2_isr_vs_baseline_error.png"))
@@ -279,7 +280,8 @@ def fig_secondary(lat, sec, figdir):
     t2 = sec.get("T2", {})
     if "pearson_r" in t2:
         ax.text(0.98, 0.5, f"Pearson r = {t2['pearson_r']:.2f}\n95% CI [{t2['ci95'][0]:.2f}, {t2['ci95'][1]:.2f}]\n"
-                f"n = {t2['n_pairs']} pairs", transform=ax.transAxes, ha="right", va="center", fontsize=8, color=A.INK2)
+                f"n = {t2['n_pairs']} pairs", transform=ax.transAxes, ha="right", va="center", fontsize=8, color=A.INK2,
+                bbox=dict(facecolor=A.SURFACE, edgecolor="none", alpha=0.9), zorder=5)
     ax.set_xlabel("attention from the position holding t_j → x (mean over heads, max over layers)")
     ax.set_ylabel("ISR_j")
     ax.set_title("T2: attending to x predicts bypass of thought j", loc="left")
@@ -294,7 +296,8 @@ def fig_secondary(lat, sec, figdir):
     t4 = sec.get("T4", {})
     if "spearman_rho" in t4:
         ax.text(0.02, 0.94, f"Spearman ρ = {t4['spearman_rho']:.2f} [{t4['ci95'][0]:.2f}, {t4['ci95'][1]:.2f}]",
-                transform=ax.transAxes, fontsize=8, color=A.INK2)
+                transform=ax.transAxes, fontsize=8, color=A.INK2,
+                bbox=dict(facecolor=A.SURFACE, edgecolor="none", alpha=0.9), zorder=5)
     ax.set_xscale("log")
     ax.set_xlabel("baseline error of the run's cell (zone F runs)")
     ax.set_ylabel("share of thoughts with ISR_j > 0.5")

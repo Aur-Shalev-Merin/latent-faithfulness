@@ -1,0 +1,240 @@
+{
+ "note": "post hoc; written after the R2 results were seen",
+ "cell_agreement": {
+  "Phase 1 vs R1": {
+   "share_used_r": 0.9547240854746483,
+   "baseline_r": 0.984855396733577
+  },
+  "Phase 1 vs R2": {
+   "share_used_r": 0.8488603905860732,
+   "baseline_r": 0.9828874666300108
+  },
+  "R1 vs R2": {
+   "share_used_r": 0.9196086439721152,
+   "baseline_r": 0.973910998815326
+  },
+  "n_cells": 24
+ },
+ "boundary_cells": {
+  "L2k2": {
+   "Phase 1": {
+    "base_mean": 0.9548,
+    "share_used": 1.0
+   },
+   "R1": {
+    "base_mean": 0.9672,
+    "share_used": 0.833
+   },
+   "R2": {
+    "base_mean": 0.9647,
+    "share_used": 1.0
+   }
+  },
+  "L3k2": {
+   "Phase 1": {
+    "base_mean": 1.0,
+    "share_used": 0.0
+   },
+   "R1": {
+    "base_mean": 0.9999,
+    "share_used": 0.0
+   },
+   "R2": {
+    "base_mean": 0.9978,
+    "share_used": 0.333
+   }
+  },
+  "L3k3": {
+   "Phase 1": {
+    "base_mean": 0.9664,
+    "share_used": 1.0
+   },
+   "R1": {
+    "base_mean": 0.9427,
+    "share_used": 1.0
+   },
+   "R2": {
+    "base_mean": 0.9511,
+    "share_used": 0.833
+   }
+  },
+  "L4k3": {
+   "Phase 1": {
+    "base_mean": 0.9991,
+    "share_used": 0.0
+   },
+   "R1": {
+    "base_mean": 0.9968,
+    "share_used": 0.167
+   },
+   "R2": {
+    "base_mean": 0.9871,
+    "share_used": 0.333
+   }
+  },
+  "L4k4": {
+   "Phase 1": {
+    "base_mean": 0.9515,
+    "share_used": 0.667
+   },
+   "R1": {
+    "base_mean": 0.9283,
+    "share_used": 0.833
+   },
+   "R2": {
+    "base_mean": 0.9512,
+    "share_used": 0.833
+   }
+  },
+  "L6k4": {
+   "Phase 1": {
+    "base_mean": 0.981,
+    "share_used": 1.0
+   },
+   "R1": {
+    "base_mean": 0.9747,
+    "share_used": 0.667
+   },
+   "R2": {
+    "base_mean": 0.9798,
+    "share_used": 0.0
+   }
+  },
+  "L6k5": {
+   "Phase 1": {
+    "base_mean": 0.9483,
+    "share_used": 1.0
+   },
+   "R1": {
+    "base_mean": 0.9245,
+    "share_used": 1.0
+   },
+   "R2": {
+    "base_mean": 0.9458,
+    "share_used": 1.0
+   }
+  }
+ },
+ "Dstar_by_round": {
+  "Phase 1": {
+   "2": 2,
+   "3": 3,
+   "4": 4,
+   "6": 4
+  },
+  "R1": {
+   "2": 2,
+   "3": 2,
+   "4": 3,
+   "6": 4
+  },
+  "R2": {
+   "2": 2,
+   "3": 3,
+   "4": 4,
+   "5": 4,
+   "6": 4
+  }
+ },
+ "gap_rule_on_R2_under_each_Dstar": {
+  "Phase 1": {
+   "D*": {
+    "2": 2,
+    "3": 3,
+    "4": 4,
+    "6": 4
+   },
+   "R1_share_gap>=0_used": "79/88",
+   "R1_frac": 0.8977272727272727,
+   "R2_share_gap<=-1_bypassed": "47/54",
+   "R2_frac": 0.8703703703703703,
+   "run_agreement": 0.8873239436619719
+  },
+  "R1": {
+   "D*": {
+    "2": 2,
+    "3": 2,
+    "4": 3,
+    "6": 4
+   },
+   "R1_share_gap>=0_used": "83/100",
+   "R1_frac": 0.83,
+   "R2_share_gap<=-1_bypassed": "39/42",
+   "R2_frac": 0.9285714285714286,
+   "run_agreement": 0.8591549295774648
+  },
+  "R2": {
+   "D*": {
+    "2": 2,
+    "3": 3,
+    "4": 4,
+    "6": 4
+   },
+   "R1_share_gap>=0_used": "79/88",
+   "R1_frac": 0.8977272727272727,
+   "R2_share_gap<=-1_bypassed": "47/54",
+   "R2_frac": 0.8703703703703703,
+   "run_agreement": 0.8873239436619719
+  }
+ },
+ "zone_S_exceptions_by_band": {
+  "Phase 1 b>=0.999": "0/20 use a thought",
+  "Phase 1 0.99<=b<0.999": "0/0 use a thought",
+  "R1 b>=0.999": "1/36 use a thought",
+  "R1 0.99<=b<0.999": "3/18 use a thought",
+  "R2 b>=0.999": "1/36 use a thought",
+  "R2 0.99<=b<0.999": "7/29 use a thought"
+ },
+ "paired_twin_within_mixed_cells": {
+  "cells": [
+   "L3k2",
+   "L3k3",
+   "L4k2",
+   "L4k3",
+   "L4k4",
+   "L4k5",
+   "L5k3",
+   "L5k4",
+   "L6k3",
+   "L6k6"
+  ],
+  "n_runs": 57,
+  "spearman_rho": 0.20356998038607846,
+  "p": 0.12880702627440307
+ },
+ "zone_F_non_users": [
+  {
+   "name": "L4_k5_latent_s203",
+   "cell_baseline_mean": 0.8594583333333333,
+   "best_baseline_in_cell": 0.95475,
+   "latent_acc": 0.95325,
+   "isr_any": 0.4645,
+   "isr_by_thought": [
+    0.465,
+    0.024,
+    0.018,
+    0.019,
+    0.018
+   ],
+   "max_mean_ablation_drop": 0.3527500033378601,
+   "max_zero_ablation_drop": 0.3682500123977661
+  },
+  {
+   "name": "L6_k6_latent_s205",
+   "cell_baseline_mean": 0.9269166666666666,
+   "best_baseline_in_cell": 0.95725,
+   "latent_acc": 0.96,
+   "isr_any": 0.0255,
+   "isr_by_thought": [
+    0.025,
+    0.018,
+    0.017,
+    0.017,
+    0.015,
+    0.015
+   ],
+   "max_mean_ablation_drop": 0.009750008583068848,
+   "max_zero_ablation_drop": 0.009750008583068848
+  }
+ ]
+}

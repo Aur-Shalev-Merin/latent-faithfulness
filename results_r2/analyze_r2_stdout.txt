@@ -1,0 +1,8 @@
+# R2 analysis (auto-generated)
+
+Runs: {'baseline': 180, 'latent': 180}, seeds [200, 201, 202, 203, 204, 205]
+
+## Verdict (H2, three-zone margin hypothesis)
+
+**supported** — Q1 holds, Q2 holds, K1 not triggered, K2 not triggered
+

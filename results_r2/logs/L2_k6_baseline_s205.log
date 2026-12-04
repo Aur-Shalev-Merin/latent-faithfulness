@@ -1,0 +1,7 @@
+  [baseline L=2 k*=6 s205] stage 1 done at step 500 (mastered=True): {1: 1.0, 2: 0.189, 3: 0.368, 4: 0.285, 5: 0.449, 6: 0.239} (14s)
+  [baseline L=2 k*=6 s205] stage 2 done at step 3750 (mastered=True): {1: 1.0, 2: 0.956, 3: 0.317, 4: 0.363, 5: 0.398, 6: 0.428} (95s)
+  [baseline L=2 k*=6 s205] stage 3 done at step 8750 (mastered=False): {1: 1.0, 2: 0.995, 3: 0.801, 4: 0.447, 5: 0.443, 6: 0.524} (219s)
+  [baseline L=2 k*=6 s205] stage 4 done at step 13750 (mastered=False): {1: 1.0, 2: 1.0, 3: 0.861, 4: 0.696, 5: 0.435, 6: 0.519} (343s)
+  [baseline L=2 k*=6 s205] stage 5 done at step 18750 (mastered=False): {1: 0.999, 2: 0.998, 3: 0.889, 4: 0.71, 5: 0.687, 6: 0.487} (468s)
+  [baseline L=2 k*=6 s205] stage 6 done at step 20000 (mastered=False): {1: 1.0, 2: 0.995, 3: 0.901, 4: 0.765, 5: 0.703, 6: 0.654} (499s)
+RESULT L2_k6_baseline_s205: acc=0.667 chance=0.503 converged=False steps=20000 502s
