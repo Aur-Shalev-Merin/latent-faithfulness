@@ -211,6 +211,13 @@ def fig_cells(lat, base, figdir):
     cs = cell_shares(lat).merge(base, on=["L", "kstar"])
     fig, ax = plt.subplots(figsize=(9, 4.4))
     _zones(ax)
+    # cells whose points coincide share one label (otherwise the labels print on top of each other)
+    cs["_x"] = np.maximum(1 - cs.base_mean, E_FLOOR)
+    cs["_grp"] = list(zip(cs.share_used.round(3), np.round(np.log10(cs._x) / 0.1)))
+    labels = {g: ", ".join(f"L{int(r.L)}k{int(r.kstar)}" for _, r in s.iterrows()) for g, s in cs.groupby("_grp")}
+    for g, s in cs.groupby("_grp"):
+        ax.annotate(labels[g], (s._x.min(), s.share_used.iloc[0]), xytext=(4, 6 if len(s) > 1 else 4),
+                    textcoords="offset points", fontsize=7, color=A.INK2)
     for _, r in cs.iterrows():
         s = lat[(lat.L == r.L) & (lat.kstar == r.kstar)]
         h = int((s.isr_max > HI).sum())
@@ -221,8 +228,6 @@ def fig_cells(lat, base, figdir):
                     ecolor=A.L_COLORS[L], elinewidth=1, alpha=0.6, zorder=2)
         ax.scatter(x, r.share_used, s=40, marker=A.L_MARKERS[L], color=A.L_COLORS[L], edgecolor=A.SURFACE, linewidth=0.8,
                    zorder=3)
-        ax.annotate(f"L{L}k{int(r.kstar)}", (x, r.share_used), xytext=(4, 4), textcoords="offset points", fontsize=7,
-                    color=A.INK2)
     for L in LAYERS:
         ax.scatter([], [], marker=A.L_MARKERS[L], color=A.L_COLORS[L], label=f"L = {L}")
     ax.set_ylim(-0.04, 1.1)
@@ -266,9 +271,9 @@ def fig_twin(df, lat, u3, figdir):
             ax.scatter(s.twin_c, s.isr_max, s=22, marker=A.L_MARKERS[L], color=A.L_COLORS[L], edgecolor=A.SURFACE,
                        linewidth=0.7, label=f"L = {L}")
     if "spearman_rho" in u3:
-        ax.text(0.02, 0.5, f"Spearman ρ = {u3['spearman_rho']:.2f}\none-sided p = {u3['p_one_sided']:.3f}\n"
+        ax.text(0.02, 0.33, f"Spearman ρ = {u3['spearman_rho']:.2f}\none-sided p = {u3['p_one_sided']:.3f}\n"
                 f"n = {u3['n_runs']} runs", transform=ax.transAxes, fontsize=8, color=A.INK2, va="center",
-                bbox=dict(facecolor=A.SURFACE, edgecolor="none", alpha=0.9))
+                bbox=dict(facecolor=A.SURFACE, edgecolor="none", alpha=0.9), zorder=5)
     ax.set_xlabel("twin baseline accuracy minus its cell's mean")
     ax.set_ylabel("ISR_any of the latent run")
     ax.set_title("U3: does the paired twin predict thought use? (mixed cells)", loc="left", fontsize=9.5)

@@ -1,0 +1,4 @@
+  [latent L=5 k*=3 s314] stage 1 done at step 250 (mastered=True): {1: 1.0, 2: 0.254, 3: 0.323} (20s)
+  [latent L=5 k*=3 s314] stage 2 done at step 500 (mastered=True): {1: 1.0, 2: 0.997, 3: 0.323} (41s)
+  [latent L=5 k*=3 s314] stage 3 done at step 1500 (mastered=True): {1: 1.0, 2: 1.0, 3: 0.995} (130s)
+RESULT L5_k3_latent_s314: acc=0.996 chance=0.439 converged=True steps=1500 165s ISR_first=0.002 ISR_mean=0.002

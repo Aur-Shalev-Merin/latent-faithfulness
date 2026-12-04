@@ -1,0 +1,5 @@
+  [latent L=6 k*=4 s302] stage 1 done at step 250 (mastered=True): {1: 1.0, 2: 0.219, 3: 0.31, 4: 0.251} (26s)
+  [latent L=6 k*=4 s302] stage 2 done at step 500 (mastered=True): {1: 1.0, 2: 1.0, 3: 0.312, 4: 0.328} (52s)
+  [latent L=6 k*=4 s302] stage 3 done at step 1000 (mastered=True): {1: 1.0, 2: 1.0, 3: 0.999, 4: 0.405} (109s)
+  [latent L=6 k*=4 s302] stage 4 done at step 2000 (mastered=True): {1: 1.0, 2: 1.0, 3: 1.0, 4: 0.997} (229s)
+RESULT L6_k4_latent_s302: acc=0.998 chance=0.477 converged=True steps=2000 286s ISR_first=0.000 ISR_mean=0.000

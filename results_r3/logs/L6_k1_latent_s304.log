@@ -1,0 +1,2 @@
+  [latent L=6 k*=1 s304] stage 1 done at step 250 (mastered=True): {1: 0.99} (24s)
+RESULT L6_k1_latent_s304: acc=0.991 chance=0.274 converged=True steps=250 40s ISR_first=0.007 ISR_mean=0.007

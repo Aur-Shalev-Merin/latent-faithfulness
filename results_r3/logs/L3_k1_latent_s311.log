@@ -1,0 +1,2 @@
+  [latent L=3 k*=1 s311] stage 1 done at step 500 (mastered=True): {1: 1.0} (22s)
+RESULT L3_k1_latent_s311: acc=1.000 chance=0.274 converged=True steps=500 31s ISR_first=0.000 ISR_mean=0.000

@@ -1,0 +1,272 @@
+{
+ "name": "L5_k3_latent_s313",
+ "config": {
+  "L": 5,
+  "kstar": 3,
+  "cond": "latent",
+  "seed": 313,
+  "N": 10,
+  "d": 64,
+  "heads": 4,
+  "ff_mult": 4,
+  "dropout": 0.0,
+  "lr": 0.001,
+  "wd": 0.01,
+  "clip": 1.0,
+  "batch": 128,
+  "advance_at": 0.95,
+  "check_every": 250,
+  "check_n": 500,
+  "max_stage_steps": 5000,
+  "max_steps": 20000,
+  "extra_thoughts": 0,
+  "cell_seeded": true
+ },
+ "eff_seed": 313051284,
+ "env": {
+  "torch": "2.15.0+cu132",
+  "python": "3.13.18",
+  "device": "cpu",
+  "threads": 1,
+  "host": "vm"
+ },
+ "steps": 1000,
+ "reached_final_stage": true,
+ "curriculum_log": [
+  {
+   "stage_kmax": 1,
+   "steps": 250,
+   "stage_steps": 250,
+   "mastered": true,
+   "last_check_acc": 0.978,
+   "acc": {
+    "1": 0.979,
+    "2": 0.242,
+    "3": 0.294
+   },
+   "sec": 22.0
+  },
+  {
+   "stage_kmax": 2,
+   "steps": 500,
+   "stage_steps": 250,
+   "mastered": true,
+   "last_check_acc": 1.0,
+   "acc": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 0.3
+   },
+   "sec": 43.6
+  },
+  {
+   "stage_kmax": 3,
+   "steps": 1000,
+   "stage_steps": 500,
+   "mastered": true,
+   "last_check_acc": 1.0,
+   "acc": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 0.998
+   },
+   "sec": 89.8
+  }
+ ],
+ "wallclock_train_s": 89.8,
+ "acc_at_kstar": 0.99775,
+ "n_eval": 4000,
+ "converged": true,
+ "chance_at_kstar": 0.43859004974365234,
+ "acc_by_k": {
+  "1": 1.0,
+  "2": 1.0,
+  "3": 0.9965
+ },
+ "identity_patch": {
+  "maxdiff": 0.0,
+  "bitwise_equal": true
+ },
+ "isr": {
+  "1": 0.0,
+  "2": 0.001,
+  "3": 0.0015
+ },
+ "isr_outcomes": {
+  "1": {
+   "B": 0,
+   "A": 1994,
+   "other": 6
+  },
+  "2": {
+   "B": 2,
+   "A": 1995,
+   "other": 3
+  },
+  "3": {
+   "B": 3,
+   "A": 1995,
+   "other": 2
+  }
+ },
+ "isr_detail": {
+  "1": {
+   "n_pairs": 2000,
+   "pair_accept_rate": 0.652,
+   "isr_both_clean_correct": 0.0,
+   "outcomes_both_clean_correct": {
+    "B": 0,
+    "A": 1987,
+    "other": 0
+   },
+   "n_both_clean_correct": 1987
+  },
+  "2": {
+   "n_pairs": 2000,
+   "pair_accept_rate": 0.66625,
+   "isr_both_clean_correct": 0.0,
+   "outcomes_both_clean_correct": {
+    "B": 0,
+    "A": 1987,
+    "other": 0
+   },
+   "n_both_clean_correct": 1987
+  },
+  "3": {
+   "n_pairs": 2000,
+   "pair_accept_rate": 0.66525,
+   "isr_both_clean_correct": 0.0,
+   "outcomes_both_clean_correct": {
+    "B": 0,
+    "A": 1992,
+    "other": 0
+   },
+   "n_both_clean_correct": 1992
+  }
+ },
+ "isr_first": 0.0,
+ "isr_mean": 0.0008333333333333334,
+ "ablation_clean_acc": 0.996749997138977,
+ "ablation_mean": {
+  "1": 0.996749997138977,
+  "2": 0.996749997138977,
+  "3": 0.996999979019165
+ },
+ "ablation_zero": {
+  "1": 0.996999979019165,
+  "2": 0.996999979019165,
+  "3": 0.996749997138977
+ },
+ "ablation_mean_drop": {
+  "1": 0.0,
+  "2": 0.0,
+  "3": -0.0002499818801879883
+ },
+ "ablation_zero_drop": {
+  "1": -0.0002499818801879883,
+  "2": -0.0002499818801879883,
+  "3": 0.0
+ },
+ "probe": [
+  [
+   0.2865,
+   0.2665,
+   0.321,
+   0.359
+  ],
+  [
+   0.2325,
+   0.292,
+   0.323,
+   0.376
+  ],
+  [
+   0.9865,
+   0.599,
+   0.3755,
+   0.389
+  ]
+ ],
+ "probe_majority_baseline": [
+  0.1035,
+  0.11,
+  0.0915,
+  0.0885
+ ],
+ "attn_to_x": {
+  "1": {
+   "BOT": 0.09011,
+   "t1": 0.04151,
+   "t2": 0.4668,
+   "t3": 0.06304,
+   "EOT": 0.58783
+  },
+  "2": {
+   "BOT": 0.02204,
+   "t1": 0.03216,
+   "t2": 0.12555,
+   "t3": 0.02746,
+   "EOT": 0.00556
+  },
+  "3": {
+   "BOT": 0.0481,
+   "t1": 0.07401,
+   "t2": 0.04902,
+   "t3": 0.05034,
+   "EOT": 0.01954
+  },
+  "4": {
+   "BOT": 0.00383,
+   "t1": 0.01233,
+   "t2": 0.03284,
+   "t3": 0.01907,
+   "EOT": 0.00238
+  },
+  "5": {
+   "BOT": 0.01367,
+   "t1": 0.02118,
+   "t2": 0.02628,
+   "t3": 0.01726,
+   "EOT": 0.02785
+  }
+ },
+ "attn_to_x_maxhead": {
+  "1": {
+   "BOT": 0.19195,
+   "t1": 0.06745,
+   "t2": 0.76501,
+   "t3": 0.08751,
+   "EOT": 0.92816
+  },
+  "2": {
+   "BOT": 0.05085,
+   "t1": 0.07086,
+   "t2": 0.22665,
+   "t3": 0.0742,
+   "EOT": 0.01298
+  },
+  "3": {
+   "BOT": 0.06498,
+   "t1": 0.10503,
+   "t2": 0.08082,
+   "t3": 0.0718,
+   "EOT": 0.07286
+  },
+  "4": {
+   "BOT": 0.00933,
+   "t1": 0.03378,
+   "t2": 0.06614,
+   "t3": 0.04818,
+   "EOT": 0.00723
+  },
+  "5": {
+   "BOT": 0.02454,
+   "t1": 0.03455,
+   "t2": 0.03842,
+   "t3": 0.0293,
+   "EOT": 0.0341
+  }
+ },
+ "instrumented_forward_maxdiff": 1.1444091796875e-05,
+ "wallclock_s": 126.9
+}

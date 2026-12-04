@@ -1,0 +1,561 @@
+{
+ "primary": {
+  "n_P": 40,
+  "n_N": 160,
+  "n_B": 59,
+  "A1_detail": {
+   "n": 40,
+   "hits": 40,
+   "frac": 1.0,
+   "wilson95": [
+    0.9123754607496077,
+    1.0
+   ]
+  },
+  "P_used": {
+   "n": 40,
+   "hits": 0,
+   "frac": 0.0,
+   "wilson95": [
+    -6.938893903907228e-18,
+    0.08762453925039232
+   ]
+  },
+  "N_used": {
+   "n": 160,
+   "hits": 16,
+   "frac": 0.1,
+   "wilson95": [
+    0.06249389743784216,
+    0.156263731882184
+   ]
+  },
+  "fisher_one_sided_p": 0.02400169572170089,
+  "A1": "holds",
+  "A2": "holds",
+  "KA": "not triggered",
+  "KB": "not triggered",
+  "verdict": "supported"
+ },
+ "cluster_bootstrap_descriptive": {
+  "difference": 0.1,
+  "ci95": [
+   0.0375,
+   0.16875
+  ],
+  "n_cells_P": 2,
+  "n_cells_N": 8
+ },
+ "secondary": {
+  "U1": {
+   "status": "holds",
+   "K1": "not triggered",
+   "Q1_detail": {
+    "n": 200,
+    "hits": 178,
+    "frac": 0.89,
+    "wilson95": [
+     0.8390720169908702,
+     0.9262280983928396
+    ]
+   },
+   "K1_detail": {
+    "n": 200,
+    "hits": 16,
+    "frac": 0.08,
+    "wilson95": [
+     0.04984015517626642,
+     0.12599048979512317
+    ]
+   }
+  },
+  "U2": {
+   "status": "holds",
+   "pearson_r": 0.9504070762096721,
+   "n_cells": 13,
+   "cells": [
+    {
+     "L": 2,
+     "kstar": 1,
+     "share_used": 0.0,
+     "n_conv": 20,
+     "share_used_prior": 0.0,
+     "n_conv_prior": 15
+    },
+    {
+     "L": 3,
+     "kstar": 1,
+     "share_used": 0.0,
+     "n_conv": 20,
+     "share_used_prior": 0.0,
+     "n_conv_prior": 15
+    },
+    {
+     "L": 3,
+     "kstar": 2,
+     "share_used": 0.1,
+     "n_conv": 20,
+     "share_used_prior": 0.1333,
+     "n_conv_prior": 15
+    },
+    {
+     "L": 4,
+     "kstar": 1,
+     "share_used": 0.0,
+     "n_conv": 20,
+     "share_used_prior": 0.0,
+     "n_conv_prior": 15
+    },
+    {
+     "L": 4,
+     "kstar": 2,
+     "share_used": 0.2,
+     "n_conv": 20,
+     "share_used_prior": 0.1333,
+     "n_conv_prior": 15
+    },
+    {
+     "L": 4,
+     "kstar": 3,
+     "share_used": 0.25,
+     "n_conv": 20,
+     "share_used_prior": 0.2143,
+     "n_conv_prior": 14
+    },
+    {
+     "L": 5,
+     "kstar": 1,
+     "share_used": 0.0,
+     "n_conv": 20,
+     "share_used_prior": 0.0,
+     "n_conv_prior": 6
+    },
+    {
+     "L": 5,
+     "kstar": 2,
+     "share_used": 0.05,
+     "n_conv": 20,
+     "share_used_prior": 0.0,
+     "n_conv_prior": 6
+    },
+    {
+     "L": 5,
+     "kstar": 3,
+     "share_used": 0.55,
+     "n_conv": 20,
+     "share_used_prior": 0.6,
+     "n_conv_prior": 5
+    },
+    {
+     "L": 6,
+     "kstar": 1,
+     "share_used": 0.0,
+     "n_conv": 20,
+     "share_used_prior": 0.0,
+     "n_conv_prior": 15
+    },
+    {
+     "L": 6,
+     "kstar": 2,
+     "share_used": 0.2,
+     "n_conv": 20,
+     "share_used_prior": 0.0,
+     "n_conv_prior": 15
+    },
+    {
+     "L": 6,
+     "kstar": 3,
+     "share_used": 0.3684,
+     "n_conv": 19,
+     "share_used_prior": 0.4,
+     "n_conv_prior": 15
+    },
+    {
+     "L": 6,
+     "kstar": 4,
+     "share_used": 0.6,
+     "n_conv": 20,
+     "share_used_prior": 0.5,
+     "n_conv_prior": 14
+    }
+   ]
+  },
+  "U3": {
+   "status": "fails",
+   "spearman_rho": 0.05473112606398642,
+   "p_one_sided": 0.24660830425976668,
+   "n_runs": 159,
+   "mixed_cells": [
+    "L3k2",
+    "L4k2",
+    "L4k3",
+    "L5k2",
+    "L5k3",
+    "L6k2",
+    "L6k3",
+    "L6k4"
+   ]
+  }
+ },
+ "sensitivity_zone_thresholds": {
+  "P>=0.998,N>=0.99": {
+   "verdict": "supported",
+   "A1": "holds",
+   "A2": "holds",
+   "KA": "not triggered",
+   "KB": "not triggered",
+   "n_P": 120,
+   "n_N": 80,
+   "n_B": 59,
+   "A1_frac": 0.9666666666666667,
+   "P_used_frac": 0.03333333333333333,
+   "N_used_frac": 0.15,
+   "fisher_p": 0.003517501463402593
+  },
+  "P>=0.9995,N>=0.99": {
+   "verdict": "supported",
+   "A1": "holds",
+   "A2": "holds",
+   "KA": "not triggered",
+   "KB": "not triggered",
+   "n_P": 40,
+   "n_N": 160,
+   "n_B": 59,
+   "A1_frac": 1.0,
+   "P_used_frac": 0.0,
+   "N_used_frac": 0.1,
+   "fisher_p": 0.02400169572170089
+  },
+  "P>=0.999,N>=0.985": {
+   "verdict": "supported",
+   "A1": "holds",
+   "A2": "holds",
+   "KA": "not triggered",
+   "KB": "not triggered",
+   "n_P": 40,
+   "n_N": 160,
+   "n_B": 59,
+   "A1_frac": 1.0,
+   "P_used_frac": 0.0,
+   "N_used_frac": 0.1,
+   "fisher_p": 0.02400169572170089
+  },
+  "P>=0.999,N>=0.995": {
+   "verdict": "partial",
+   "A1": "holds",
+   "A2": "fails",
+   "KA": "not triggered",
+   "KB": "not triggered",
+   "n_P": 40,
+   "n_N": 140,
+   "n_B": 79,
+   "A1_frac": 1.0,
+   "P_used_frac": 0.0,
+   "N_used_frac": 0.07857142857142857,
+   "fisher_p": 0.05750714849110696
+  }
+ },
+ "robustness_pooled_baselines": {
+  "n_P": 100,
+  "n_N": 100,
+  "n_B": 59,
+  "A1_detail": {
+   "n": 100,
+   "hits": 96,
+   "frac": 0.96,
+   "wilson95": [
+    0.9016278276739262,
+    0.984336949448152
+   ]
+  },
+  "P_used": {
+   "n": 100,
+   "hits": 4,
+   "frac": 0.04,
+   "wilson95": [
+    0.015663050551848016,
+    0.09837217232607373
+   ]
+  },
+  "N_used": {
+   "n": 100,
+   "hits": 12,
+   "frac": 0.12,
+   "wilson95": [
+    0.06999337365267776,
+    0.19812268002908368
+   ]
+  },
+  "fisher_one_sided_p": 0.03259847153122868,
+  "A1": "holds",
+  "A2": "holds",
+  "KA": "not triggered",
+  "KB": "not triggered",
+  "verdict": "supported"
+ },
+ "descriptive": {
+  "cells": [
+   {
+    "cell": "L2k1",
+    "base_mean": 0.998775,
+    "base_sd": 0.005419810153987245,
+    "base_min": 0.97575,
+    "zone": "N",
+    "n_conv": 20,
+    "used": 0,
+    "share_used": 0.0,
+    "wilson95": [
+     -1.3877787807814457e-17,
+     0.16113012549493322
+    ],
+    "bypassed": 20
+   },
+   {
+    "cell": "L3k1",
+    "base_mean": 0.9988250000000001,
+    "base_sd": 0.005254759747124495,
+    "base_min": 0.9765,
+    "zone": "N",
+    "n_conv": 20,
+    "used": 0,
+    "share_used": 0.0,
+    "wilson95": [
+     -1.3877787807814457e-17,
+     0.16113012549493322
+    ],
+    "bypassed": 20
+   },
+   {
+    "cell": "L3k2",
+    "base_mean": 0.9970000000000001,
+    "base_sd": 0.013357680621236117,
+    "base_min": 0.94025,
+    "zone": "N",
+    "n_conv": 20,
+    "used": 2,
+    "share_used": 0.1,
+    "wilson95": [
+     0.027865893984153206,
+     0.30103820641179335
+    ],
+    "bypassed": 18
+   },
+   {
+    "cell": "L4k1",
+    "base_mean": 0.9987,
+    "base_sd": 0.005813776741499457,
+    "base_min": 0.974,
+    "zone": "N",
+    "n_conv": 20,
+    "used": 0,
+    "share_used": 0.0,
+    "wilson95": [
+     -1.3877787807814457e-17,
+     0.16113012549493322
+    ],
+    "bypassed": 20
+   },
+   {
+    "cell": "L4k2",
+    "base_mean": 0.9984624999999999,
+    "base_sd": 0.005666310295811634,
+    "base_min": 0.9745,
+    "zone": "N",
+    "n_conv": 20,
+    "used": 4,
+    "share_used": 0.2,
+    "wilson95": [
+     0.0806563532712,
+     0.41602172202575993
+    ],
+    "bypassed": 16
+   },
+   {
+    "cell": "L4k3",
+    "base_mean": 0.9906124999999999,
+    "base_sd": 0.017507794316877958,
+    "base_min": 0.944,
+    "zone": "N",
+    "n_conv": 20,
+    "used": 5,
+    "share_used": 0.25,
+    "wilson95": [
+     0.11186005278940309,
+     0.4687050099580636
+    ],
+    "bypassed": 14
+   },
+   {
+    "cell": "L5k1",
+    "base_mean": 0.9999874999999999,
+    "base_sd": 5.5901699437482994e-05,
+    "base_min": 0.99975,
+    "zone": "P",
+    "n_conv": 20,
+    "used": 0,
+    "share_used": 0.0,
+    "wilson95": [
+     -1.3877787807814457e-17,
+     0.16113012549493322
+    ],
+    "bypassed": 20
+   },
+   {
+    "cell": "L5k2",
+    "base_mean": 0.9964999999999999,
+    "base_sd": 0.0072275059394830915,
+    "base_min": 0.977,
+    "zone": "N",
+    "n_conv": 20,
+    "used": 1,
+    "share_used": 0.05,
+    "wilson95": [
+     0.008881219432873136,
+     0.23613589351256675
+    ],
+    "bypassed": 19
+   },
+   {
+    "cell": "L5k3",
+    "base_mean": 0.9840375,
+    "base_sd": 0.018151641037890257,
+    "base_min": 0.9375,
+    "zone": "B",
+    "n_conv": 20,
+    "used": 11,
+    "share_used": 0.55,
+    "wilson95": [
+     0.3420820083075997,
+     0.7418049791429071
+    ],
+    "bypassed": 8
+   },
+   {
+    "cell": "L6k1",
+    "base_mean": 0.9996,
+    "base_sd": 0.0017888543819998529,
+    "base_min": 0.992,
+    "zone": "P",
+    "n_conv": 20,
+    "used": 0,
+    "share_used": 0.0,
+    "wilson95": [
+     -1.3877787807814457e-17,
+     0.16113012549493322
+    ],
+    "bypassed": 20
+   },
+   {
+    "cell": "L6k2",
+    "base_mean": 0.997075,
+    "base_sd": 0.0046340416598540796,
+    "base_min": 0.9865,
+    "zone": "N",
+    "n_conv": 20,
+    "used": 4,
+    "share_used": 0.2,
+    "wilson95": [
+     0.0806563532712,
+     0.41602172202575993
+    ],
+    "bypassed": 11
+   },
+   {
+    "cell": "L6k3",
+    "base_mean": 0.9844625,
+    "base_sd": 0.015828495913849078,
+    "base_min": 0.95075,
+    "zone": "B",
+    "n_conv": 19,
+    "used": 7,
+    "share_used": 0.3684210526315789,
+    "wilson95": [
+     0.19149272376273843,
+     0.5896084250184328
+    ],
+    "bypassed": 11
+   },
+   {
+    "cell": "L6k4",
+    "base_mean": 0.9732375,
+    "base_sd": 0.017054378007143114,
+    "base_min": 0.9325,
+    "zone": "B",
+    "n_conv": 20,
+    "used": 12,
+    "share_used": 0.6,
+    "wilson95": [
+     0.3865779423152061,
+     0.7811960325858074
+    ],
+    "bypassed": 6
+   }
+  ],
+  "isr_any_by_seed": {
+   "300": 0.08454166666666667,
+   "301": 0.3316538461538462,
+   "302": 0.0011923076923076924,
+   "303": 0.4556923076923077,
+   "304": 0.1700769230769231,
+   "305": 0.12576923076923077,
+   "306": 0.3218846153846154,
+   "307": 0.10515384615384615,
+   "308": 0.08773076923076924,
+   "309": 0.17684615384615385,
+   "310": 0.1914230769230769,
+   "311": 0.1541153846153846,
+   "312": 0.3045769230769231,
+   "313": 0.15261538461538462,
+   "314": 0.1188846153846154,
+   "315": 0.15365384615384614,
+   "316": 0.34507692307692306,
+   "317": 0.18976923076923077,
+   "318": 0.14607692307692308,
+   "319": 0.22403846153846152
+  },
+  "latent_converged_by_L": {
+   "2": "20/20",
+   "3": "40/40",
+   "4": "60/60",
+   "5": "60/60",
+   "6": "79/80"
+  },
+  "non_converged_latent": [
+   {
+    "name": "L6_k3_latent_s300",
+    "acc": 0.947,
+    "steps": 1000,
+    "reached_final_stage": true
+   }
+  ],
+  "identity_patch_maxdiff_max": 0.0,
+  "zone_P_users": [],
+  "zone_P_between_thresholds": []
+ },
+ "n_runs": {
+  "baseline": 260,
+  "latent": 260
+ },
+ "seeds": [
+  300,
+  301,
+  302,
+  303,
+  304,
+  305,
+  306,
+  307,
+  308,
+  309,
+  310,
+  311,
+  312,
+  313,
+  314,
+  315,
+  316,
+  317,
+  318,
+  319
+ ]
+}
