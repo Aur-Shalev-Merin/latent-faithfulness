@@ -1,4 +1,4 @@
-"""Launch the Phase 1 grid. Resumable (skips cells whose JSON exists), parallel
+"""Launch a grid of runs (Phase 1, R1, R2, R3). Resumable (skips cells whose JSON exists), parallel
 (one single-threaded process per CPU core), baselines first.
 
 Usage: python src/grid.py [--workers 4] [--dry]
@@ -21,11 +21,14 @@ KSTARS = [1, 2, 3, 4, 5, 6]
 SEEDS = [0, 1, 2]
 
 
-def cells(layers=LAYERS, kstars=KSTARS, seeds=SEEDS):
+def cells(layers=LAYERS, kstars=KSTARS, seeds=SEEDS, only=None):
+    """All (L, k*, cond, seed); with `only` (a set of (L, k*) pairs), just those cells."""
     out = []
     for cond in ["baseline", "latent"]:              # baselines first: D*(L) known early
         for L in sorted(layers, reverse=True):        # expensive cells first, for packing
             for k in sorted(kstars, reverse=True):
+                if only is not None and (L, k) not in only:
+                    continue
                 for s in seeds:
                     out.append((L, k, cond, s))
     return out
@@ -52,13 +55,18 @@ def main():
     p.add_argument("--layers", type=int, nargs="+", default=LAYERS)
     p.add_argument("--kstars", type=int, nargs="+", default=KSTARS)
     p.add_argument("--seeds", type=int, nargs="+", default=SEEDS)
+    p.add_argument("--cells", nargs="+", default=None, metavar="L:K",
+                   help="run only these (L, k*) cells, e.g. 2:1 4:3 (must lie within --layers x --kstars)")
     p.add_argument("--cell_seeded", action="store_true")
     p.add_argument("--dry", action="store_true")
     a = p.parse_args()
     a.out = os.path.join(a.root, "runs")
     log_dir = os.path.join(a.root, "logs")
     model_dir = os.path.join(a.root, "models")
-    grid = cells(a.layers, a.kstars, a.seeds)
+    only = None if a.cells is None else {tuple(int(x) for x in c.split(":")) for c in a.cells}
+    grid = cells(a.layers, a.kstars, a.seeds, only)
+    if only is not None and len({(L, k) for L, k, _, _ in grid}) != len(only):
+        sys.exit("grid: some --cells are outside --layers x --kstars")
     os.makedirs(a.out, exist_ok=True); os.makedirs(log_dir, exist_ok=True)
     todo = [c for c in grid if not os.path.exists(os.path.join(a.out, run_name(*c) + ".json"))]
     total = len(grid)

@@ -216,3 +216,15 @@ def test_r2_seeds_distinct_from_all_earlier_runs():
     assert max(r2) < 2 ** 32                                         # numpy seed range
     m = build_model(Config(L=5, kstar=3, cond="latent", seed=200, cell_seeded=True))
     assert len(m.body.layers) == 5
+
+
+def test_r3_seeds_distinct_from_all_earlier_runs():
+    cells = [(2, 1), (3, 1), (3, 2), (4, 1), (4, 2), (4, 3), (5, 1), (5, 2), (5, 3), (6, 1), (6, 2), (6, 3), (6, 4)]
+    r3 = {Config(L=L, kstar=k, seed=s, cell_seeded=True).eff_seed() for s in range(300, 320) for L, k in cells}
+    r2 = {Config(L=L, kstar=k, seed=s, cell_seeded=True).eff_seed()
+          for s in range(200, 206) for L in (2, 3, 4, 5, 6) for k in range(1, 7)}
+    r1 = {Config(L=L, kstar=k, seed=s, cell_seeded=True).eff_seed()
+          for s in range(100, 106) for L in (2, 3, 4, 6) for k in range(1, 7)}
+    assert len(r3) == 20 * len(cells)
+    assert not (r3 & r2) and not (r3 & r1) and not (r3 & {0, 1, 2, 7})
+    assert max(r3) < 2 ** 32
