@@ -1,0 +1,21 @@
+..................................................................       [100%]
+=============================== warnings summary ===============================
+tests/test_analyze_r1.py::test_predicted_step_replicates
+tests/test_analyze_r1.py::test_reversed_is_falsified
+tests/test_analyze_r1.py::test_all_load_bearing_triggers_g1_only
+tests/test_analyze_r1.py::test_too_few_runs_not_evaluable
+tests/test_analyze_r1.py::test_secondary_rules
+  /home/user/latent-faithfulness/src/analyze_r1.py:192: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+    "count_spearman_rho_descriptive": float(spearmanr(hi.gap, hi.n_load_bearing).statistic)}
+
+tests/test_analyze_r1.py::test_reversed_is_falsified
+  /home/user/latent-faithfulness/src/analyze_r1.py:182: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+    rho = float(spearmanr(hi.gap, hi.frac_load_bearing).statistic)
+
+tests/test_analyze_r1.py::test_reversed_is_falsified
+tests/test_analyze_r2.py::test_reversed_world_falsified
+  /usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1396: RuntimeWarning: All-NaN slice encountered
+    return _nanquantile_unchecked(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+66 passed, 1 deselected, 8 warnings in 128.33s (0:02:08)

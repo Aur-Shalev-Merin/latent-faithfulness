@@ -228,3 +228,31 @@ def test_r3_seeds_distinct_from_all_earlier_runs():
     assert len(r3) == 20 * len(cells)
     assert not (r3 & r2) and not (r3 & r1) and not (r3 & {0, 1, 2, 7})
     assert max(r3) < 2 ** 32
+
+
+def test_r4_seeds_distinct_from_all_earlier_runs():
+    cells = [(2, 2), (3, 2), (3, 3), (4, 2), (4, 3), (4, 4), (5, 2), (5, 3), (5, 4), (6, 2), (6, 3), (6, 4)]
+    r4 = {Config(L=L, kstar=k, seed=s, cell_seeded=True).eff_seed() for s in range(400, 420) for L, k in cells}
+    r3_cells = [(2, 1), (3, 1), (3, 2), (4, 1), (4, 2), (4, 3), (5, 1), (5, 2), (5, 3), (6, 1), (6, 2), (6, 3), (6, 4)]
+    r3 = {Config(L=L, kstar=k, seed=s, cell_seeded=True).eff_seed() for s in range(300, 320) for L, k in r3_cells}
+    r2 = {Config(L=L, kstar=k, seed=s, cell_seeded=True).eff_seed()
+          for s in range(200, 206) for L in (2, 3, 4, 5, 6) for k in range(1, 7)}
+    r1 = {Config(L=L, kstar=k, seed=s, cell_seeded=True).eff_seed()
+          for s in range(100, 106) for L in (2, 3, 4, 6) for k in range(1, 7)}
+    pilot = {Config(L=L, kstar=k, seed=s, cell_seeded=True).eff_seed()
+             for s in (900, 901, 902) for L, k in [(2, 2), (3, 3), (4, 4), (5, 4)]}
+    assert len(r4) == 20 * len(cells)
+    assert not (r4 & r3) and not (r4 & r2) and not (r4 & r1) and not (r4 & pilot) and not (r4 & {0, 1, 2, 7})
+    assert max(r4) < 2 ** 32
+
+
+def test_extra_steps_zero_is_unchanged_and_decay_reaches_zero():
+    from train import train
+    base = Config(L=2, kstar=1, cond="latent", seed=5, check_every=50, max_steps=100)
+    m0, i0 = train(base, log=lambda *_: None)
+    m1, i1 = train(Config(**{**base.to_dict(), "extra_steps": 0}), log=lambda *_: None)
+    assert i0["steps"] == i1["steps"] and "snapshot_state" not in i0
+    assert all(torch.equal(a, b) for a, b in zip(m0.state_dict().values(), m1.state_dict().values()))
+    m2, i2 = train(Config(**{**base.to_dict(), "extra_steps": 20, "extra_lr_decay": True}), log=lambda *_: None)
+    assert i2["steps"] == i2["curriculum_steps"] + 20 and i2["curriculum_steps"] == i0["steps"]
+    assert all(torch.equal(a, b) for a, b in zip(m0.state_dict().values(), i2["snapshot_state"].values()))
