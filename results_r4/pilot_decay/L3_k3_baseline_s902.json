@@ -1,0 +1,62 @@
+{
+ "name": "L3_k3_baseline_s902",
+ "set": "B",
+ "L": 3,
+ "kstar": 3,
+ "seed": 902,
+ "eff_seed": 902033037,
+ "curriculum_steps": 2500,
+ "acc_snapshot_eval4000": 0.93975,
+ "acc_final_eval4000": 0.99625,
+ "extra_log": [
+  {
+   "extra_step": 250,
+   "acc": 0.962
+  },
+  {
+   "extra_step": 500,
+   "acc": 0.978
+  },
+  {
+   "extra_step": 750,
+   "acc": 0.9625
+  },
+  {
+   "extra_step": 1000,
+   "acc": 0.976
+  },
+  {
+   "extra_step": 1250,
+   "acc": 0.988
+  },
+  {
+   "extra_step": 1500,
+   "acc": 0.9925
+  },
+  {
+   "extra_step": 1750,
+   "acc": 0.989
+  },
+  {
+   "extra_step": 2000,
+   "acc": 0.993
+  },
+  {
+   "extra_step": 2250,
+   "acc": 0.9965
+  },
+  {
+   "extra_step": 2500,
+   "acc": 0.9975
+  },
+  {
+   "extra_step": 2750,
+   "acc": 0.997
+  },
+  {
+   "extra_step": 3000,
+   "acc": 0.9985
+  }
+ ],
+ "wallclock_train_s": 220.8
+}

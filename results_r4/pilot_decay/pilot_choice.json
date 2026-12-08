@@ -1,0 +1,139 @@
+{
+ "E": 3000,
+ "lr_decay": true,
+ "criteria": {
+  "i_setA_k2_all_ge_0.999": true,
+  "ii_median_F_minus_M": 0.00012499999999998623,
+  "ii_holds": true,
+  "iii_min_F_minus_M": -0.0017500000000000293,
+  "iii_holds": true
+ },
+ "runs": [
+  {
+   "name": "L2_k2_baseline_s900",
+   "F": 1.0,
+   "M": 1.0,
+   "F_minus_M": 0.0,
+   "snapshot_matches_pilot1": true
+  },
+  {
+   "name": "L2_k2_baseline_s901",
+   "F": 0.9995,
+   "M": 0.9985,
+   "F_minus_M": 0.0010000000000000009,
+   "snapshot_matches_pilot1": true
+  },
+  {
+   "name": "L2_k2_baseline_s902",
+   "F": 1.0,
+   "M": 0.9995,
+   "F_minus_M": 0.0004999999999999449,
+   "snapshot_matches_pilot1": true
+  },
+  {
+   "name": "L3_k2_baseline_s313",
+   "F": 1.0,
+   "M": 1.0,
+   "F_minus_M": 0.0,
+   "snapshot_matches_pilot1": true
+  },
+  {
+   "name": "L3_k3_baseline_s900",
+   "F": 0.9995,
+   "M": 0.996,
+   "F_minus_M": 0.0035000000000000586,
+   "snapshot_matches_pilot1": true
+  },
+  {
+   "name": "L3_k3_baseline_s901",
+   "F": 0.99375,
+   "M": 0.9955,
+   "F_minus_M": -0.0017500000000000293,
+   "snapshot_matches_pilot1": true
+  },
+  {
+   "name": "L3_k3_baseline_s902",
+   "F": 0.99625,
+   "M": 0.989,
+   "F_minus_M": 0.007249999999999979,
+   "snapshot_matches_pilot1": true
+  },
+  {
+   "name": "L4_k2_baseline_s303",
+   "F": 1.0,
+   "M": 1.0,
+   "F_minus_M": 0.0,
+   "snapshot_matches_pilot1": true
+  },
+  {
+   "name": "L4_k3_baseline_s317",
+   "F": 0.99875,
+   "M": 0.9985,
+   "F_minus_M": 0.00024999999999997247,
+   "snapshot_matches_pilot1": true
+  },
+  {
+   "name": "L4_k4_baseline_s900",
+   "F": 0.99325,
+   "M": 0.9755,
+   "F_minus_M": 0.017749999999999932,
+   "snapshot_matches_pilot1": true
+  },
+  {
+   "name": "L4_k4_baseline_s901",
+   "F": 0.98875,
+   "M": 0.99,
+   "F_minus_M": -0.0012499999999999734,
+   "snapshot_matches_pilot1": true
+  },
+  {
+   "name": "L4_k4_baseline_s902",
+   "F": 0.9965,
+   "M": 0.9845,
+   "F_minus_M": 0.01200000000000001,
+   "snapshot_matches_pilot1": true
+  },
+  {
+   "name": "L5_k2_baseline_s301",
+   "F": 1.0,
+   "M": 1.0,
+   "F_minus_M": 0.0,
+   "snapshot_matches_pilot1": true
+  },
+  {
+   "name": "L5_k4_baseline_s900",
+   "F": 1.0,
+   "M": 1.0,
+   "F_minus_M": 0.0,
+   "snapshot_matches_pilot1": true
+  },
+  {
+   "name": "L5_k4_baseline_s901",
+   "F": 1.0,
+   "M": 1.0,
+   "F_minus_M": 0.0,
+   "snapshot_matches_pilot1": true
+  },
+  {
+   "name": "L5_k4_baseline_s902",
+   "F": 0.99975,
+   "M": 0.991,
+   "F_minus_M": 0.008750000000000036,
+   "snapshot_matches_pilot1": true
+  },
+  {
+   "name": "L6_k2_baseline_s308",
+   "F": 1.0,
+   "M": 1.0,
+   "F_minus_M": 0.0,
+   "snapshot_matches_pilot1": true
+  },
+  {
+   "name": "L6_k4_baseline_s310",
+   "F": 1.0,
+   "M": 0.999,
+   "F_minus_M": 0.0010000000000000009,
+   "snapshot_matches_pilot1": true
+  }
+ ]
+}

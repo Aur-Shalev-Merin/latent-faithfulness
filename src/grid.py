@@ -34,13 +34,14 @@ def cells(layers=LAYERS, kstars=KSTARS, seeds=SEEDS, only=None):
     return out
 
 
-def run_one(cell, out_dir, log_dir, model_dir, cell_seeded=False, extra_steps=0):
+def run_one(cell, out_dir, log_dir, model_dir, cell_seeded=False, extra_steps=0, extra_lr_decay=False):
     L, k, cond, s = cell
     name = run_name(L, k, cond, s)
     cmd = [sys.executable, os.path.join(HERE, "run_cell.py"), "--L", str(L), "--kstar", str(k),
            "--cond", cond, "--seed", str(s), "--out", out_dir,
            "--model_dir", model_dir, "--threads", "1"] + (["--cell_seeded"] if cell_seeded else []) \
-        + (["--extra_steps", str(extra_steps)] if extra_steps else [])
+        + (["--extra_steps", str(extra_steps)] if extra_steps else []) \
+        + (["--extra_lr_decay"] if extra_lr_decay else [])
     env = dict(os.environ, OMP_NUM_THREADS="1", MKL_NUM_THREADS="1")
     t0 = time.time()
     with open(os.path.join(log_dir, name + ".log"), "w") as fh:
@@ -60,6 +61,7 @@ def main():
                    help="run only these (L, k*) cells, e.g. 2:1 4:3 (must lie within --layers x --kstars)")
     p.add_argument("--cell_seeded", action="store_true")
     p.add_argument("--extra_steps", type=int, default=0, help="R4: fixed extra training after the curriculum")
+    p.add_argument("--extra_lr_decay", action="store_true", help="R4: decay the learning rate to 0 over the extra steps")
     p.add_argument("--dry", action="store_true")
     a = p.parse_args()
     a.out = os.path.join(a.root, "runs")
@@ -80,7 +82,7 @@ def main():
     done = total - len(todo)
     t0 = time.time()
     with ThreadPoolExecutor(a.workers) as ex:
-        futs = {ex.submit(run_one, c, a.out, log_dir, model_dir, a.cell_seeded, a.extra_steps): c for c in todo}
+        futs = {ex.submit(run_one, c, a.out, log_dir, model_dir, a.cell_seeded, a.extra_steps, a.extra_lr_decay): c for c in todo}
         for fut in as_completed(futs):
             name, rc, dt = fut.result()
             done += 1

@@ -1,0 +1,62 @@
+{
+ "name": "L5_k4_baseline_s902",
+ "set": "B",
+ "L": 5,
+ "kstar": 4,
+ "seed": 902,
+ "eff_seed": 902053152,
+ "curriculum_steps": 3750,
+ "acc_snapshot_eval4000": 0.9645,
+ "acc_final_eval4000": 0.99975,
+ "extra_log": [
+  {
+   "extra_step": 250,
+   "acc": 0.969
+  },
+  {
+   "extra_step": 500,
+   "acc": 0.975
+  },
+  {
+   "extra_step": 750,
+   "acc": 0.9845
+  },
+  {
+   "extra_step": 1000,
+   "acc": 0.9935
+  },
+  {
+   "extra_step": 1250,
+   "acc": 0.9895
+  },
+  {
+   "extra_step": 1500,
+   "acc": 0.9945
+  },
+  {
+   "extra_step": 1750,
+   "acc": 0.9945
+  },
+  {
+   "extra_step": 2000,
+   "acc": 0.998
+  },
+  {
+   "extra_step": 2250,
+   "acc": 0.999
+  },
+  {
+   "extra_step": 2500,
+   "acc": 0.9995
+  },
+  {
+   "extra_step": 2750,
+   "acc": 1.0
+  },
+  {
+   "extra_step": 3000,
+   "acc": 1.0
+  }
+ ],
+ "wallclock_train_s": 444.5
+}

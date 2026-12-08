@@ -95,6 +95,7 @@ def run(cfg, out_dir, model_dir=None, n_eval=N_EVAL, n_pairs=N_PAIRS, tag="", lo
                            for j in range(1, n_thoughts(cfg, k) + 1)}
             sres["isr_max"] = max(sres["isr"].values())
         res["extra_steps"] = cfg.extra_steps
+        res["extra_lr_decay"] = cfg.extra_lr_decay
         res["snapshot"] = sres
 
     res["wallclock_s"] = round(time.time() - t0, 1)
@@ -126,11 +127,13 @@ def main():
     p.add_argument("--threads", type=int, default=1)
     p.add_argument("--cell_seeded", action="store_true")
     p.add_argument("--extra_steps", type=int, default=0, help="R4: fixed extra training after the curriculum")
+    p.add_argument("--extra_lr_decay", action="store_true", help="R4: decay the learning rate to 0 over the extra steps")
     a = p.parse_args()
     torch.set_num_threads(a.threads)
     cfg = Config(L=a.L, kstar=a.kstar, cond=a.cond, seed=a.seed, d=a.d,
                  extra_thoughts=a.extra_thoughts, max_steps=a.max_steps,
-                 max_stage_steps=a.max_stage_steps, cell_seeded=a.cell_seeded, extra_steps=a.extra_steps)
+                 max_stage_steps=a.max_stage_steps, cell_seeded=a.cell_seeded, extra_steps=a.extra_steps,
+                 extra_lr_decay=a.extra_lr_decay)
     r = run(cfg, a.out, a.model_dir, tag=a.tag)
     line = (f"{r['name']}: acc={r['acc_at_kstar']:.3f} chance={r['chance_at_kstar']:.3f} "
             f"converged={r['converged']} steps={r['steps']} {r['wallclock_s']:.0f}s")

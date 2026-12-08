@@ -1,0 +1,62 @@
+{
+ "name": "L4_k4_baseline_s901",
+ "set": "B",
+ "L": 4,
+ "kstar": 4,
+ "seed": 901,
+ "eff_seed": 901043142,
+ "curriculum_steps": 3250,
+ "acc_snapshot_eval4000": 0.94025,
+ "acc_final_eval4000": 0.98875,
+ "extra_log": [
+  {
+   "extra_step": 250,
+   "acc": 0.9355
+  },
+  {
+   "extra_step": 500,
+   "acc": 0.956
+  },
+  {
+   "extra_step": 750,
+   "acc": 0.96
+  },
+  {
+   "extra_step": 1000,
+   "acc": 0.9665
+  },
+  {
+   "extra_step": 1250,
+   "acc": 0.9725
+  },
+  {
+   "extra_step": 1500,
+   "acc": 0.9685
+  },
+  {
+   "extra_step": 1750,
+   "acc": 0.984
+  },
+  {
+   "extra_step": 2000,
+   "acc": 0.982
+  },
+  {
+   "extra_step": 2250,
+   "acc": 0.9825
+  },
+  {
+   "extra_step": 2500,
+   "acc": 0.989
+  },
+  {
+   "extra_step": 2750,
+   "acc": 0.988
+  },
+  {
+   "extra_step": 3000,
+   "acc": 0.9915
+  }
+ ],
+ "wallclock_train_s": 316.1
+}

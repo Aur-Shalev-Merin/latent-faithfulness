@@ -1,0 +1,62 @@
+{
+ "name": "L2_k2_baseline_s900",
+ "set": "B",
+ "L": 2,
+ "kstar": 2,
+ "seed": 900,
+ "eff_seed": 900022923,
+ "curriculum_steps": 2000,
+ "acc_snapshot_eval4000": 0.97125,
+ "acc_final_eval4000": 1.0,
+ "extra_log": [
+  {
+   "extra_step": 250,
+   "acc": 0.988
+  },
+  {
+   "extra_step": 500,
+   "acc": 0.9915
+  },
+  {
+   "extra_step": 750,
+   "acc": 0.997
+  },
+  {
+   "extra_step": 1000,
+   "acc": 0.9935
+  },
+  {
+   "extra_step": 1250,
+   "acc": 0.9985
+  },
+  {
+   "extra_step": 1500,
+   "acc": 0.998
+  },
+  {
+   "extra_step": 1750,
+   "acc": 0.9995
+  },
+  {
+   "extra_step": 2000,
+   "acc": 1.0
+  },
+  {
+   "extra_step": 2250,
+   "acc": 1.0
+  },
+  {
+   "extra_step": 2500,
+   "acc": 1.0
+  },
+  {
+   "extra_step": 2750,
+   "acc": 1.0
+  },
+  {
+   "extra_step": 3000,
+   "acc": 1.0
+  }
+ ],
+ "wallclock_train_s": 123.4
+}
