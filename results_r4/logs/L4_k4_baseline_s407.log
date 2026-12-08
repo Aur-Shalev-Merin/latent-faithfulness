@@ -1,0 +1,5 @@
+  [baseline L=4 k*=4 s407] stage 1 done at step 500 (mastered=True): {1: 1.0, 2: 0.2, 3: 0.361, 4: 0.313} (27s)
+  [baseline L=4 k*=4 s407] stage 2 done at step 750 (mastered=True): {1: 0.999, 2: 0.993, 3: 0.31, 4: 0.436} (38s)
+  [baseline L=4 k*=4 s407] stage 3 done at step 1250 (mastered=True): {1: 0.999, 2: 0.977, 3: 0.992, 4: 0.387} (64s)
+  [baseline L=4 k*=4 s407] stage 4 done at step 3500 (mastered=True): {1: 1.0, 2: 1.0, 3: 1.0, 4: 0.941} (175s)
+RESULT L4_k4_baseline_s407: acc=0.993 chance=0.477 converged=True steps=6500 323s
