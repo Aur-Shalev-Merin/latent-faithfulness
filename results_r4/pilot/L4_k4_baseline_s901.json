@@ -1,0 +1,95 @@
+{
+ "name": "L4_k4_baseline_s901",
+ "set": "B",
+ "L": 4,
+ "kstar": 4,
+ "seed": 901,
+ "eff_seed": 901043142,
+ "curriculum_steps": 3250,
+ "acc_snapshot_eval4000": 0.94025,
+ "acc_final_eval4000": 0.988,
+ "extra_log": [
+  {
+   "extra_step": 250,
+   "acc": 0.9375
+  },
+  {
+   "extra_step": 500,
+   "acc": 0.944
+  },
+  {
+   "extra_step": 750,
+   "acc": 0.9525
+  },
+  {
+   "extra_step": 1000,
+   "acc": 0.969
+  },
+  {
+   "extra_step": 1250,
+   "acc": 0.947
+  },
+  {
+   "extra_step": 1500,
+   "acc": 0.9665
+  },
+  {
+   "extra_step": 1750,
+   "acc": 0.971
+  },
+  {
+   "extra_step": 2000,
+   "acc": 0.9765
+  },
+  {
+   "extra_step": 2250,
+   "acc": 0.9755
+  },
+  {
+   "extra_step": 2500,
+   "acc": 0.98
+  },
+  {
+   "extra_step": 2750,
+   "acc": 0.98
+  },
+  {
+   "extra_step": 3000,
+   "acc": 0.99
+  },
+  {
+   "extra_step": 3250,
+   "acc": 0.9805
+  },
+  {
+   "extra_step": 3500,
+   "acc": 0.983
+  },
+  {
+   "extra_step": 3750,
+   "acc": 0.9775
+  },
+  {
+   "extra_step": 4000,
+   "acc": 0.982
+  },
+  {
+   "extra_step": 4250,
+   "acc": 0.9715
+  },
+  {
+   "extra_step": 4500,
+   "acc": 0.9915
+  },
+  {
+   "extra_step": 4750,
+   "acc": 0.9705
+  },
+  {
+   "extra_step": 5000,
+   "acc": 0.9865
+  }
+ ],
+ "wallclock_train_s": 447.8,
+ "wallclock_snapshot_s": 170.7
+}

@@ -13,7 +13,7 @@ import torch
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from task import chance  # noqa: E402
-from train import Config, train, accuracy, gen_for, n_thoughts  # noqa: E402
+from train import Config, build_model, train, accuracy, gen_for, n_thoughts  # noqa: E402
 import metrics  # noqa: E402
 
 CONVERGE_AT = 0.95
@@ -79,6 +79,24 @@ def run(cfg, out_dir, model_dir=None, n_eval=N_EVAL, n_pairs=N_PAIRS, tag="", lo
         res["attn_to_x_maxhead"] = at["max_over_heads"]
         res["instrumented_forward_maxdiff"] = at["instrumented_forward_maxdiff"]
 
+    if "snapshot_state" in info:
+        # R4: also evaluate the end-of-curriculum model (the R1-R3 measurement point) on the same fresh
+        # samples and the same patching pairs. Done last, so every final-point metric above is computed
+        # exactly as in R1-R3.
+        snap = build_model(cfg)
+        snap.load_state_dict(info["snapshot_state"])
+        snap.eval()
+        sres = {"curriculum_steps": info["curriculum_steps"], "wallclock_s": info["wallclock_snapshot_s"],
+                "acc_at_kstar": accuracy(snap, cfg, k, n_eval, gen_for(cfg.eff_seed(), "eval"))}
+        sres["converged"] = bool(sres["acc_at_kstar"] >= CONVERGE_AT)
+        if cfg.cond == "latent":
+            gp = gen_for(cfg.eff_seed(), "pairs")
+            sres["isr"] = {str(j): metrics.isr(snap, cfg, k, j, n_pairs, gp)["isr"]
+                           for j in range(1, n_thoughts(cfg, k) + 1)}
+            sres["isr_max"] = max(sres["isr"].values())
+        res["extra_steps"] = cfg.extra_steps
+        res["snapshot"] = sres
+
     res["wallclock_s"] = round(time.time() - t0, 1)
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, res["name"] + ".json")
@@ -107,11 +125,12 @@ def main():
     p.add_argument("--tag", default="")
     p.add_argument("--threads", type=int, default=1)
     p.add_argument("--cell_seeded", action="store_true")
+    p.add_argument("--extra_steps", type=int, default=0, help="R4: fixed extra training after the curriculum")
     a = p.parse_args()
     torch.set_num_threads(a.threads)
     cfg = Config(L=a.L, kstar=a.kstar, cond=a.cond, seed=a.seed, d=a.d,
                  extra_thoughts=a.extra_thoughts, max_steps=a.max_steps,
-                 max_stage_steps=a.max_stage_steps, cell_seeded=a.cell_seeded)
+                 max_stage_steps=a.max_stage_steps, cell_seeded=a.cell_seeded, extra_steps=a.extra_steps)
     r = run(cfg, a.out, a.model_dir, tag=a.tag)
     line = (f"{r['name']}: acc={r['acc_at_kstar']:.3f} chance={r['chance_at_kstar']:.3f} "
             f"converged={r['converged']} steps={r['steps']} {r['wallclock_s']:.0f}s")

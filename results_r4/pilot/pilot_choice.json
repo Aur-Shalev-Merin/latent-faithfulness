@@ -1,0 +1,26 @@
+{
+ "E": 5000,
+ "rule_table": {
+  "1000": {
+   "setA_all_within_0.002": false,
+   "setB_median_gap": 0.01750000000000007,
+   "qualifies": false
+  },
+  "2000": {
+   "setA_all_within_0.002": false,
+   "setB_median_gap": 0.004500000000000004,
+   "qualifies": false
+  },
+  "3000": {
+   "setA_all_within_0.002": false,
+   "setB_median_gap": 0.0010000000000000009,
+   "qualifies": false
+  },
+  "5000": {
+   "setA_all_within_0.002": true,
+   "setB_median_gap": 0.0,
+   "qualifies": true
+  }
+ },
+ "n_runs": 18
+}

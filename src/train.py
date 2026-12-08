@@ -4,6 +4,10 @@ Stage kmax = 1..K samples k ~ Uniform{1..kmax}. Every `check_every` steps the
 accuracy at kmax is measured on `check_n` fresh samples; the stage ends when it
 reaches `advance_at`, when the stage hits `max_stage_steps`, or when training
 hits `max_steps`. Training ends after stage K (or at `max_steps`).
+
+R4 only: with `extra_steps` > 0, training then continues for exactly that many
+steps at the final stage (no early stop; optionally with the learning rate decayed
+linearly to 0), and the end-of-curriculum weights are kept as a snapshot. With `extra_steps` = 0 (default) nothing changes.
 """
 import random
 import time
@@ -40,6 +44,10 @@ class Config:
     max_steps: int = 20000
     extra_thoughts: int = 0    # robustness check only (T = k + extra); 0 in Phase 1
     cell_seeded: bool = False  # replication R1: init/data streams depend on (seed, L, k*), not seed alone
+    extra_steps: int = 0       # R4: further training at the final stage after the curriculum ends (0 = R1-R3 rule)
+    extra_lr_decay: bool = False  # R4: learning rate decays linearly to 0 over the extra steps
+    extra_log_every: int = 0   # R4 pilot only: log accuracy at k* every this many extra steps (0 = off)
+    extra_log_n: int = 2000
 
     def to_dict(self):
         return asdict(self)
@@ -56,7 +64,7 @@ class Config:
 
 # Independent random streams per purpose, derived from the run seed.
 STREAMS = {"train": 1, "check": 2, "eval": 3, "pairs": 4, "ablation": 5,
-           "probe": 6, "attn": 7, "stage_eval": 8}
+           "probe": 6, "attn": 7, "stage_eval": 8, "extra_check": 9}
 
 
 def gen_for(seed, purpose):
@@ -102,14 +110,7 @@ def train(cfg, log=print):
     for kmax in range(1, cfg.kstar + 1):
         stage_steps, last_check = 0, None
         while True:
-            k = int(torch.randint(1, kmax + 1, (), generator=g_train))
-            prompt, hops = make_batch(cfg.batch, k, cfg.N, g_train)
-            logits, _ = model(prompt, n_thoughts(cfg, k))
-            loss = F.cross_entropy(logits, hops[:, -1])
-            opt.zero_grad(set_to_none=True)
-            loss.backward()
-            nn.utils.clip_grad_norm_(model.parameters(), cfg.clip)
-            opt.step()
+            _train_step(model, opt, cfg, kmax, g_train)
             step += 1
             stage_steps += 1
             if stage_steps % cfg.check_every == 0:
@@ -126,7 +127,33 @@ def train(cfg, log=print):
             f"(mastered={entry['mastered']}): {accs} ({time.time() - t0:.0f}s)")
         if step >= cfg.max_steps:
             break
+    info = {"curriculum_steps": step, "reached_final_stage": curriculum_log[-1]["stage_kmax"] == cfg.kstar,
+            "curriculum_log": curriculum_log}
+    if cfg.extra_steps > 0:
+        # R4: keep the end-of-curriculum model (exactly what R1-R3 evaluated), then train on, with no early stop
+        info["snapshot_state"] = {n: v.detach().clone() for n, v in model.state_dict().items()}
+        info["wallclock_snapshot_s"] = round(time.time() - t0, 1)
+        g_extra, extra_log = gen_for(cfg.eff_seed(), "extra_check"), []
+        for i in range(1, cfg.extra_steps + 1):
+            if cfg.extra_lr_decay:
+                for group in opt.param_groups:
+                    group["lr"] = cfg.lr * (cfg.extra_steps - i + 1) / cfg.extra_steps
+            _train_step(model, opt, cfg, cfg.kstar, g_train)
+            step += 1
+            if cfg.extra_log_every and i % cfg.extra_log_every == 0:
+                extra_log.append({"extra_step": i, "acc": accuracy(model, cfg, cfg.kstar, cfg.extra_log_n, g_extra)})
+        info["extra_log"] = extra_log
     model.eval()
-    return model, {"steps": step, "wallclock_train_s": round(time.time() - t0, 1),
-                   "curriculum_log": curriculum_log,
-                   "reached_final_stage": curriculum_log[-1]["stage_kmax"] == cfg.kstar}
+    info.update({"steps": step, "wallclock_train_s": round(time.time() - t0, 1)})
+    return model, info
+
+
+def _train_step(model, opt, cfg, kmax, g_train):
+    k = int(torch.randint(1, kmax + 1, (), generator=g_train))
+    prompt, hops = make_batch(cfg.batch, k, cfg.N, g_train)
+    logits, _ = model(prompt, n_thoughts(cfg, k))
+    loss = F.cross_entropy(logits, hops[:, -1])
+    opt.zero_grad(set_to_none=True)
+    loss.backward()
+    nn.utils.clip_grad_norm_(model.parameters(), cfg.clip)
+    opt.step()
