@@ -1,0 +1,8 @@
+# R4 analysis (auto-generated)
+
+Runs: {'baseline': 240, 'latent': 240}, seeds 400–419
+
+## Verdict (H4: fully trained baselines, multi-step cells)
+
+**falsified** — A1 fails, KA TRIGGERED
+

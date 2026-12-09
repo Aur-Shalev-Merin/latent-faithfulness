@@ -308,14 +308,16 @@ def fig_cells(df, base, figdir):
     m = old.merge(new, on=["L", "kstar"], suffixes=("_old", "_new"))
     fig, ax = plt.subplots(figsize=(9, 4.6))
     _zones(ax)
+    labels = {}  # cells that land on the same point share one label
     for _, r in m.iterrows():
         x0, x1 = max(1 - r.b_old, E_FLOOR), max(1 - r.b_new, E_FLOOR)
         ax.annotate("", (x1, r.share_used_new), (x0, r.share_used_old),
                     arrowprops=dict(arrowstyle="->", color=A.INK2, lw=0.8, alpha=0.6), zorder=2)
         ax.scatter(x0, r.share_used_old, s=34, facecolor=A.SURFACE, edgecolor=A.INK2, linewidth=1.1, zorder=3)
         ax.scatter(x1, r.share_used_new, s=40, color="#2a78d6", edgecolor=A.SURFACE, linewidth=0.8, zorder=4)
-        ax.annotate(f"L{int(r.L)}k{int(r.kstar)}", (x1, r.share_used_new), xytext=(4, 3), textcoords="offset points",
-                    fontsize=6.5, color=A.INK2)
+        labels.setdefault((round(x1, 9), round(r.share_used_new, 9)), []).append(f"L{int(r.L)}k{int(r.kstar)}")
+    for (x1, y1), names in labels.items():
+        ax.annotate(", ".join(names), (x1, y1), xytext=(4, 3), textcoords="offset points", fontsize=6.5, color=A.INK2)
     ax.scatter([], [], s=34, facecolor=A.SURFACE, edgecolor=A.INK2, label="old protocol (end of curriculum)")
     ax.scatter([], [], s=40, color="#2a78d6", label="fixed budget (after extra training)")
     ax.set_ylim(-0.04, 1.1)
