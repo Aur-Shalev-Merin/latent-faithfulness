@@ -1,0 +1,2 @@
+  [latent L=3 k*=2 s410] stage 1 done at step 500 (mastered=True): {1: 1.0, 2: 0.204} (29s)
+  [latent L=3 k*=2 s410] stage 2 done at step 1000 (mastered=True): {1: 1.0, 2: 1.0} (60s)
