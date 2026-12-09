@@ -1,1 +1,2 @@
 === re-launch 2026-12-08T23:22:15Z: container restarted; grid process lost after 174/480 runs; in-flight runs re-run from scratch: L4_k2_baseline_s414..s417 ===
+=== re-launch 2026-12-09T04:04:46Z: container restarted; grid process lost after 367/480 runs; in-flight runs re-run from scratch: L4_k4_latent_s407..s410 ===
