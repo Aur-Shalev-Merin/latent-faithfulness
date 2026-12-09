@@ -1,0 +1,5 @@
+  [latent L=4 k*=4 s412] stage 1 done at step 250 (mastered=True): {1: 1.0, 2: 0.202, 3: 0.307, 4: 0.268} (18s)
+  [latent L=4 k*=4 s412] stage 2 done at step 500 (mastered=True): {1: 1.0, 2: 0.999, 3: 0.353, 4: 0.349} (37s)
+  [latent L=4 k*=4 s412] stage 3 done at step 750 (mastered=True): {1: 1.0, 2: 1.0, 3: 1.0, 4: 0.366} (55s)
+  [latent L=4 k*=4 s412] stage 4 done at step 4000 (mastered=True): {1: 1.0, 2: 0.999, 3: 0.998, 4: 0.97} (302s)
+RESULT L4_k4_latent_s412: acc=0.999 chance=0.477 converged=True steps=7000 597s ISR_first=0.000 ISR_mean=0.001

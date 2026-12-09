@@ -1,0 +1,3 @@
+  [latent L=4 k*=2 s404] stage 1 done at step 250 (mastered=True): {1: 1.0, 2: 0.213} (18s)
+  [latent L=4 k*=2 s404] stage 2 done at step 750 (mastered=True): {1: 1.0, 2: 1.0} (60s)
+RESULT L4_k2_latent_s404: acc=1.000 chance=0.368 converged=True steps=3750 305s ISR_first=0.460 ISR_mean=0.698
