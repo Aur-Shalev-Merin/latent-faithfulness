@@ -1,0 +1,279 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[round,authoryear]{natbib}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\newcommand{\isr}{\mathrm{ISR}}
+\newcommand{\israny}{\ensuremath{\isr_{\text{any}}}}
+\newcommand{\kstar}{\ensuremath{k^{*}}}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+
+\title{Latent Thoughts Are Used Even When They Are Not Needed:\\
+A Preregistered Test in Small Transformers}
+\author{Aur Shalev-Merin\thanks{\todo{Affiliation and contact e-mail.} Code, data and all preregistrations: \url{https://github.com/Aur-Shalev-Merin/latent-faithfulness}.}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Latent reasoning methods such as Coconut replace a verbal chain of thought with continuous ``thoughts'' that the model feeds back to itself. Whether those thoughts actually carry the computation matters for anyone who hopes to monitor them, and the evidence so far is mixed. A natural reconciling hypothesis is \emph{necessity}: a model routes its answer through a thought only when a model of the same size could not solve the task without one. We test this in small transformers (2--6 layers) trained on $k$-hop pointer chasing. We measure causal use with interchange interventions on each thought, and compare every latent model with a matched no-thought baseline. Across five preregistered rounds (1,828 training runs), the hypothesis at first appeared to hold. That support turned out to be an artifact: the baselines were stopped at the first evaluation that reached 95\% accuracy, which made solvable tasks look unsolvable. Trained to a fixed budget instead, the baselines solve 9 of 12 multi-hop settings essentially perfectly ($\geq 99.9\%$), yet 41\% of latent runs in those settings (73/180) still depend causally on a thought. This falsifies the preregistered prediction that at least 90\% would bypass their thoughts. Whether a run uses its thoughts is nearly all-or-nothing and differs between random seeds of the same configuration. It is fixed by the end of the training curriculum: during 3,000 further steps, 0 of 109 users stopped and 1 of 126 non-users started. It also goes with faster progress through the curriculum. Thought use therefore looks like a property of the training trajectory rather than a response to need.
+\end{abstract}
+
+\section{Introduction}
+
+Chain-of-thought (CoT) reasoning lets language models solve harder problems, and it gives humans a readable trace to monitor \citep{korbak2025chain}. Latent reasoning methods drop the readable trace. In Coconut \citep{hao2024training}, for example, the model's last hidden state is fed back as the next input embedding, so the model ``thinks'' in a continuous space without emitting tokens. If such latent thoughts are to be monitored or interpreted, a basic question comes first: does the model's answer actually depend on them?
+
+The evidence points both ways. In small transformers trained from scratch on graph problems, continuous thoughts can implement a clean step-by-step algorithm \citep{zhu2025reasoning}. In fine-tuned language models, by contrast, latent tokens are often insensitive to perturbation and behave like placeholders, with the model relying on shortcuts \citep{TODO_doLatentTokensThink,TODO_necessity2604}. A simple hypothesis would reconcile the two: a model uses its thoughts \emph{when it needs them}. If the task is beyond what the network can compute in a single forward pass, the thoughts carry the computation. If the network can solve the task directly, the thoughts are bypassed. The same intuition appears in work on verbal CoT, where answers depend less on the stated reasoning as models become more capable \citep{lanham2023measuring}.
+
+We test this \emph{necessity hypothesis} in a setting where necessity can be measured directly. We train small Pre-LN transformers on $k$-hop pointer chasing, with and without Coconut-style latent thoughts, at matched sizes. A no-thought model of the same depth tells us whether the task can be solved without thoughts. An interchange intervention on each thought \citep{geiger2021causal} tells us whether a latent model's answer causally depends on it. Every round of the study was preregistered: hypotheses, thresholds, seeds and analysis code were committed before any run, and for the decisive round pushed publicly first.
+
+Our contributions:
+\begin{itemize}
+  \item \textbf{A preregistered falsification of the necessity hypothesis} (Section~\ref{sec:results}). When same-size no-thought models are fully trained, they solve 9 of 12 multi-hop settings essentially perfectly. Yet 41\% of latent runs in those settings route their answer through a thought. The preregistered prediction was that at least 90\% would bypass their thoughts, with use above 20\% counting as falsification. The verdict is the same under every preregistered robustness variant.
+  \item \textbf{A measurement artifact that produced the opposite conclusion} (Sections~\ref{sec:history} and~\ref{sec:artifact}). Four earlier rounds measured the no-thought models with a common early-stopping rule. This made many settings look unsolvable without thoughts, and it produced an apparent link between need and use, together with two ``supported'' verdicts. Training the same baselines further removes the link, while thought use in the latent models does not change.
+  \item \textbf{Thought use as a property of the training run} (Section~\ref{sec:trajectory}). Use is nearly bimodal across runs. It varies between seeds of one configuration, is settled by the end of the curriculum, and is predicted by how fast a run moves through the curriculum (a preregistered replication of an earlier post hoc observation).
+\end{itemize}
+
+\section{Related work}
+
+\paragraph{Latent reasoning.} Coconut \citep{hao2024training} trains models to reason with continuous thoughts. Related approaches include pause or filler tokens \citep{goyal2024think,pfau2024lets}, internalizing CoT step by step \citep{deng2024explicit}, and distilling CoT into continuous space \citep{shen2025codi}. \citet{zhu2025reasoning} show that a two-layer transformer with continuous thoughts can solve graph reachability by holding several search frontiers in superposition.
+
+\paragraph{Do latent thoughts get used?} A growing body of work asks whether latent thoughts causally drive the answer. \todo{Summaries of 2512.21711, 2606.12689, 2602.08783, 2602.00449, 2602.22441, 2604.04902, 2608.27265, filled in from the verified citations.} Most of these studies examine a few trained models at their final checkpoint. \citet{TODO_finalCheckpoints} track faithfulness along training trajectories and find that accuracy and faithfulness can diverge. We add three things: a matched no-thought model as a direct measure of necessity; many seeds per configuration, which exposes run-to-run differences; and a measurement before and after a fixed extra training budget.
+
+\paragraph{Faithfulness of verbal reasoning.} For verbal CoT, models' stated reasoning often does not reflect what drives their answers \citep{turpin2023language,chen2025reasoning}. \citet{lanham2023measuring} measure how much answers depend on the CoT by truncating or corrupting it, and report that this dependence tends to fall as models become more capable. \citet{sprague2024cot} find that CoT helps mainly on math and symbolic tasks. Our necessity hypothesis is a mechanistic analogue of these observations, tested in a setting where ``capability without reasoning'' can be measured exactly.
+
+\paragraph{Causal interventions and run-to-run variation.} Interchange interventions \citep{geiger2021causal} replace an internal representation with the one computed on a different input, and check whether the output changes accordingly. That networks trained identically except for the random seed can generalize very differently is well documented \citep{TODO_mccoy2020}. Our results add latent-thought use to the list of properties that vary with the seed.
+
+\paragraph{Preregistration.} Preregistration is still rare in machine learning. \citet{vanmiltenburg2021preregistering} discuss its use in NLP. Our experience gives a concrete case where it mattered (Section~\ref{sec:history}).
+
+\section{Setup}
+\label{sec:setup}
+
+\paragraph{Task.} Each input lists a random function $f\colon[N]\to[N]$ in index order, $f(0), f(1), \ldots, f(N{-}1)$, followed by a query token, a start node $x$, a hop-count token $H_k$, and a begin-thought token. The target is $f^{k}(x)$. We use $N=10$. Because repeated application of a random function concentrates on its cycles, chance accuracy is well above $1/N$. We report it as the accuracy of the majority answer, which is 0.37--0.48 for $k=2$--$4$.
+
+\paragraph{Models.} The models are decoder-only Pre-LN transformers with $L \in \{2,\ldots,6\}$ layers, width $d=64$, 4 heads, a feed-forward width of $4d$, learned positional embeddings and no dropout. A \emph{latent} model produces $T=k$ continuous thoughts. Each thought is the final-layer-norm hidden state at the last position, appended as the next input embedding, as in Coconut. After the thoughts, an end-thought token is appended and the answer is read from its output. A \emph{baseline} model has $T=0$: it reads the answer directly after the prompt.
+
+\paragraph{Training.} We use AdamW (learning rate $10^{-3}$, weight decay 0.01), gradient clipping at 1.0 and batch size 128. Training follows an adaptive hop curriculum up to a target \kstar. Stage $k_{\max}=1,\ldots,\kstar$ samples $k\sim\mathrm{Uniform}\{1,\ldots,k_{\max}\}$. Every 250 steps, accuracy at $k_{\max}$ is checked on 500 samples, and the curriculum advances once it reaches 0.95. Each stage is capped at 5,000 steps and each run at 20,000. Each $(L,\kstar)$ \emph{cell} is a separate pair of models, evaluated at $k=\kstar$. A latent run counts as converged if its accuracy at \kstar\ on 4,000 fresh samples is at least 0.95.
+
+In rounds 0--3 training ended with the curriculum, so a model stopped at the first check at or above 0.95 on its final stage. Round 4 adds a \emph{fixed budget}: after the curriculum, every run trains for exactly 3,000 more steps at the final stage, with the learning rate decayed linearly to zero and no early stop. Each round-4 run is measured twice. The \emph{snapshot} is the end-of-curriculum model, the protocol of rounds 0--3. The \emph{final} measurement comes after the extra steps.
+
+\paragraph{Measuring thought use.} For a latent model and thought $j\le k$, we sample a function $f$ and two start nodes $x_A, x_B$ with $f^{k}(x_A)\neq f^{k}(x_B)$ and $f^{j}(x_A)\neq f^{j}(x_B)$. We run input $B$ and record its thought $j$. We then run $A$, but replace $A$'s thought $j$ with $B$'s, and let later thoughts be computed from the patched context. If the answer becomes $f^{k}(x_B)$, the patched thought carried the computation. If it stays $f^{k}(x_A)$, the model recovered the answer another way, typically by re-reading the prompt. The interchange success rate $\isr_j$ is the share of 2,000 such pairs that give $f^{k}(x_B)$, and $\israny=\max_j \isr_j$. A run \emph{uses a thought} if $\israny>0.7$ and \emph{bypasses its thoughts} if $\israny<0.3$. As a sanity check, patching a run with its own thought reproduces its output bitwise (maximum difference 0.0 in every round-4 run).
+
+\paragraph{Necessity yardstick.} For each cell, $b$ is the mean accuracy at \kstar\ of the cell's no-thought baselines, and the baseline error is $e=1-b$. Round 4 defines three zones: P ($b\ge 0.999$, the no-thought model solves the task essentially perfectly), N ($0.99\le b<0.999$) and B ($b<0.99$).
+
+\paragraph{Protocol.} Each round's preregistration fixed the hypotheses, decision rules, thresholds, cells, seeds and analysis code, and was committed to version control before the round's first run. For round 4 it was also pushed to a public repository before the first run. Earlier rounds were published later, with their commit history. All runs are reported, and seeds are distinct across rounds. From round 1 on, each run's seed is derived from its cell, so cells are independent.
+
+\section{Four rounds of apparent support}
+\label{sec:history}
+
+Table~\ref{tab:rounds} summarizes the study's history. Rounds 0--3 tested successively refined forms of the necessity hypothesis. All of them measured necessity with baselines stopped at the first check at or above 0.95.
+
+\begin{table}[t]
+\centering
+\small
+\caption{The five preregistered rounds. Runs count baseline and latent models. Rounds 0--3 measured the no-thought baselines at the end of the curriculum, which stops at the first check at or above 0.95. Round 4 trains them to a fixed budget.}
+\label{tab:rounds}
+\begin{tabular}{@{}l r r p{5.4cm} p{4.4cm}@{}}
+\toprule
+round & seeds/cell & runs & preregistered prediction & verdict \\
+\midrule
+0 & 3 & 180 & thoughts are used iff \kstar\ exceeds the depth capacity $D^{*}(L)$ & not falsified; most positive predictions fail \\
+1 & 6 & 288 & same, with a sharp boundary & partial: $D^{*}$ moved with new seeds \\
+2 & 6 & 360 & bypass if $b\ge 0.99$; use if $b<0.95$ & supported (88\% bypass, 97\% use) \\
+3 & 20 & 520 & bypass if $b\ge 0.999$ & supported, but zone P held only one-hop cells \\
+4 & 20 & 480 & fully trained baselines: bypass if $b\ge 0.999$ & \textbf{falsified} (41\% use) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Round 0 defined necessity through depth capacity: the largest \kstar\ at which the baseline reaches 0.95. The boundary turned out to be fragile. Its deciding cells sat within 0.006 of the threshold, and in round 1 two of them fell below it with fresh seeds. Round 2 replaced the depth capacity with the baseline margin itself and was supported. Cells with $b\ge 0.99$ bypassed their thoughts in 88\% of runs, and cells with $b<0.95$ used them in 97\%. Round 3 sharpened the claim to $b\ge 0.999$ and was again supported. With 20 seeds per cell, however, its zone P contained only one-hop cells. One-hop latent models never used their thought: 0 of 166 converged runs across rounds 0--3. So round 3 could not distinguish ``the baseline is perfect'' from ``the puzzle has one step''.
+
+Two observations from those rounds motivated round 4. First, a single early-stopped baseline could move a whole cell between zones. Second, in a baselines-only pilot (disclosed in the round-4 preregistration), baselines trained 3,000 steps beyond the curriculum reached at least 0.989 in every case, including cells whose earlier baselines averaged 0.94--0.96. ``The no-thought model fails'' had partly meant ``the no-thought model had not finished training''.
+
+\section{Results: round 4}
+\label{sec:results}
+
+Round 4 trains 20 seeds of a baseline and a latent model in each of the 12 multi-hop cells ($\kstar\ge 2$, $L=2$--$6$) whose earlier pooled baseline mean was at least 0.94. One-hop cells were excluded. All 480 runs finished, and all 240 latent runs converged at the final measurement.
+
+\subsection{Fully trained baselines solve every cell}
+
+The extra training raised baseline accuracy by 0.019 on average, and no baseline got worse. The share of baselines below 0.999 fell from 160/240 at the snapshot to 48/240 at the final measurement. Every cell's final mean is at least 0.993. Nine cells fall in zone P, three in zone N (L3\,\kstar{=}3, L4\,\kstar{=}4, L5\,\kstar{=}4), and none in zone B (Table~\ref{tab:cells}). Under the old protocol, the same baselines measured at the snapshot put no cell in zone P and seven in zone B.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Round 4 by cell. $b$ is the cell's mean baseline accuracy at \kstar\ at the snapshot (end of curriculum, the protocol of rounds 0--3) and after the fixed budget. Use and bypass count converged latent runs at the final measurement, out of 20. Zones use the final $b$. The old zone uses the snapshot $b$.}
+\label{tab:cells}
+\begin{tabular}{@{}l c c c c c c@{}}
+\toprule
+cell & $b$, snapshot & $b$, final & old zone & zone & use & bypass \\
+\midrule
+L2\,\kstar{=}2 & 0.9638 & 0.9999 & B & P & 20 & 0 \\
+L3\,\kstar{=}2 & 0.9980 & 1.0000 & N & P & 4 & 16 \\
+L4\,\kstar{=}2 & 0.9965 & 1.0000 & N & P & 4 & 15 \\
+L5\,\kstar{=}2 & 0.9988 & 1.0000 & N & P & 6 & 14 \\
+L6\,\kstar{=}2 & 0.9989 & 1.0000 & N & P & 5 & 14 \\
+L4\,\kstar{=}3 & 0.9886 & 0.9998 & B & P & 7 & 11 \\
+L5\,\kstar{=}3 & 0.9887 & 1.0000 & B & P & 7 & 12 \\
+L6\,\kstar{=}3 & 0.9902 & 1.0000 & N & P & 9 & 11 \\
+L6\,\kstar{=}4 & 0.9735 & 0.9996 & B & P & 11 & 9 \\
+\midrule
+L3\,\kstar{=}3 & 0.9482 & 0.9935 & B & N & 15 & 4 \\
+L4\,\kstar{=}4 & 0.9499 & 0.9932 & B & N & 12 & 7 \\
+L5\,\kstar{=}4 & 0.9603 & 0.9966 & B & N & 10 & 10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The necessity hypothesis is falsified}
+
+The preregistered hypothesis H4 stated that in zone P, a fully trained latent model bypasses its thoughts in nearly every run. Rule A1 required at least 90\% of converged zone-P runs to bypass their thoughts. The falsifier KA triggered if more than 20\% used a thought. Zone P contains 180 converged runs from 9 cells, well above the preregistered minimum of 40 runs from 3 cells.
+\begin{itemize}
+  \item \textbf{A1 fails:} 102/180 = 0.57 of runs bypass their thoughts (Wilson 95\% interval [0.49, 0.64]).
+  \item \textbf{KA is triggered:} 73/180 = 0.41 use a thought ([0.34, 0.48]).
+  \item \textbf{Verdict: falsified.}
+\end{itemize}
+A bootstrap that resamples whole cells gives a zone-P share using a thought of 0.41 [0.28, 0.57], so even the cell-level uncertainty stays above the 0.20 falsification line. Every zone-P cell has at least 4 of 20 runs using a thought. In L5\,\kstar{=}3 and L6\,\kstar{=}3, all 20 baselines score exactly 1.000, yet 7 and 9 of 20 latent runs depend on a thought. Removing any one cell leaves the share at 0.33 or more. The verdict is unchanged under every preregistered robustness variant: zones from the cell median instead of the mean, zone P at $b\ge 0.998$ or at $b\ge 0.9995$, and thought use measured at the snapshot. Zone membership does not move under any of them, because the zone-P cells sit at $b\ge 0.9996$ and the zone-N cells at $b\le 0.9966$.
+
+\subsection{The old yardstick manufactures a necessity gradient}
+\label{sec:artifact}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_cells.pdf}
+\caption{Thought use by cell under two yardsticks. Open circles: baselines measured at the end of the curriculum, the protocol of rounds 0--3, with latent thought use measured at the same point. Filled circles: both measured after the fixed extra budget. Every arrow points left, because the baselines improve. The arrows are nearly flat, because thought use does not change. Under the old yardstick, cells with weaker baselines show more thought use. After the fix, all cells have $b\ge 0.993$, and most of the thought use sits in zone P.}
+\label{fig:cells}
+\end{figure}
+
+Applying the protocol of rounds 0--3 to the same round-4 runs reproduces their picture (Figure~\ref{fig:cells}). With baselines and thought use both measured at the snapshot, no cell reaches zone P. In zone N, 28 of 100 latent runs use a thought, and in zone B 81 of 135 do. This is the gradient earlier rounds reported: weaker no-thought models go with more thought use. Under the old protocol the preregistered test is not evaluable, because zone P is empty. In the earlier rounds, the corresponding tests came out ``supported''.
+
+Under the fixed budget, every cell reaches $b\ge 0.993$ and moves to a stricter zone, from B to N or P, or from N to P. The latent runs in them use thoughts at the same rate as before. The gradient came from where the baselines happened to stop, not from what the task required.
+
+Round 4 also reproduces round 3's cell pattern at the snapshot (preregistered prediction S3: Pearson $r=0.81$ across the 8 shared cells, threshold 0.5). So the change in conclusion comes from the yardstick, not from a different population of runs.
+
+\subsection{Thought use is a property of the training run}
+\label{sec:trajectory}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_switch.pdf}
+\caption{(a) \israny\ of each latent run at the end of the curriculum and after 3,000 more steps (235 runs converged at both points; small jitter added). Runs stay in the corner where they started. (b) \israny\ after extra training is nearly bimodal: 220 of 240 runs are below 0.1 or above 0.9. Dotted lines mark the 0.3 and 0.7 thresholds.}
+\label{fig:switch}
+\end{figure}
+
+\paragraph{All-or-nothing, and different across seeds.} \israny\ is nearly bimodal (Figure~\ref{fig:switch}b): 220 of 240 runs have $\israny<0.1$ or $>0.9$. Within a cell, runs that differ only in their seed split into users and bypassers. Eleven of the twelve cells are mixed in this way. The exception is L2\,\kstar{=}2, where all 20 runs use a thought.
+
+\paragraph{Settled by the end of the curriculum.} The preregistered prediction S2 compared use at the snapshot and at the final measurement with an exact McNemar test (Figure~\ref{fig:switch}a). Of 109 runs using a thought at the snapshot, none had stopped by the end. Of 126 that did not use one, one started: its \israny\ rose from 0.52, between the thresholds, to 0.96. The outcome is ``no detectable change'' ($p=1.0$). Three thousand more steps, ending at a learning rate of zero, neither removed thoughts the model did not need nor added thoughts to models that lacked them.
+
+\paragraph{Faster curricula go with thought use.} In round 3 we noticed, post hoc, that runs using a thought had finished the curriculum in fewer steps than other runs in their cell. Round 4 preregistered this as S4 and it holds. Across 215 runs in mixed cells, the Spearman correlation between a run's curriculum length (relative to its cell's median) and its snapshot \israny\ is $-0.40$ (one-sided $p=9\times 10^{-10}$). Users finished on average 140 steps before their cell's median and non-users 204 steps after it. This is a correlation only. Using a thought might speed up learning, or runs that learn fast might be the ones that come to use a thought.
+
+\paragraph{Structure across cells (exploratory).} The preregistered prediction S1, that thought use increases with baseline error across cells, holds (Spearman $\rho=0.76$, one-sided $p=0.002$, 12 cells). Baseline error, however, is tangled with the shape of the cell (Table~\ref{tab:lk}). Cells with $L=\kstar$, as many layers as hops, use thoughts far more often (47/60 = 0.78) than cells with $L>\kstar$ (63/180 = 0.35). Among the latter, use rises with the number of hops: 0.24, 0.38 and 0.53 for $\kstar=2,3,4$. Two of the three zone-N cells are on the $L=\kstar$ diagonal, and the third has the most hops. So S1 cannot single out baseline error as the cause. L2\,\kstar{=}2 is the clearest counterexample to a necessity account: its baseline scores 0.99985, and all 20 of its latent runs use a thought. A run's same-seed baseline does not predict its thought use in the direction necessity would suggest either. The descriptive within-cell correlation is weakly \emph{positive} ($\rho=0.17$), and most baselines tie at 1.000.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Latent runs using a thought (round 4, final measurement), by depth $L$ and number of hops \kstar. Bold: $L=\kstar$. Exploratory.}
+\label{tab:lk}
+\begin{tabular}{@{}l c c c c c@{}}
+\toprule
+ & $L=2$ & $L=3$ & $L=4$ & $L=5$ & $L=6$ \\
+\midrule
+$\kstar=2$ & \textbf{20/20} & 4/20 & 4/20 & 6/20 & 5/20 \\
+$\kstar=3$ & -- & \textbf{15/20} & 7/20 & 7/20 & 9/20 \\
+$\kstar=4$ & -- & -- & \textbf{12/20} & 10/20 & 11/20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+
+\paragraph{Necessity does not decide use.} In a setting where necessity can be measured exactly, it does not determine whether a latent model's answer depends on its thoughts. Many models whose no-thought twin is perfect still route their answers through a thought. Use is better described as an outcome of the training trajectory. It differs between seeds and is settled during the curriculum. It goes with how fast the curriculum went, with the number of hops, and with depth relative to hops. One possible mechanism is that, early in the curriculum, a model learns to answer either by carrying the pointer in its thoughts or by re-reading the prompt, and whichever circuit forms first persists. This is a hypothesis we have not tested.
+
+\paragraph{Implications for monitoring latent reasoning.} If thought use followed necessity, one could predict from the task and the model's capacity whether latent thoughts are worth monitoring. Our results suggest that this prediction is unreliable even in a toy setting: two models with the same architecture and data, differing only in their random seed, can differ in whether their thoughts carry the computation. Whether a model's thoughts are load-bearing has to be measured for that model. Interchange interventions are one way to do it.
+
+\paragraph{A methodological lesson.} Comparisons between ``with reasoning'' and ``without reasoning'' models depend on how well each is trained. A baseline stopped at the first evaluation that clears a threshold understates what the architecture can do. In our study, that alone produced an apparent necessity effect that passed two preregistered tests. Preregistration did not prevent the error, since the flawed yardstick was itself preregistered. It did make the error visible: each round's failures and confounds were reported rather than tuned away, and they pointed to the fix.
+
+\section{Limitations}
+
+\begin{itemize}
+  \item The task is a single synthetic one (pointer chasing with $N=10$), the models are small (2--6 layers, $d=64$), and all runs share one training recipe and curriculum. Whether the conclusions carry over to language models fine-tuned for latent reasoning is open.
+  \item ``Use'' is defined by interchange interventions with fixed thresholds of 0.3 and 0.7. The near-bimodality of \israny\ makes the counts insensitive to these thresholds, but other intervention operators could give different readings.
+  \item The fixed budget is 3,000 steps. Much longer training could still change thought use, although we saw no drift in either direction.
+  \item The explanation in terms of training trajectories, and the structure in Table~\ref{tab:lk}, are exploratory and need their own preregistered test.
+  \item The necessity hypothesis was our own formulation. Related intuitions appear in the literature, but we do not claim that prior work states it in this form.
+  \item All rounds were designed by the same team with knowledge of earlier results. Preregistration limits, but does not remove, the resulting researcher degrees of freedom. Every round's preregistration, deviations and runs are public.
+\end{itemize}
+
+\section{Conclusion}
+
+A preregistered test with fully trained baselines rejects the idea that latent thoughts are used only when needed. In 9 of 12 multi-hop settings, a same-size model solves the task perfectly without thoughts, yet 41\% of latent runs still depend on one. Earlier support for the idea came from baselines that had not finished training. Thought use behaves like a property of each training run: nearly all-or-nothing, seed-dependent, and settled early. To know whether a latent reasoner's thoughts matter, one has to look.
+
+\section*{Acknowledgments and AI-assistance disclosure}
+\todo{Acknowledgments.} The experiment code, analyses and a first draft of this paper were produced with the help of an AI assistant (Claude, by Anthropic) working under the author's direction. The author is responsible for all content.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+
+\section{Round 4 preregistration: secondary predictions and checks}
+\label{app:prereg}
+
+The round-4 preregistration (\texttt{PREREG\_R4.md}) was pushed before the first run. Its secondary predictions do not affect the verdict.
+\begin{itemize}
+  \item \textbf{S1, graded use:} Spearman $\rho(e,\text{share using a thought})>0$, one-sided $p<0.05$, across at least 10 cells with at least 10 converged runs each. \emph{Holds:} $\rho=0.76$, $p=0.002$, 12 cells.
+  \item \textbf{S2, effect of extra training:} exact McNemar test, use at the snapshot versus the final measurement. \emph{No detectable change:} 0 runs stopped, 1 started, $p=1.0$, 235 runs.
+  \item \textbf{S3, round 3's pattern replicates:} Pearson $r\ge 0.5$ across 8 shared cells at the snapshot. \emph{Holds:} $r=0.81$.
+  \item \textbf{S4, training length:} Spearman $\rho<0$, one-sided $p<0.05$, between curriculum steps (relative to the cell median) and snapshot \israny, in mixed cells, with at least 20 runs. \emph{Holds:} $\rho=-0.40$, $p=9\times10^{-10}$, 215 runs.
+\end{itemize}
+
+\paragraph{Checks.}
+\begin{itemize}
+  \item All 480 run configurations record the fixed budget.
+  \item Identity patches are bitwise exact in every latent run.
+  \item 240/240 latent runs converged at the final measurement, and 235/240 at the snapshot.
+  \item The test suite passed before and after the grid.
+  \item Compute: 42 CPU-hours (about 11 hours on 4 workers).
+\end{itemize}
+
+\paragraph{Deviations.} No rule, threshold, metric, seed or run was changed or dropped.
+\begin{itemize}
+  \item The compute container restarted twice during the grid. Both times, the grid resumed with the identical command, and the 4 runs in progress at each restart (8 in total) were rerun from scratch with their own seeds. The preregistration allows this, and it is logged.
+  \item One figure label was moved after first viewing.
+\end{itemize}
+
+\paragraph{Pilots.} Two baselines-only pilots (18 runs each, seeds unused in round 4) set the extra budget and the learning-rate decay before the preregistration. No latent model was trained in them, so they gave no information about thought use.
+
+\section{Hyperparameters}
+\label{app:hparams}
+
+\begin{center}
+\small
+\begin{tabular}{@{}l p{11.2cm}@{}}
+\toprule
+task & $k$-hop pointer chasing, $N=10$, index-ordered listing \\
+model & Pre-LN decoder, $L\in\{2,\ldots,6\}$, $d=64$, 4 heads, FFN $4d$, dropout 0 \\
+latent thoughts & $T=k$, Coconut-style (final-LN hidden state fed back, full recompute) \\
+optimizer & AdamW, lr $10^{-3}$, weight decay 0.01, gradient clip 1.0, batch 128 \\
+curriculum & advance at 0.95 on 500 samples, checked every 250 steps; caps 5,000/stage, 20,000 total \\
+fixed budget (round 4) & 3,000 steps at the final stage, lr decayed linearly to 0, no early stop \\
+evaluation & 4,000 fresh samples; ISR on 2,000 filtered pairs per thought \\
+seeds & round 4: 400--419, per-cell seeding; distinct from every earlier round \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
