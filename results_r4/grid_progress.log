@@ -453,3 +453,7 @@ grid: 480 cells, 367 done, 113 to run, 4 workers
 [448/480] L3_k2_latent_s406: acc=1.000 (chance 0.368) conv=True steps=3750 ISR_first=1.000 ISR_mean=0.502 (227s, elapsed 110.7m)
 [449/480] L3_k2_latent_s408: acc=1.000 (chance 0.368) conv=True steps=3500 ISR_first=0.000 ISR_mean=0.000 (216s, elapsed 111.2m)
 [450/480] L3_k2_latent_s409: acc=1.000 (chance 0.368) conv=True steps=3750 ISR_first=0.000 ISR_mean=0.000 (229s, elapsed 111.7m)
+[451/480] L3_k2_latent_s411: acc=1.000 (chance 0.368) conv=True steps=3750 ISR_first=0.000 ISR_mean=0.000 (231s, elapsed 114.6m)
+[452/480] L3_k2_latent_s410: acc=1.000 (chance 0.368) conv=True steps=4000 ISR_first=0.000 ISR_mean=0.000 (251s, elapsed 114.9m)
+[453/480] L3_k2_latent_s412: acc=1.000 (chance 0.368) conv=True steps=3750 ISR_first=0.999 ISR_mean=0.516 (229s, elapsed 115.0m)
+[454/480] L3_k2_latent_s413: acc=1.000 (chance 0.368) conv=True steps=3750 ISR_first=0.000 ISR_mean=0.000 (233s, elapsed 115.5m)
