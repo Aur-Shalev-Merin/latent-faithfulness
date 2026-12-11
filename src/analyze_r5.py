@@ -382,7 +382,7 @@ def analyze(root, r4dir):
 
     # ---- F
     if cross:
-        cls, tab, byp_A, reload_ok = Counter(), Counter(), [], 0
+        cls, cls_wo, tab, byp_A, reload_ok = Counter(), Counter(), Counter(), [], 0
         for name, r in cross.items():
             reload_ok += r["reload_exact"]
             key = (r["config"]["L"], r["config"]["kstar"], "latent", r["config"]["seed"])
@@ -394,6 +394,8 @@ def analyze(root, r4dir):
                 j = j_star(r4["isr"])
                 m = r["isr_cross"][str(j)]["m_hat"]
                 cls[readout_class(m)] += 1
+                if (key[0], key[1]) != (4, 3):       # sensitivity: without the partly seen cell
+                    cls_wo[readout_class(m)] += 1
                 tab[(j, m)] += 1
             elif a < BYPASS:
                 byp_A.append(min(v["shares"]["A"] for v in r["isr_cross"].values()))
@@ -403,7 +405,21 @@ def analyze(root, r4dir):
                     "start_share": cls["start node"] / n if n else None,
                     "jstar_by_mhat": {f"j{j}_m{m}": v for (j, m), v in sorted(tab.items(), key=str)},
                     "bypassers_min_A_share_median": float(np.median(byp_A)) if byp_A else None,
-                    "verdict": decide_F(cls["computed node"], cls["start node"], n)}
+                    "verdict": decide_F(cls["computed node"], cls["start node"], n),
+                    "without_L4k3": {"n_users": sum(cls_wo.values()), "classes": dict(cls_wo),
+                                     "verdict": decide_F(cls_wo["computed node"], cls_wo["start node"],
+                                                         sum(cls_wo.values()))}}
+    # descriptive: the same readout for every R5 latent user
+    r5c = {}
+    for arm in ("A", "B", "D", "E"):
+        cnt = Counter()
+        for r in arms[arm].values():
+            if r["config"]["cond"] != "latent" or not r["converged"] or "isr_cross" not in r:
+                continue
+            if isr_any(r["isr"]) > USE:
+                cnt[readout_class(r["isr_cross"][str(j_star(r["isr"]))]["m_hat"])] += 1
+        r5c[arm] = dict(cnt)
+    res["F_r5_runs_descriptive"] = r5c
     return res
 
 

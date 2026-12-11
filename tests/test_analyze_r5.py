@@ -171,3 +171,5 @@ def test_end_to_end(tmp_path):
     assert res["D"]["verdict"] == "supported"
     assert res["E"]["verdict"] == "holds" and res["E"]["cells"]["L2k3"]["zone"] == "B"
     assert res["F"]["verdict"] == "holds" and res["F"]["n_users"] == 110
+    assert res["F"]["without_L4k3"]["n_users"] == 110 - 7 and res["F"]["without_L4k3"]["verdict"] == "holds"
+    assert set(res["F_r5_runs_descriptive"]) == {"A", "B", "D", "E"}
