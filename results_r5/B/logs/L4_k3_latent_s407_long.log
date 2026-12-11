@@ -1,3 +1,4 @@
   [latent L=4 k*=3 s407] stage 1 done at step 250 (mastered=True): {1: 1.0, 2: 0.212, 3: 0.268} (20s)
   [latent L=4 k*=3 s407] stage 2 done at step 750 (mastered=True): {1: 1.0, 2: 1.0, 3: 0.356} (68s)
   [latent L=4 k*=3 s407] stage 3 done at step 1250 (mastered=True): {1: 1.0, 2: 1.0, 3: 0.999} (119s)
+RESULT L4_k3_latent_s407_long: acc=0.824 chance=0.439 converged=False steps=13250 1239s ISR_first=0.050 ISR_mean=0.047

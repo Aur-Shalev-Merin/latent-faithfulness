@@ -3,3 +3,7 @@ grid_r5: 199 jobs {'A': 75, 'B': 16, 'D': 36, 'E': 60, 'F': 12}, 0 done, 199 to 
 [09:29:48] OK   L4_k3_latent_s408_long 1154s (2/199, 0 failed, 0.32 h)
 [09:29:54] OK   L4_k3_latent_s409_long 1160s (3/199, 0 failed, 0.32 h)
 [09:29:54] OK   L4_k3_latent_s400_long 1160s (4/199, 0 failed, 0.32 h)
+[09:50:00] OK   L4_k3_latent_s402_long 1225s (5/199, 0 failed, 0.66 h)
+[09:50:25] OK   L4_k3_latent_s404_long 1237s (6/199, 0 failed, 0.66 h)
+[09:50:36] OK   L4_k3_latent_s407_long 1241s (7/199, 0 failed, 0.67 h)
+[09:50:38] OK   L4_k3_latent_s405_long 1244s (8/199, 0 failed, 0.67 h)
