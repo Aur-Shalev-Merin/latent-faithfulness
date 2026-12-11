@@ -218,6 +218,29 @@ Nothing here was preregistered.
   - 163 of these 220 baselines score exactly 1.000, so ties dominate the
     ranking. It is not interpreted further.
 
+### Addendum, added after the report: a second causal check
+
+This was not preregistered. The numbers come from `src/explore_r4.py`, saved in
+`results_r4/exploratory_r4.json`. The exploratory numbers in the section above
+are also reproduced there.
+
+- **What it measures.** Every latent run also recorded a necessity ablation at the
+  final point: thought j is replaced by its mean over a separate batch of 4,000
+  inputs. Below, "drop" is the largest accuracy drop over the run's thoughts.
+- **It agrees closely with interchange patching.** Across all 240 latent runs, the
+  Spearman ρ between ISR_any and the drop is 0.94.
+- **Runs that use a thought** (110):
+  - median drop 0.69, smallest 0.20;
+  - accuracy after the ablation has median 0.31, below the majority-answer level
+    (median 0.44).
+- **Runs that bypass their thoughts** (123): median drop 0.00, largest 0.14.
+- **Zone P:** 71 of 73 users lose more than 0.20, and 99 of 102 bypassers lose
+  less than 0.02.
+
+So zone-P users do not just pass information through a thought. They cannot
+answer without it, even though a no-thought model of the same size answers
+perfectly.
+
 ## Runs, convergence, checks
 
 | item | result |
