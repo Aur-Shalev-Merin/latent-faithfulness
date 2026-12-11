@@ -1,0 +1,138 @@
+{
+ "name": "L6_k4_latent_s409",
+ "config": {
+  "L": 6,
+  "kstar": 4,
+  "cond": "latent",
+  "seed": 409,
+  "N": 10,
+  "d": 64,
+  "heads": 4,
+  "ff_mult": 4,
+  "dropout": 0.0,
+  "lr": 0.001,
+  "wd": 0.01,
+  "clip": 1.0,
+  "batch": 128,
+  "advance_at": 0.95,
+  "check_every": 250,
+  "check_n": 500,
+  "max_stage_steps": 5000,
+  "max_steps": 20000,
+  "extra_thoughts": 0,
+  "cell_seeded": true,
+  "extra_steps": 3000,
+  "extra_lr_decay": true,
+  "extra_log_every": 0,
+  "extra_log_n": 2000
+ },
+ "reload_acc": 1.0,
+ "stored_acc": 1.0,
+ "reload_exact": true,
+ "isr_same_function": {
+  "1": 1.0,
+  "2": 1.0,
+  "3": 1.0,
+  "4": 0.003
+ },
+ "pairs": 2000,
+ "isr_cross": {
+  "1": {
+   "shares": {
+    "0": 0.0,
+    "1": 1.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "A": 0.0,
+    "other": 0.0
+   },
+   "counts": {
+    "0": 0,
+    "1": 2000,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "A": 0,
+    "other": 0
+   },
+   "n_pairs": 2000,
+   "pair_accept_rate": 0.03384375,
+   "clean_both_correct": 1.0,
+   "m_hat": 1
+  },
+  "2": {
+   "shares": {
+    "0": 0.002,
+    "1": 0.015,
+    "2": 0.981,
+    "3": 0.0005,
+    "4": 0.0,
+    "A": 0.001,
+    "other": 0.0005
+   },
+   "counts": {
+    "0": 4,
+    "1": 30,
+    "2": 1962,
+    "3": 1,
+    "4": 0,
+    "A": 2,
+    "other": 1
+   },
+   "n_pairs": 2000,
+   "pair_accept_rate": 0.034671875,
+   "clean_both_correct": 1.0,
+   "m_hat": 2
+  },
+  "3": {
+   "shares": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0,
+    "3": 1.0,
+    "4": 0.0,
+    "A": 0.0,
+    "other": 0.0
+   },
+   "counts": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 2000,
+    "4": 0,
+    "A": 0,
+    "other": 0
+   },
+   "n_pairs": 2000,
+   "pair_accept_rate": 0.034296875,
+   "clean_both_correct": 1.0,
+   "m_hat": 3
+  },
+  "4": {
+   "shares": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0085,
+    "A": 0.9915,
+    "other": 0.0
+   },
+   "counts": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 17,
+    "A": 1983,
+    "other": 0
+   },
+   "n_pairs": 2000,
+   "pair_accept_rate": 0.034609375,
+   "clean_both_correct": 1.0,
+   "m_hat": null
+  }
+ },
+ "wallclock_s": 12.5
+}

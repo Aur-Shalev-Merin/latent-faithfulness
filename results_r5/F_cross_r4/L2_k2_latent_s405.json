@@ -1,0 +1,80 @@
+{
+ "name": "L2_k2_latent_s405",
+ "config": {
+  "L": 2,
+  "kstar": 2,
+  "cond": "latent",
+  "seed": 405,
+  "N": 10,
+  "d": 64,
+  "heads": 4,
+  "ff_mult": 4,
+  "dropout": 0.0,
+  "lr": 0.001,
+  "wd": 0.01,
+  "clip": 1.0,
+  "batch": 128,
+  "advance_at": 0.95,
+  "check_every": 250,
+  "check_n": 500,
+  "max_stage_steps": 5000,
+  "max_steps": 20000,
+  "extra_thoughts": 0,
+  "cell_seeded": true,
+  "extra_steps": 3000,
+  "extra_lr_decay": true,
+  "extra_log_every": 0,
+  "extra_log_n": 2000
+ },
+ "reload_acc": 1.0,
+ "stored_acc": 1.0,
+ "reload_exact": true,
+ "isr_same_function": {
+  "1": 0.974,
+  "2": 0.14
+ },
+ "pairs": 2000,
+ "isr_cross": {
+  "1": {
+   "shares": {
+    "0": 0.0015,
+    "1": 0.9625,
+    "2": 0.0005,
+    "A": 0.0325,
+    "other": 0.003
+   },
+   "counts": {
+    "0": 3,
+    "1": 1925,
+    "2": 1,
+    "A": 65,
+    "other": 6
+   },
+   "n_pairs": 2000,
+   "pair_accept_rate": 0.333875,
+   "clean_both_correct": 1.0,
+   "m_hat": 1
+  },
+  "2": {
+   "shares": {
+    "0": 0.0005,
+    "1": 0.149,
+    "2": 0.0,
+    "A": 0.8495,
+    "other": 0.001
+   },
+   "counts": {
+    "0": 1,
+    "1": 298,
+    "2": 0,
+    "A": 1699,
+    "other": 2
+   },
+   "n_pairs": 2000,
+   "pair_accept_rate": 0.3369375,
+   "clean_both_correct": 1.0,
+   "m_hat": null
+  }
+ },
+ "wallclock_s": 2.1
+}

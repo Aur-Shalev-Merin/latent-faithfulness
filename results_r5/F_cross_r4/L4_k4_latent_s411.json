@@ -1,0 +1,138 @@
+{
+ "name": "L4_k4_latent_s411",
+ "config": {
+  "L": 4,
+  "kstar": 4,
+  "cond": "latent",
+  "seed": 411,
+  "N": 10,
+  "d": 64,
+  "heads": 4,
+  "ff_mult": 4,
+  "dropout": 0.0,
+  "lr": 0.001,
+  "wd": 0.01,
+  "clip": 1.0,
+  "batch": 128,
+  "advance_at": 0.95,
+  "check_every": 250,
+  "check_n": 500,
+  "max_stage_steps": 5000,
+  "max_steps": 20000,
+  "extra_thoughts": 0,
+  "cell_seeded": true,
+  "extra_steps": 3000,
+  "extra_lr_decay": true,
+  "extra_log_every": 0,
+  "extra_log_n": 2000
+ },
+ "reload_acc": 1.0,
+ "stored_acc": 1.0,
+ "reload_exact": true,
+ "isr_same_function": {
+  "1": 0.129,
+  "2": 0.0015,
+  "3": 0.0365,
+  "4": 0.088
+ },
+ "pairs": 2000,
+ "isr_cross": {
+  "1": {
+   "shares": {
+    "0": 0.0025,
+    "1": 0.0065,
+    "2": 0.02,
+    "3": 0.1335,
+    "4": 0.0015,
+    "A": 0.8245,
+    "other": 0.0115
+   },
+   "counts": {
+    "0": 5,
+    "1": 13,
+    "2": 40,
+    "3": 267,
+    "4": 3,
+    "A": 1649,
+    "other": 23
+   },
+   "n_pairs": 2000,
+   "pair_accept_rate": 0.034015625,
+   "clean_both_correct": 1.0,
+   "m_hat": null
+  },
+  "2": {
+   "shares": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0005,
+    "4": 0.0,
+    "A": 0.9995,
+    "other": 0.0
+   },
+   "counts": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 1,
+    "4": 0,
+    "A": 1999,
+    "other": 0
+   },
+   "n_pairs": 2000,
+   "pair_accept_rate": 0.0336875,
+   "clean_both_correct": 1.0,
+   "m_hat": null
+  },
+  "3": {
+   "shares": {
+    "0": 0.0005,
+    "1": 0.0,
+    "2": 0.0015,
+    "3": 0.049,
+    "4": 0.001,
+    "A": 0.9475,
+    "other": 0.0005
+   },
+   "counts": {
+    "0": 1,
+    "1": 0,
+    "2": 3,
+    "3": 98,
+    "4": 2,
+    "A": 1895,
+    "other": 1
+   },
+   "n_pairs": 2000,
+   "pair_accept_rate": 0.03528125,
+   "clean_both_correct": 1.0,
+   "m_hat": null
+  },
+  "4": {
+   "shares": {
+    "0": 0.006,
+    "1": 0.005,
+    "2": 0.0085,
+    "3": 0.0945,
+    "4": 0.0005,
+    "A": 0.8805,
+    "other": 0.005
+   },
+   "counts": {
+    "0": 12,
+    "1": 10,
+    "2": 17,
+    "3": 189,
+    "4": 1,
+    "A": 1761,
+    "other": 10
+   },
+   "n_pairs": 2000,
+   "pair_accept_rate": 0.033734375,
+   "clean_both_correct": 1.0,
+   "m_hat": null
+  }
+ },
+ "wallclock_s": 9.7
+}
