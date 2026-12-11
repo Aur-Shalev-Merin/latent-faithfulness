@@ -91,3 +91,8 @@ grid_r5: 199 jobs {'A': 75, 'B': 16, 'D': 36, 'E': 60, 'F': 12}, 0 done, 199 to 
 [12:34:04] OK   L2_k4_baseline_s605 357s (90/199, 0 failed, 3.39 h)
 [12:34:30] OK   L2_k4_baseline_s606 358s (91/199, 0 failed, 3.40 h)
 [12:34:46] OK   L2_k4_baseline_s607 365s (92/199, 0 failed, 3.40 h)
+[12:38:04] OK   L2_k4_latent_s600 213s (93/199, 0 failed, 3.46 h)
+[12:38:40] OK   L2_k4_latent_s601 234s (94/199, 0 failed, 3.47 h)
+[12:39:33] OK   L2_k4_baseline_s608 359s (95/199, 0 failed, 3.48 h)
+[12:40:25] OK   L2_k4_baseline_s609 382s (96/199, 0 failed, 3.50 h)
+[12:42:04] OK   L2_k4_latent_s602 241s (97/199, 0 failed, 3.52 h)
