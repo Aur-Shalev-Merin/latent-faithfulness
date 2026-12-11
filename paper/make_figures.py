@@ -32,9 +32,10 @@ def fig_cells(df, base):
     m = old.merge(new, on=["L", "kstar"], suffixes=("_old", "_new"))
     fig, ax = plt.subplots(figsize=(6.5, 3.0))
     ef = R4.E_FLOOR
-    ax.axvspan(ef * 0.8, 1 - R4.P_MIN, color=R4.ZONE_BG["P"], zorder=0)
+    left = ef * 0.3                      # room for the labels of cells drawn at the floor
+    ax.axvspan(left, 1 - R4.P_MIN, color=R4.ZONE_BG["P"], zorder=0)
     ax.axvspan(1 - R4.P_MIN, 1 - R4.N_MIN, color=R4.ZONE_BG["N"], zorder=0)
-    ax.text(ef * 0.88, 1.10, "zone P: b ≥ 0.999", color=A.INK2, fontsize=7)
+    ax.text(left * 1.1, 1.10, "zone P: b ≥ 0.999", color=A.INK2, fontsize=7)
     ax.text((1 - R4.P_MIN) * 1.08, 1.10, "zone N", color=A.INK2, fontsize=7)
     ax.text((1 - R4.N_MIN) * 1.08, 1.10, "zone B: b < 0.99", color=A.INK2, fontsize=7)
     labels = {}
@@ -46,12 +47,14 @@ def fig_cells(df, base):
         ax.scatter(x1, r.share_used_new, s=34, color=BLUE, edgecolor=A.SURFACE, linewidth=0.8, zorder=4)
         labels.setdefault((round(x1, 9), round(r.share_used_new, 9)), []).append(f"L{int(r.L)}k{int(r.kstar)}")
     for (x1, y1), names in labels.items():
-        ax.annotate(", ".join(names), (x1, y1), xytext=(4, 3), textcoords="offset points", fontsize=6.5,
-                    color=A.INK2)
+        at_floor = x1 <= ef * 1.0001     # a column of cells at the floor: label to the left, one per row
+        ax.annotate(", ".join(names), (x1, y1), xytext=(-5, 0) if at_floor else (4, 3), textcoords="offset points",
+                    fontsize=6.5, color=A.INK2, ha="right" if at_floor else "left",
+                    va="center" if at_floor else "baseline")
     ax.scatter([], [], s=28, facecolor=A.SURFACE, edgecolor=A.INK2, label="baselines stopped at 0.95 (R1–R3 protocol)")
     ax.scatter([], [], s=34, color=BLUE, label="fixed budget (+3,000 steps, decayed LR)")
     ax.set_xscale("log")
-    ax.set_xlim(ef * 0.8, 0.12)
+    ax.set_xlim(left, 0.12)
     ax.set_ylim(-0.04, 1.16)
     ax.set_xlabel("cell baseline error 1 − b  (log scale; values ≤ 10⁻⁴ drawn at 10⁻⁴)")
     ax.set_ylabel("share of latent runs\nusing a thought (ISR_any > 0.7)")
