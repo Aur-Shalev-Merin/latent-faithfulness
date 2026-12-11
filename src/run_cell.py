@@ -30,7 +30,7 @@ def run_name(L, kstar, cond, seed, extra=0, tag=""):
     return s
 
 
-def run(cfg, out_dir, model_dir=None, n_eval=N_EVAL, n_pairs=N_PAIRS, tag="", log=print):
+def run(cfg, out_dir, model_dir=None, n_eval=N_EVAL, n_pairs=N_PAIRS, tag="", log=print, cross_pairs=0):
     t0 = time.time()
     model, info = train(cfg, log=log)
     k = cfg.kstar
@@ -38,6 +38,8 @@ def run(cfg, out_dir, model_dir=None, n_eval=N_EVAL, n_pairs=N_PAIRS, tag="", lo
         "name": run_name(cfg.L, k, cfg.cond, cfg.seed, cfg.extra_thoughts, tag),
         "config": cfg.to_dict(),
         "eff_seed": cfg.eff_seed(),
+        "init_eff": cfg.init_eff(),
+        "data_eff": cfg.data_eff(),
         "env": {"torch": torch.__version__, "python": platform.python_version(),
                 "device": "cpu", "threads": torch.get_num_threads(), "host": platform.node()},
         "steps": info["steps"],
@@ -45,18 +47,21 @@ def run(cfg, out_dir, model_dir=None, n_eval=N_EVAL, n_pairs=N_PAIRS, tag="", lo
         "curriculum_log": info["curriculum_log"],
         "wallclock_train_s": info["wallclock_train_s"],
     }
-    acc = accuracy(model, cfg, k, n_eval, gen_for(cfg.eff_seed(), "eval"))
+    for key in ("warm_start_acc", "extra_isr_log"):     # R5 only
+        if key in info:
+            res[key] = info[key]
+    acc = accuracy(model, cfg, k, n_eval, gen_for(cfg.data_eff(), "eval"))
     res["acc_at_kstar"] = acc
     res["n_eval"] = n_eval
     res["converged"] = bool(acc >= CONVERGE_AT)
     res["chance_at_kstar"] = chance(k, cfg.N, gen=torch.Generator().manual_seed(12345))
-    g = gen_for(cfg.eff_seed(), "eval")
+    g = gen_for(cfg.data_eff(), "eval")
     res["acc_by_k"] = {str(kk): accuracy(model, cfg, kk, 2000, g) for kk in range(1, k + 1)}
 
     if cfg.cond == "latent":
         T = n_thoughts(cfg, k)
-        res["identity_patch"] = metrics.identity_patch_check(model, cfg, k, 500, gen_for(cfg.eff_seed(), "ablation"))
-        gp = gen_for(cfg.eff_seed(), "pairs")
+        res["identity_patch"] = metrics.identity_patch_check(model, cfg, k, 500, gen_for(cfg.data_eff(), "ablation"))
+        gp = gen_for(cfg.data_eff(), "pairs")
         res["isr"], res["isr_outcomes"], res["isr_detail"] = {}, {}, {}
         for j in range(1, T + 1):
             r = metrics.isr(model, cfg, k, j, n_pairs, gp)
@@ -65,19 +70,22 @@ def run(cfg, out_dir, model_dir=None, n_eval=N_EVAL, n_pairs=N_PAIRS, tag="", lo
             res["isr_detail"][str(j)] = {kk: v for kk, v in r.items() if kk not in ("isr", "outcomes")}
         res["isr_first"] = res["isr"]["1"]
         res["isr_mean"] = sum(res["isr"].values()) / T
-        ab = metrics.ablations(model, cfg, k, n_eval, gen_for(cfg.eff_seed(), "ablation"))
+        ab = metrics.ablations(model, cfg, k, n_eval, gen_for(cfg.data_eff(), "ablation"))
         res["ablation_clean_acc"] = ab["clean"]
         res["ablation_mean"] = ab["mean"]
         res["ablation_zero"] = ab["zero"]
         res["ablation_mean_drop"] = {j: ab["clean"] - v for j, v in ab["mean"].items()}
         res["ablation_zero_drop"] = {j: ab["clean"] - v for j, v in ab["zero"].items()}
-        pr = metrics.probe(model, cfg, k, gen_for(cfg.eff_seed(), "probe"))
+        pr = metrics.probe(model, cfg, k, gen_for(cfg.data_eff(), "probe"))
         res["probe"] = pr["table"]
         res["probe_majority_baseline"] = pr["majority_baseline"]
-        at = metrics.attn_to_x(model, cfg, k, 2000, gen_for(cfg.eff_seed(), "attn"))
+        at = metrics.attn_to_x(model, cfg, k, 2000, gen_for(cfg.data_eff(), "attn"))
         res["attn_to_x"] = at["mean_over_heads"]
         res["attn_to_x_maxhead"] = at["max_over_heads"]
         res["instrumented_forward_maxdiff"] = at["instrumented_forward_maxdiff"]
+        if cross_pairs:     # R5: cross-function interchange, after every R1-R4 metric
+            gc = gen_for(cfg.data_eff(), "cross")
+            res["isr_cross"] = {str(j): metrics.isr_cross(model, cfg, k, j, cross_pairs, gc) for j in range(1, T + 1)}
 
     if "snapshot_state" in info:
         # R4: also evaluate the end-of-curriculum model (the R1-R3 measurement point) on the same fresh
@@ -87,10 +95,10 @@ def run(cfg, out_dir, model_dir=None, n_eval=N_EVAL, n_pairs=N_PAIRS, tag="", lo
         snap.load_state_dict(info["snapshot_state"])
         snap.eval()
         sres = {"curriculum_steps": info["curriculum_steps"], "wallclock_s": info["wallclock_snapshot_s"],
-                "acc_at_kstar": accuracy(snap, cfg, k, n_eval, gen_for(cfg.eff_seed(), "eval"))}
+                "acc_at_kstar": accuracy(snap, cfg, k, n_eval, gen_for(cfg.data_eff(), "eval"))}
         sres["converged"] = bool(sres["acc_at_kstar"] >= CONVERGE_AT)
         if cfg.cond == "latent":
-            gp = gen_for(cfg.eff_seed(), "pairs")
+            gp = gen_for(cfg.data_eff(), "pairs")
             sres["isr"] = {str(j): metrics.isr(snap, cfg, k, j, n_pairs, gp)["isr"]
                            for j in range(1, n_thoughts(cfg, k) + 1)}
             sres["isr_max"] = max(sres["isr"].values())
@@ -128,13 +136,21 @@ def main():
     p.add_argument("--cell_seeded", action="store_true")
     p.add_argument("--extra_steps", type=int, default=0, help="R4: fixed extra training after the curriculum")
     p.add_argument("--extra_lr_decay", action="store_true", help="R4: decay the learning rate to 0 over the extra steps")
+    p.add_argument("--init_seed", type=int, default=None, help="R5: seed of the initialisation only")
+    p.add_argument("--warm_start", default="", help="R5: start from this saved state dict")
+    p.add_argument("--stage_isr_pairs", type=int, default=0, help="R5: ISR at the end of every stage")
+    p.add_argument("--extra_isr_every", type=int, default=0, help="R5: ISR every this many extra steps")
+    p.add_argument("--extra_isr_pairs", type=int, default=1000)
+    p.add_argument("--cross_pairs", type=int, default=0, help="R5: cross-function interchange pairs per thought")
     a = p.parse_args()
     torch.set_num_threads(a.threads)
     cfg = Config(L=a.L, kstar=a.kstar, cond=a.cond, seed=a.seed, d=a.d,
                  extra_thoughts=a.extra_thoughts, max_steps=a.max_steps,
                  max_stage_steps=a.max_stage_steps, cell_seeded=a.cell_seeded, extra_steps=a.extra_steps,
-                 extra_lr_decay=a.extra_lr_decay)
-    r = run(cfg, a.out, a.model_dir, tag=a.tag)
+                 extra_lr_decay=a.extra_lr_decay, init_seed=a.init_seed, warm_start=a.warm_start,
+                 stage_isr_pairs=a.stage_isr_pairs, extra_isr_every=a.extra_isr_every,
+                 extra_isr_pairs=a.extra_isr_pairs)
+    r = run(cfg, a.out, a.model_dir, tag=a.tag, cross_pairs=a.cross_pairs)
     line = (f"{r['name']}: acc={r['acc_at_kstar']:.3f} chance={r['chance_at_kstar']:.3f} "
             f"converged={r['converged']} steps={r['steps']} {r['wallclock_s']:.0f}s")
     if a.cond == "latent":

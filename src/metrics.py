@@ -7,7 +7,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from task import make_batch, make_pair_batch
+from task import make_batch, make_pair_batch, make_cross_pair_batch
 from train import n_thoughts
 
 
@@ -44,6 +44,37 @@ def isr(model, cfg, k, j, n_pairs, gen, chunk=1000):
             "pair_accept_rate": rate,
             "isr_both_clean_correct": out_ok["B"] / max(both_ok, 1),
             "outcomes_both_clean_correct": out_ok, "n_both_clean_correct": both_ok}
+
+
+@torch.no_grad()
+def isr_cross(model, cfg, k, j, n_pairs, gen, chunk=1000):
+    """R5 cross-function interchange at thought j: run B = (f_B, x_B), record t_j^B, run A = (f_A, x_A)
+    with thought j replaced (later thoughts recomputed). Outcome m (0..k): the answer is
+    f_A^(k-m)(f_B^m(x_B)), i.e. the patched thought was read as the node after m hops. Outcome "A": the
+    answer is f_A^k(x_A) (thought ignored). "other": anything else. With a shared function (isr above)
+    every m gives the same answer, so only this version can tell what the thought is read as."""
+    T = n_thoughts(cfg, k)
+    pA, pB, cand, ansA, rate = make_cross_pair_batch(n_pairs, k, cfg.N, gen)
+    out = {str(m): 0 for m in range(k + 1)}
+    out.update({"A": 0, "other": 0})
+    both_ok = 0
+    for s, m in _chunks(n_pairs, chunk):
+        logits_b, thB = model(pB[s:s + m], T)
+        logits_a, _ = model(pA[s:s + m], T)
+        both_ok += ((logits_a.argmax(-1) == ansA[s:s + m]) & (logits_b.argmax(-1) == cand[s:s + m, k])).sum().item()
+        pred = model(pA[s:s + m], T, patch={j: thB[j - 1]})[0].argmax(-1)
+        hit = pred[:, None] == cand[s:s + m]
+        for mm in range(k + 1):
+            out[str(mm)] += hit[:, mm].sum().item()
+        isA = pred == ansA[s:s + m]
+        out["A"] += isA.sum().item()
+        out["other"] += (~hit.any(1) & ~isA).sum().item()
+    share = {kk: v / n_pairs for kk, v in out.items()}
+    hops = {kk: v for kk, v in share.items() if kk not in ("A", "other")}
+    m_best = max(hops, key=hops.get)
+    return {"shares": share, "counts": out, "n_pairs": n_pairs, "pair_accept_rate": rate,
+            "clean_both_correct": both_ok / n_pairs,
+            "m_hat": int(m_best) if hops[m_best] >= 0.5 else None}
 
 
 @torch.no_grad()

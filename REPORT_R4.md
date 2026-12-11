@@ -29,7 +29,9 @@ decision depends on it.
   - 0 of 109 runs that used a thought stopped using it;
   - 1 of 126 runs that did not use one started (S2).
 
-  Whether a run uses a thought is settled by the end of the curriculum.
+  Whether a run uses a thought rarely changes after the curriculum. (Corrected
+  after outside review: runs with intermediate scores did drift toward use. See
+  the second addendum.)
 - **So the earlier link between baseline failure and thought use was partly a
   measurement artifact.** The cells the old protocol scored as "the no-thought
   model fails" are solved by fully trained no-thought models. The latent models
@@ -241,6 +243,50 @@ So zone-P users do not just pass information through a thought. They cannot
 answer without it, even though a no-thought model of the same size answers
 perfectly.
 
+### Second addendum, added after outside review of the paper draft
+
+None of this was preregistered. It uses R4 data only. The numbers come from
+`after_feedback()` in `src/explore_r4.py`, saved under `after_feedback` in
+`results_r4/exploratory_r4.json`. A reviewer (another AI model, asked by the
+author to critique the draft) raised four points that existing data could
+answer.
+
+- **Low ISR means the thought is ignored, not that it matters in some
+  non-transferable form.**
+  - Of the 123 runs with ISR_any < 0.3, 117 keep A's own answer in at least 90%
+    of patched pairs, for every thought (median 1.00, lowest 0.78).
+  - Answers that are neither A's nor B's never exceed 13% of pairs for any
+    thought (median 0%).
+- **Undecided runs drifted toward use during the extra steps.** This corrects
+  "settled by the end of the curriculum".
+  - Over 235 runs, the median change in ISR_any is 0.00, but the mean is +0.012
+    (Wilcoxon p = 0.044).
+  - Of the 23 runs that started between 0.1 and 0.9, 19 rose and 4 fell (sign
+    test p = 0.003). Examples: 0.52 → 0.96, 0.18 → 0.47, 0.11 → 0.42.
+  - Runs that started at or below 0.1 stayed put: of 117, one rose and one fell
+    by more than 0.05.
+  - Extra training pushed undecided runs toward using a thought, not toward the
+    bypass the baselines show is available.
+- **Bypassers learn at the baselines' pace; users learn faster.** Curriculum
+  length is given relative to the median of the same cell's no-thought baselines.
+  The k\*=2 cells sit at the 500-step floor.
+
+  | k\* | users (median ratio) | bypassers (median ratio) | Mann–Whitney p (users shorter) |
+  |---|---|---|---|
+  | 3 | 0.75 (n=38) | 1.00 (n=38) | 6e-8 |
+  | 4 | 0.47 (n=33) | 0.73 (n=26) | 6e-6 |
+
+- **What a used thought contains (probes, presence only).**
+  - Every run trained linear probes from each thought to f^i(x). Take the thought
+    with the highest ISR_j in each of the 110 users.
+  - Its probe recovers f(x) at ≥ 0.9 in 106 runs, and two or more hops in 44.
+  - In 72 users that thought is the first one.
+  - Because f is resampled per input, f^i(x) cannot be read linearly from x
+    alone.
+  - Whether the model *reads* a computed node or the start node from the
+    thought is not settled by this: same-function patching cannot tell them
+    apart. That is what R5's cross-function patching is for.
+
 ## Runs, convergence, checks
 
 | item | result |
@@ -297,9 +343,10 @@ perfectly.
    - One-hop puzzles remain the one clean case: their latent models never use
      the thought (0/166 over Phase 1–R3). But one-hop puzzles were not re-run
      here, and they are trivial.
-3. **Thought use is settled by the end of the curriculum and then stays put.**
+3. **Thought use rarely changes after the curriculum.**
    - 3,000 more steps, with the learning rate decayed to zero, changed it in one
-     run out of 235.
+     run out of 235. Undecided runs drifted toward use, though (second addendum),
+     and this gentle budget shows stability, not when use was decided.
    - So a latent model does not drop a thought it no longer needs, at least not
      within this budget. Nor does it pick one up once the task is mastered.
 4. **What does go with thought use** (exploratory and S4):

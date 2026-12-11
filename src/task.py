@@ -107,3 +107,45 @@ def chance(k, N=10, n_funcs=50000, gen=None):
     img = all_hops(f, k)
     counts = torch.zeros(n_funcs, N).scatter_add_(1, img, torch.ones_like(img, dtype=torch.float))
     return (counts.max(1).values / N).mean().item()
+
+
+def make_cross_pair_batch(B, k, N=10, gen=None, max_rounds=1000):
+    """R5 cross-function interchange pairs: A = (f_A, x_A) and B = (f_B, x_B) with independent functions.
+
+    If the patched thought from B holds the node reached after m hops, f_B^m(x_B), and the model applies
+    the remaining k - m hops with A's function, the answer is c_m = f_A^(k-m)(f_B^m(x_B)). If the model
+    ignores the thought, the answer is a = f_A^k(x_A). Pairs are kept only if the k + 2 values
+    c_0, ..., c_k, a are all different, so every outcome identifies one reading.
+
+    Returns promptA, promptB, cand (B, k+1) with cand[:, m] = c_m, ansA (B,), acceptance_rate.
+    """
+    keep = {"fa": [], "xa": [], "fb": [], "xb": []}
+    n_have, n_drawn = 0, 0
+    for _ in range(max_rounds):
+        m = 8 * B
+        fa = torch.randint(0, N, (m, N), generator=gen)
+        fb = torch.randint(0, N, (m, N), generator=gen)
+        xa = torch.randint(0, N, (m,), generator=gen)
+        xb = torch.randint(0, N, (m,), generator=gen)
+        cand, a = cross_candidates(fa, xa, fb, xb, k)
+        vals = torch.cat([cand, a[:, None]], 1)
+        srt = vals.sort(1).values
+        ok = (srt[:, 1:] != srt[:, :-1]).all(1)
+        n_drawn += m
+        for key, v in zip(("fa", "xa", "fb", "xb"), (fa, xa, fb, xb)):
+            keep[key].append(v[ok])
+        n_have += int(ok.sum())
+        if n_have >= B:
+            break
+    else:
+        raise RuntimeError("cross pair sampler: too few valid pairs")
+    fa, xa, fb, xb = (torch.cat(keep[key])[:B] for key in ("fa", "xa", "fb", "xb"))
+    cand, a = cross_candidates(fa, xa, fb, xb, k)
+    return build_prompt(fa, xa, k, N), build_prompt(fb, xb, k, N), cand, a, n_have / n_drawn
+
+
+def cross_candidates(fa, xa, fb, xb, k):
+    """cand[:, m] = f_A^(k-m)(f_B^m(x_B)) for m = 0..k; a = f_A^k(x_A)."""
+    hb = iterate(fb, xb, k)
+    cand = torch.stack([iterate(fa, hb[:, m], k - m)[:, -1] for m in range(k + 1)], 1)
+    return cand, iterate(fa, xa, k)[:, -1]
