@@ -228,5 +228,177 @@
   "hits": 163,
   "n": 220,
   "frac": 0.740909090909091
+ },
+ "after_feedback": {
+  "curriculum_steps_relative_to_baseline_median": {
+   "by_kstar": {
+    "2": {
+     "users_median_ratio": 1.0,
+     "n_users": 39,
+     "bypassers_median_ratio": 1.0,
+     "n_bypassers": 59,
+     "mannwhitney_users_less_p": 9.649403013156304e-07
+    },
+    "3": {
+     "users_median_ratio": 0.75,
+     "n_users": 38,
+     "bypassers_median_ratio": 1.0,
+     "n_bypassers": 38,
+     "mannwhitney_users_less_p": 5.86183005023577e-08
+    },
+    "4": {
+     "users_median_ratio": 0.4666666666666667,
+     "n_users": 33,
+     "bypassers_median_ratio": 0.7333333333333333,
+     "n_bypassers": 26,
+     "mannwhitney_users_less_p": 5.572691456391283e-06
+    }
+   },
+   "note": "k*=2: every run is at or near the 500-step floor (2 stages x 250 steps)"
+  },
+  "isr_change_snapshot_to_final": {
+   "n": 235,
+   "mean": 0.011629787234042548,
+   "median": 0.0,
+   "wilcoxon_two_sided_p": 0.04399520475463403,
+   "snapshot_between_0.1_and_0.9": {
+    "n": 23,
+    "rose": 19,
+    "fell": 4,
+    "sign_test_p": 0.002599477767944336,
+    "pairs": [
+     [
+      0.463,
+      0.431
+     ],
+     [
+      0.727,
+      0.828
+     ],
+     [
+      0.785,
+      0.866
+     ],
+     [
+      0.11,
+      0.118
+     ],
+     [
+      0.41,
+      0.576
+     ],
+     [
+      0.8,
+      0.849
+     ],
+     [
+      0.831,
+      0.818
+     ],
+     [
+      0.729,
+      0.722
+     ],
+     [
+      0.869,
+      0.907
+     ],
+     [
+      0.52,
+      0.963
+     ],
+     [
+      0.856,
+      0.97
+     ],
+     [
+      0.801,
+      0.825
+     ],
+     [
+      0.75,
+      0.817
+     ],
+     [
+      0.445,
+      0.64
+     ],
+     [
+      0.355,
+      0.555
+     ],
+     [
+      0.899,
+      0.999
+     ],
+     [
+      0.178,
+      0.468
+     ],
+     [
+      0.865,
+      0.975
+     ],
+     [
+      0.818,
+      0.901
+     ],
+     [
+      0.112,
+      0.422
+     ],
+     [
+      0.797,
+      0.818
+     ],
+     [
+      0.742,
+      0.802
+     ],
+     [
+      0.128,
+      0.088
+     ]
+    ]
+   },
+   "snapshot_at_most_0.1": {
+    "n": 117,
+    "rose_by_more_than_0.05": 1,
+    "fell_by_more_than_0.05": 1
+   },
+   "snapshot_at_least_0.9": {
+    "n": 95,
+    "rose_by_more_than_0.05": 5,
+    "fell_by_more_than_0.05": 1
+   }
+  },
+  "bypassers_answer_stays_A": {
+   "n": 123,
+   "min_over_thoughts_share_A_median": 1.0,
+   "min_over_thoughts_share_A_minimum": 0.7765,
+   "n_at_least_0.9": 117,
+   "max_over_thoughts_share_other_median": 0.0,
+   "max_share_other": 0.132
+  },
+  "probes_at_most_used_thought_of_users": {
+   "n_users": 110,
+   "start_node_x_decodable_0.9": 103,
+   "f(x)_decodable_0.9": 106,
+   "two_or_more_hops_decodable_0.9": 44,
+   "by_thought_and_highest_decodable_hop": {
+    "j1_top1": 53,
+    "j1_top2": 13,
+    "j1_top3": 6,
+    "j2_top1": 7,
+    "j2_top2": 8,
+    "j3_top1": 6,
+    "j3_top2": 7,
+    "j3_top3": 3,
+    "j4_top2": 5,
+    "j4_top3": 1,
+    "j4_top4": 1
+   },
+   "caveat": "probes show what is present in a thought, not what the model reads from it"
+  }
  }
 }
