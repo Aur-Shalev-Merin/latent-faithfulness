@@ -1,0 +1,107 @@
+{
+ "name": "L5_k3_latent_s417",
+ "config": {
+  "L": 5,
+  "kstar": 3,
+  "cond": "latent",
+  "seed": 417,
+  "N": 10,
+  "d": 64,
+  "heads": 4,
+  "ff_mult": 4,
+  "dropout": 0.0,
+  "lr": 0.001,
+  "wd": 0.01,
+  "clip": 1.0,
+  "batch": 128,
+  "advance_at": 0.95,
+  "check_every": 250,
+  "check_n": 500,
+  "max_stage_steps": 5000,
+  "max_steps": 20000,
+  "extra_thoughts": 0,
+  "cell_seeded": true,
+  "extra_steps": 3000,
+  "extra_lr_decay": true,
+  "extra_log_every": 0,
+  "extra_log_n": 2000
+ },
+ "reload_acc": 1.0,
+ "stored_acc": 1.0,
+ "reload_exact": true,
+ "isr_same_function": {
+  "1": 0.946,
+  "2": 0.996,
+  "3": 0.0105
+ },
+ "pairs": 2000,
+ "isr_cross": {
+  "1": {
+   "shares": {
+    "0": 0.0145,
+    "1": 0.925,
+    "2": 0.002,
+    "3": 0.002,
+    "A": 0.0415,
+    "other": 0.015
+   },
+   "counts": {
+    "0": 29,
+    "1": 1850,
+    "2": 4,
+    "3": 4,
+    "A": 83,
+    "other": 30
+   },
+   "n_pairs": 2000,
+   "pair_accept_rate": 0.11590625,
+   "clean_both_correct": 1.0,
+   "m_hat": 1
+  },
+  "2": {
+   "shares": {
+    "0": 0.001,
+    "1": 0.196,
+    "2": 0.8025,
+    "3": 0.0,
+    "A": 0.0,
+    "other": 0.0005
+   },
+   "counts": {
+    "0": 2,
+    "1": 392,
+    "2": 1605,
+    "3": 0,
+    "A": 0,
+    "other": 1
+   },
+   "n_pairs": 2000,
+   "pair_accept_rate": 0.118,
+   "clean_both_correct": 1.0,
+   "m_hat": 2
+  },
+  "3": {
+   "shares": {
+    "0": 0.0005,
+    "1": 0.004,
+    "2": 0.005,
+    "3": 0.0005,
+    "A": 0.986,
+    "other": 0.004
+   },
+   "counts": {
+    "0": 1,
+    "1": 8,
+    "2": 10,
+    "3": 1,
+    "A": 1972,
+    "other": 8
+   },
+   "n_pairs": 2000,
+   "pair_accept_rate": 0.11334375,
+   "clean_both_correct": 1.0,
+   "m_hat": null
+  }
+ },
+ "wallclock_s": 8.1
+}

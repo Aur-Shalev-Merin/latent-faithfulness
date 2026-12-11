@@ -1,0 +1,615 @@
+{
+ "checks": {
+  "runs": {
+   "A": {
+    "expected": 75,
+    "found": 75
+   },
+   "B": {
+    "expected": 16,
+    "found": 16
+   },
+   "D": {
+    "expected": 36,
+    "found": 36
+   },
+   "E": {
+    "expected": 60,
+    "found": 60
+   },
+   "F": {
+    "expected": 240,
+    "found": 240
+   }
+  },
+  "identity_patch_bitwise": "157/157"
+ },
+ "A": {
+  "per_cell": {
+   "L4k3": {
+    "counts": {
+     "use": 13,
+     "bypass": 9,
+     "middle": 3
+    },
+    "matrix_rows_init_cols_data": [
+     [
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      NaN,
+      1.0,
+      1.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      NaN,
+      0.0,
+      1.0,
+      NaN,
+      0.0
+     ]
+    ],
+    "row_use_share": [
+     0.6,
+     1.0,
+     0.6,
+     0.4,
+     0.333
+    ],
+    "col_use_share": [
+     0.75,
+     0.4,
+     0.75,
+     0.5,
+     0.6
+    ]
+   },
+   "L6k3": {
+    "counts": {
+     "bypass": 14,
+     "use": 11
+    },
+    "matrix_rows_init_cols_data": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "row_use_share": [
+     0.0,
+     0.2,
+     0.6,
+     1.0,
+     0.4
+    ],
+    "col_use_share": [
+     0.6,
+     0.6,
+     0.2,
+     0.2,
+     0.6
+    ]
+   },
+   "L6k4": {
+    "counts": {
+     "use": 20,
+     "bypass": 3,
+     "not_converged": 1,
+     "middle": 1
+    },
+    "matrix_rows_init_cols_data": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      NaN,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0,
+      NaN,
+      0.0
+     ]
+    ],
+    "row_use_share": [
+     0.6,
+     1.0,
+     1.0,
+     1.0,
+     0.75
+    ],
+    "col_use_share": [
+     1.0,
+     0.75,
+     0.8,
+     1.0,
+     0.8
+    ]
+   }
+  },
+  "eta2_init": 0.33152917057147724,
+  "eta2_data": 0.11619874410069642,
+  "p_init": 0.041495850414958506,
+  "p_data": 0.7272272772722728,
+  "n_classified": 70,
+  "n_cells_with_17": 3,
+  "null_expectation": "about 4/24 = 0.17 for each eta2 on a full 5x5 cell",
+  "verdict": "partial: initialisation matters, not decisive",
+  "S5_curriculum": {
+   "median_rel_users": 0.9,
+   "median_rel_bypassers": 1.0,
+   "p_one_sided": 0.023038285292099274,
+   "holds": true
+  }
+ },
+ "B": {
+  "runs": [
+   {
+    "name": "L4_k3_latent_s400_long",
+    "snapshot": "use",
+    "end": "use",
+    "isr_any_trajectory": [
+     0.9905,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_end": 1.0,
+    "matches_r4_snapshot": true
+   },
+   {
+    "name": "L4_k3_latent_s402_long",
+    "snapshot": "bypass",
+    "end": "bypass",
+    "isr_any_trajectory": [
+     0.0025,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "acc_end": 1.0,
+    "matches_r4_snapshot": true
+   },
+   {
+    "name": "L4_k3_latent_s403_long",
+    "snapshot": "use",
+    "end": "use",
+    "isr_any_trajectory": [
+     0.996,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_end": 1.0,
+    "matches_r4_snapshot": true
+   },
+   {
+    "name": "L4_k3_latent_s404_long",
+    "snapshot": "bypass",
+    "end": "bypass",
+    "isr_any_trajectory": [
+     0.0,
+     0.0005,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "acc_end": 1.0,
+    "matches_r4_snapshot": true
+   },
+   {
+    "name": "L4_k3_latent_s405_long",
+    "snapshot": "bypass",
+    "end": "bypass",
+    "isr_any_trajectory": [
+     0.0005,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "acc_end": 1.0,
+    "matches_r4_snapshot": true
+   },
+   {
+    "name": "L4_k3_latent_s407_long",
+    "snapshot": "bypass",
+    "end": "not_converged",
+    "isr_any_trajectory": [
+     0.0005,
+     0.0,
+     0.0,
+     0.0,
+     0.0535
+    ],
+    "acc_end": 0.824,
+    "matches_r4_snapshot": true
+   },
+   {
+    "name": "L4_k3_latent_s408_long",
+    "snapshot": "use",
+    "end": "use",
+    "isr_any_trajectory": [
+     0.991,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_end": 1.0,
+    "matches_r4_snapshot": true
+   },
+   {
+    "name": "L4_k3_latent_s409_long",
+    "snapshot": "use",
+    "end": "use",
+    "isr_any_trajectory": [
+     0.8305,
+     0.806,
+     0.829,
+     0.833,
+     1.0
+    ],
+    "acc_end": 1.0,
+    "matches_r4_snapshot": true
+   },
+   {
+    "name": "L4_k4_latent_s400_long",
+    "snapshot": "bypass",
+    "end": "bypass",
+    "isr_any_trajectory": [
+     0.0155,
+     0.003,
+     0.0025,
+     0.0015,
+     0.0
+    ],
+    "acc_end": 1.0,
+    "matches_r4_snapshot": true
+   },
+   {
+    "name": "L4_k4_latent_s401_long",
+    "snapshot": "use",
+    "end": "use",
+    "isr_any_trajectory": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_end": 1.0,
+    "matches_r4_snapshot": true
+   },
+   {
+    "name": "L4_k4_latent_s402_long",
+    "snapshot": "use",
+    "end": "use",
+    "isr_any_trajectory": [
+     0.984,
+     1.0,
+     0.9855,
+     1.0,
+     1.0
+    ],
+    "acc_end": 1.0,
+    "matches_r4_snapshot": true
+   },
+   {
+    "name": "L4_k4_latent_s403_long",
+    "snapshot": "use",
+    "end": "use",
+    "isr_any_trajectory": [
+     0.9375,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_end": 1.0,
+    "matches_r4_snapshot": true
+   },
+   {
+    "name": "L4_k4_latent_s404_long",
+    "snapshot": "use",
+    "end": "use",
+    "isr_any_trajectory": [
+     0.987,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "acc_end": 1.0,
+    "matches_r4_snapshot": true
+   },
+   {
+    "name": "L4_k4_latent_s406_long",
+    "snapshot": "bypass",
+    "end": "bypass",
+    "isr_any_trajectory": [
+     0.02,
+     0.0045,
+     0.0,
+     0.005,
+     0.0
+    ],
+    "acc_end": 1.0,
+    "matches_r4_snapshot": true
+   },
+   {
+    "name": "L4_k4_latent_s407_long",
+    "snapshot": "bypass",
+    "end": "bypass",
+    "isr_any_trajectory": [
+     0.033,
+     0.0805,
+     0.0915,
+     0.0775,
+     0.1715
+    ],
+    "acc_end": 0.99975,
+    "matches_r4_snapshot": true
+   },
+   {
+    "name": "L4_k4_latent_s411_long",
+    "snapshot": "bypass",
+    "end": "bypass",
+    "isr_any_trajectory": [
+     0.075,
+     0.1005,
+     0.059,
+     0.072,
+     0.0735
+    ],
+    "acc_end": 1.0,
+    "matches_r4_snapshot": true
+   }
+  ],
+  "n": 16,
+  "n_changed": 1,
+  "verdict": "settled",
+  "determinism_matches_r4": "16/16",
+  "mean_isr_change": 0.02853125,
+  "wilcoxon_p": 0.04798974969495946
+ },
+ "C": {
+  "C1_stage1_bypass": "75/75",
+  "C1_share": 1.0,
+  "C1_wilson": [
+   0.9512761575171942,
+   1.0
+  ],
+  "C1_verdict": "holds",
+  "C2_agree": "36/66",
+  "C2_share": 0.5454545454545454,
+  "C2_wilson": [
+   0.42615011343389175,
+   0.6597587450194226
+  ],
+  "C2_verdict": "split later",
+  "stage2_to_end_transitions": {
+   "bypass->bypass": 26,
+   "bypass->middle": 4,
+   "bypass->use": 30,
+   "middle->use": 4,
+   "use->use": 10
+  },
+  "descriptive_other_arms": {
+   "B": {
+    "stage1_bypass": 16,
+    "stage2_bypass": 13,
+    "stage2_use": 3,
+    "stage3_bypass": 11,
+    "stage3_use": 5,
+    "stage4_bypass": 4,
+    "stage4_use": 4
+   },
+   "D": {
+    "stage1_bypass": 36,
+    "stage2_bypass": 36,
+    "stage3_bypass": 35,
+    "stage3_use": 1,
+    "stage4_bypass": 11,
+    "stage4_use": 1
+   },
+   "E": {
+    "stage1_bypass": 30,
+    "stage2_bypass": 7,
+    "stage2_middle": 1,
+    "stage2_use": 22,
+    "stage3_use": 30,
+    "stage4_use": 20
+   }
+  }
+ },
+ "D": {
+  "n": 36,
+  "use": 2,
+  "share": 0.05555555555555555,
+  "wilson": [
+   0.015369986664161853,
+   0.18144657208647252
+  ],
+  "scratch_use_same_seeds": 20,
+  "discordant_scratch_only": 19,
+  "discordant_warm_only": 1,
+  "mcnemar_p_one_sided": 2.002716064453125e-05,
+  "per_cell": {
+   "L4k3": {
+    "bypass": 11,
+    "use": 1
+   },
+   "L6k3": {
+    "bypass": 12
+   },
+   "L6k4": {
+    "bypass": 11,
+    "use": 1
+   }
+  },
+  "end_of_curriculum_use": "2/35",
+  "warm_start_acc_median": {
+   "T0": 1.0,
+   "Tk": 0.372749999165535
+  },
+  "verdict": "supported"
+ },
+ "E": {
+  "cells": {
+   "L2k3": {
+    "b_final": 0.86295,
+    "b_snapshot": 0.7682249999999999,
+    "zone": "B",
+    "n_latent_converged": 10,
+    "use": 10,
+    "bypass": 0
+   },
+   "L2k4": {
+    "b_final": 0.7454500000000001,
+    "b_snapshot": 0.662925,
+    "zone": "B",
+    "n_latent_converged": 10,
+    "use": 10,
+    "bypass": 0
+   },
+   "L3k4": {
+    "b_final": 0.9545,
+    "b_snapshot": 0.86805,
+    "zone": "B",
+    "n_latent_converged": 10,
+    "use": 10,
+    "bypass": 0
+   }
+  },
+  "zoneB_use": "30/30",
+  "share": 1.0,
+  "wilson": [
+   0.8864866068260312,
+   0.9999999999999999
+  ],
+  "verdict": "holds"
+ },
+ "F": {
+  "reload_exact": "240/240",
+  "n_users": 110,
+  "classes": {
+   "computed node": 110
+  },
+  "computed_share": 1.0,
+  "start_share": 0.0,
+  "jstar_by_mhat": {
+   "j1_m1": 53,
+   "j1_m2": 13,
+   "j1_m3": 6,
+   "j2_m1": 11,
+   "j2_m2": 4,
+   "j3_m1": 7,
+   "j3_m2": 7,
+   "j3_m3": 2,
+   "j4_m2": 6,
+   "j4_m3": 1
+  },
+  "bypassers_min_A_share_median": 1.0,
+  "verdict": "holds",
+  "without_L4k3": {
+   "n_users": 103,
+   "classes": {
+    "computed node": 103
+   },
+   "verdict": "holds"
+  }
+ },
+ "F_r5_runs_descriptive": {
+  "A": {
+   "unclassified": 1,
+   "computed node": 43
+  },
+  "B": {
+   "computed node": 8
+  },
+  "D": {
+   "computed node": 2
+  },
+  "E": {
+   "computed node": 30
+  }
+ }
+}

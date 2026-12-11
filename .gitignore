@@ -14,3 +14,4 @@ paper/*.bbl
 paper/*.blg
 paper/*.out
 paper/*.synctex.gz
+results_r5/*/models/

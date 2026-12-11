@@ -1,0 +1,4 @@
+  [latent L=6 k*=3 s500] stage 1 done at step 250 (mastered=True): {1: 1.0, 2: 0.175, 3: 0.346} (36s)
+  [latent L=6 k*=3 s500] stage 2 done at step 500 (mastered=True): {1: 0.998, 2: 0.936, 3: 0.307} (77s)
+  [latent L=6 k*=3 s500] stage 3 done at step 750 (mastered=True): {1: 1.0, 2: 1.0, 3: 1.0} (122s)
+RESULT L6_k3_latent_s500_i503: acc=1.000 chance=0.439 converged=True steps=750 188s ISR_first=0.949 ISR_mean=0.755
