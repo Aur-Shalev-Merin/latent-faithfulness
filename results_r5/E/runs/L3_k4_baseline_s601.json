@@ -1,0 +1,125 @@
+{
+ "name": "L3_k4_baseline_s601",
+ "config": {
+  "L": 3,
+  "kstar": 4,
+  "cond": "baseline",
+  "seed": 601,
+  "N": 10,
+  "d": 64,
+  "heads": 4,
+  "ff_mult": 4,
+  "dropout": 0.0,
+  "lr": 0.001,
+  "wd": 0.01,
+  "clip": 1.0,
+  "batch": 128,
+  "advance_at": 0.95,
+  "check_every": 250,
+  "check_n": 500,
+  "max_stage_steps": 5000,
+  "max_steps": 20000,
+  "extra_thoughts": 0,
+  "cell_seeded": true,
+  "extra_steps": 3000,
+  "extra_lr_decay": true,
+  "extra_log_every": 0,
+  "extra_log_n": 2000,
+  "init_seed": null,
+  "data_seed": null,
+  "warm_start": "",
+  "stage_isr_pairs": 1000,
+  "extra_isr_every": 0,
+  "extra_isr_pairs": 1000
+ },
+ "eff_seed": 601032235,
+ "init_eff": 601032235,
+ "data_eff": 601032235,
+ "env": {
+  "torch": "2.15.0+cu132",
+  "python": "3.13.18",
+  "device": "cpu",
+  "threads": 1,
+  "host": "vm"
+ },
+ "steps": 10000,
+ "reached_final_stage": true,
+ "curriculum_log": [
+  {
+   "stage_kmax": 1,
+   "steps": 250,
+   "stage_steps": 250,
+   "mastered": true,
+   "last_check_acc": 1.0,
+   "acc": {
+    "1": 1.0,
+    "2": 0.183,
+    "3": 0.342,
+    "4": 0.326
+   },
+   "sec": 10.7
+  },
+  {
+   "stage_kmax": 2,
+   "steps": 500,
+   "stage_steps": 250,
+   "mastered": true,
+   "last_check_acc": 1.0,
+   "acc": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 0.254,
+    "4": 0.511
+   },
+   "sec": 21.0
+  },
+  {
+   "stage_kmax": 3,
+   "steps": 2000,
+   "stage_steps": 1500,
+   "mastered": true,
+   "last_check_acc": 0.964,
+   "acc": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 0.949,
+    "4": 0.434
+   },
+   "sec": 81.4
+  },
+  {
+   "stage_kmax": 4,
+   "steps": 7000,
+   "stage_steps": 5000,
+   "mastered": false,
+   "last_check_acc": 0.944,
+   "acc": {
+    "1": 1.0,
+    "2": 0.999,
+    "3": 0.992,
+    "4": 0.94
+   },
+   "sec": 275.6
+  }
+ ],
+ "wallclock_train_s": 392.2,
+ "acc_at_kstar": 0.98425,
+ "n_eval": 4000,
+ "converged": true,
+ "chance_at_kstar": 0.4773060083389282,
+ "acc_by_k": {
+  "1": 1.0,
+  "2": 1.0,
+  "3": 1.0,
+  "4": 0.981
+ },
+ "extra_steps": 3000,
+ "extra_lr_decay": true,
+ "snapshot": {
+  "curriculum_steps": 7000,
+  "wallclock_s": 275.6,
+  "acc_at_kstar": 0.93025,
+  "converged": false
+ },
+ "wallclock_s": 396.0
+}
