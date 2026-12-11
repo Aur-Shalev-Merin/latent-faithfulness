@@ -1,0 +1,232 @@
+{
+ "use_by_L_kstar": {
+  "L2k2": {
+   "hits": 20,
+   "n": 20,
+   "frac": 1.0
+  },
+  "L3k2": {
+   "hits": 4,
+   "n": 20,
+   "frac": 0.2
+  },
+  "L3k3": {
+   "hits": 15,
+   "n": 20,
+   "frac": 0.75
+  },
+  "L4k2": {
+   "hits": 4,
+   "n": 20,
+   "frac": 0.2
+  },
+  "L4k3": {
+   "hits": 7,
+   "n": 20,
+   "frac": 0.35
+  },
+  "L4k4": {
+   "hits": 12,
+   "n": 20,
+   "frac": 0.6
+  },
+  "L5k2": {
+   "hits": 6,
+   "n": 20,
+   "frac": 0.3
+  },
+  "L5k3": {
+   "hits": 7,
+   "n": 20,
+   "frac": 0.35
+  },
+  "L5k4": {
+   "hits": 10,
+   "n": 20,
+   "frac": 0.5
+  },
+  "L6k2": {
+   "hits": 5,
+   "n": 20,
+   "frac": 0.25
+  },
+  "L6k3": {
+   "hits": 9,
+   "n": 20,
+   "frac": 0.45
+  },
+  "L6k4": {
+   "hits": 11,
+   "n": 20,
+   "frac": 0.55
+  }
+ },
+ "diagonal_L_eq_kstar": {
+  "hits": 47,
+  "n": 60,
+  "frac": 0.7833333333333333
+ },
+ "off_diagonal_L_gt_kstar": {
+  "hits": 63,
+  "n": 180,
+  "frac": 0.35
+ },
+ "off_diagonal_by_kstar": {
+  "2": {
+   "hits": 19,
+   "n": 80,
+   "frac": 0.2375
+  },
+  "3": {
+   "hits": 23,
+   "n": 60,
+   "frac": 0.38333333333333336
+  },
+  "4": {
+   "hits": 21,
+   "n": 40,
+   "frac": 0.525
+  }
+ },
+ "fisher_N_gt_P_one_sided": {
+  "table": [
+   [
+    37,
+    23
+   ],
+   [
+    73,
+    107
+   ]
+  ],
+  "p": 0.003537302031191316
+ },
+ "zone_P_share_used_leave_one_cell_out": {
+  "min": 0.33125,
+  "by_cell": {
+   "L2k2": 0.33125,
+   "L3k2": 0.43125,
+   "L4k2": 0.43125,
+   "L4k3": 0.4125,
+   "L5k2": 0.41875,
+   "L5k3": 0.4125,
+   "L6k2": 0.425,
+   "L6k3": 0.4,
+   "L6k4": 0.3875
+  }
+ },
+ "isr_any_below_0.1_or_above_0.9": {
+  "hits": 220,
+  "n": 240,
+  "frac": 0.9166666666666666
+ },
+ "mean_ablation": {
+  "spearman_isr_any_vs_max_drop": {
+   "rho": 0.9390579316914572,
+   "p": 2.3372746707817153e-112,
+   "n": 240
+  },
+  "users": {
+   "n": 110,
+   "drop_median": 0.6943750083446503,
+   "drop_min": 0.19599997997283936,
+   "drop_max": 0.809249997138977,
+   "ablated_acc_median": 0.30562499165534973,
+   "majority_answer_acc_median": 0.43859004974365234,
+   "n_drop_gt_0.2": 108,
+   "n_drop_lt_0.02": 0
+  },
+  "bypassers": {
+   "n": 123,
+   "drop_median": 0.0,
+   "drop_min": 0.0,
+   "drop_max": 0.14474999904632568,
+   "ablated_acc_median": 1.0,
+   "majority_answer_acc_median": 0.43859004974365234,
+   "n_drop_gt_0.2": 0,
+   "n_drop_lt_0.02": 115
+  },
+  "zone_P_users": {
+   "n": 73,
+   "drop_median": 0.7067500054836273,
+   "drop_min": 0.19599997997283936,
+   "drop_max": 0.8027500063180923,
+   "ablated_acc_median": 0.2932499945163727,
+   "majority_answer_acc_median": 0.36834004521369934,
+   "n_drop_gt_0.2": 71,
+   "n_drop_lt_0.02": 0
+  },
+  "zone_P_bypassers": {
+   "n": 102,
+   "drop_median": 0.0,
+   "drop_min": 0.0,
+   "drop_max": 0.14424997568130493,
+   "ablated_acc_median": 1.0,
+   "majority_answer_acc_median": 0.36834004521369934,
+   "n_drop_gt_0.2": 0,
+   "n_drop_lt_0.02": 99
+  }
+ },
+ "runs_in_middle_band_at_either_point": [
+  {
+   "name": "L3_k3_latent_s410",
+   "snapshot": 0.1115,
+   "final": 0.4225
+  },
+  {
+   "name": "L4_k2_latent_s417",
+   "snapshot": 0.41,
+   "final": 0.5755
+  },
+  {
+   "name": "L4_k3_latent_s401",
+   "snapshot": 0.52,
+   "final": 0.963
+  },
+  {
+   "name": "L4_k3_latent_s406",
+   "snapshot": 0.4445,
+   "final": 0.6405
+  },
+  {
+   "name": "L4_k3_latent_s419",
+   "snapshot": 0.3555,
+   "final": 0.5555
+  },
+  {
+   "name": "L4_k4_latent_s411",
+   "snapshot": 0.075,
+   "final": 0.129
+  },
+  {
+   "name": "L4_k4_latent_s416",
+   "snapshot": 0.178,
+   "final": 0.468
+  },
+  {
+   "name": "L5_k4_latent_s413",
+   "snapshot": 0.072,
+   "final": 0.1125
+  },
+  {
+   "name": "L6_k2_latent_s400",
+   "snapshot": 0.4625,
+   "final": 0.431
+  },
+  {
+   "name": "L6_k2_latent_s402",
+   "snapshot": 0.1275,
+   "final": 0.0885
+  },
+  {
+   "name": "L6_k2_latent_s416",
+   "snapshot": 0.11,
+   "final": 0.118
+  }
+ ],
+ "twin_baselines_at_1.000_in_mixed_cells": {
+  "hits": 163,
+  "n": 220,
+  "frac": 0.740909090909091
+ }
+}
