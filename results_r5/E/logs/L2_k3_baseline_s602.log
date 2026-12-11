@@ -1,2 +1,4 @@
   [baseline L=2 k*=3 s602] stage 1 done at step 250 (mastered=True): {1: 1.0, 2: 0.189, 3: 0.376} (7s)
   [baseline L=2 k*=3 s602] stage 2 done at step 3250 (mastered=True): {1: 1.0, 2: 0.97, 3: 0.304} (82s)
+  [baseline L=2 k*=3 s602] stage 3 done at step 8250 (mastered=False): {1: 1.0, 2: 0.998, 3: 0.764} (212s)
+RESULT L2_k3_baseline_s602: acc=0.830 chance=0.439 converged=False steps=11250 284s

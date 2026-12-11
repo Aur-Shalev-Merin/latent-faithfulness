@@ -1,0 +1,2 @@
+  [baseline L=2 k*=3 s609] stage 1 done at step 500 (mastered=True): {1: 1.0, 2: 0.183, 3: 0.336} (12s)
+  [baseline L=2 k*=3 s609] stage 2 done at step 2500 (mastered=True): {1: 1.0, 2: 0.974, 3: 0.363} (62s)
