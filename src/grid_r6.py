@@ -30,7 +30,7 @@ CELLS = [(4, 3), (6, 3), (6, 4)]
 SEEDS = list(range(400, 412))
 PROTOCOL = ["--cond", "latent", "--cell_seeded", "--threads", "1", "--cross_pairs", "2000",
             "--extra_steps", "3000", "--extra_lr_decay", "--stage_isr_pairs", "1000"]
-EST = {(4, 3): 600, (6, 3): 700, (6, 4): 900}     # seconds per G job (G1 + G2), from the dry runs
+EST = {(4, 3): 750, (6, 3): 1100, (6, 4): 1250}   # seconds per G job (G1 + G2), from the dry runs
 
 
 def g1_name(L, k, s):
