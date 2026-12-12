@@ -7,6 +7,12 @@ The starter did this by full recompute; `forward` uses a per-layer key/value
 cache instead, which is the same computation under the causal mask (earlier
 positions never see later ones) and is checked against full recompute in tests.
 After T thoughts an EOT token is appended and the answer is read there.
+
+R6 only: with `block_start = True` (default False, which leaves every earlier round bit-for-bit
+unchanged), positions after the prompt (thoughts and EOT) cannot attend to the start node x or to the
+prompt tokens after it (H_k, BOT), which are the only prompt positions that can carry x. The function
+listing and the query token stay visible. The start node can then reach the answer only through the
+fed-back thought vectors. The flag is an attribute, not a parameter, so it is not saved with the weights.
 """
 import torch
 import torch.nn as nn
@@ -33,17 +39,25 @@ class ThoughtModel(nn.Module):
         self.ln = nn.LayerNorm(d)
         self.head = nn.Linear(d, N)
         self._masks = {}
+        self.block_start = False                       # R6: see module docstring
+
+    def _blocked(self):
+        """R6: prompt positions hidden from every later position when block_start is on (x, H_k, BOT)."""
+        return slice(self.N + 1, self.lay.BOT_POS + 1)
 
     def _mask(self, L, device):
-        key = (L, str(device))
+        key = (L, str(device), self.block_start)
         if key not in self._masks:
-            self._masks[key] = torch.triu(torch.full((L, L), float("-inf"), device=device), 1)
+            m = torch.triu(torch.full((L, L), float("-inf"), device=device), 1)
+            if self.block_start:
+                m[self.lay.PROMPT_LEN:, self._blocked()] = float("-inf")
+            self._masks[key] = m
         return self._masks[key]
 
     def run(self, emb):
         L = emb.shape[1]
         h = self.body(emb + self.pos(torch.arange(L, device=emb.device)),
-                      mask=self._mask(L, emb.device), is_causal=True)
+                      mask=self._mask(L, emb.device), is_causal=not self.block_start)
         return self.ln(h)
 
     # ---- one pre-LN layer on new positions, attending to cached keys/values.
@@ -56,7 +70,11 @@ class ThoughtModel(nn.Module):
         q, k, v = (t.view(B, s, H, d // H).transpose(1, 2) for t in qkv.split(d, -1))
         if cache is not None:
             k, v = torch.cat([cache[0], k], 2), torch.cat([cache[1], v], 2)
-        if s == 1:      # single new position: attends to every cached position and itself
+        if s == 1 and self.block_start:     # R6: a position after the prompt, x/H_k/BOT hidden
+            m = torch.zeros(1, k.shape[2], dtype=q.dtype, device=q.device)
+            m[:, self._blocked()] = float("-inf")
+            a = F.scaled_dot_product_attention(q, k, v, attn_mask=m)
+        elif s == 1:    # single new position: attends to every cached position and itself
             a = F.scaled_dot_product_attention(q, k, v)
         else:           # prompt block (no cache): causal
             assert cache is None
