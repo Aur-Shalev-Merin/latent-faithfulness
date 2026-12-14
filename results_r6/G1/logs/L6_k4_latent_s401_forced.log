@@ -1,0 +1,5 @@
+  [latent L=6 k*=4 s401] stage 1 done at step 1750 (mastered=True): {1: 1.0, 2: 0.174, 3: 0.349, 4: 0.294} (239s)
+  [latent L=6 k*=4 s401] stage 2 done at step 2000 (mastered=True): {1: 1.0, 2: 1.0, 3: 0.464, 4: 0.417} (278s)
+  [latent L=6 k*=4 s401] stage 3 done at step 2250 (mastered=True): {1: 1.0, 2: 1.0, 3: 1.0, 4: 0.423} (322s)
+  [latent L=6 k*=4 s401] stage 4 done at step 2500 (mastered=True): {1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0} (367s)
+RESULT L6_k4_latent_s401_forced: acc=1.000 chance=0.477 converged=True steps=5500 930s ISR_first=1.000 ISR_mean=1.000
