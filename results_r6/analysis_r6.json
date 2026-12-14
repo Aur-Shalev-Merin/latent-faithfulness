@@ -1,0 +1,584 @@
+{
+ "checks": {
+  "runs": {
+   "G1": {
+    "expected": 36,
+    "found": 36
+   },
+   "G2": {
+    "expected": 36,
+    "found": 36
+   },
+   "H": {
+    "expected": 36,
+    "found": 36
+   }
+  },
+  "identity_patch_bitwise": "108/108",
+  "G1_block_on": true,
+  "G2_H_block_off": true
+ },
+ "runs": [
+  {
+   "cell": "L4k3",
+   "seed": 400,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "use",
+   "R4": "use",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 1.0
+  },
+  {
+   "cell": "L4k3",
+   "seed": 401,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "use",
+   "R4": "use",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 1.0
+  },
+  {
+   "cell": "L4k3",
+   "seed": 402,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "bypass",
+   "R4": "bypass",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 0.0
+  },
+  {
+   "cell": "L4k3",
+   "seed": 403,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "use",
+   "R4": "use",
+   "D": "use",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 1.0
+  },
+  {
+   "cell": "L4k3",
+   "seed": 404,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "bypass",
+   "R4": "bypass",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 0.0
+  },
+  {
+   "cell": "L4k3",
+   "seed": 405,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "bypass",
+   "R4": "bypass",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 0.0
+  },
+  {
+   "cell": "L4k3",
+   "seed": 406,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "use",
+   "R4": "middle",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 1.0
+  },
+  {
+   "cell": "L4k3",
+   "seed": 407,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "bypass",
+   "R4": "bypass",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 0.0
+  },
+  {
+   "cell": "L4k3",
+   "seed": 408,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "use",
+   "R4": "use",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 1.0
+  },
+  {
+   "cell": "L4k3",
+   "seed": 409,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "use",
+   "R4": "use",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 1.0
+  },
+  {
+   "cell": "L4k3",
+   "seed": 410,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "bypass",
+   "R4": "bypass",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 0.0
+  },
+  {
+   "cell": "L4k3",
+   "seed": 411,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "use",
+   "R4": "use",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 1.0
+  },
+  {
+   "cell": "L6k3",
+   "seed": 400,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "bypass",
+   "R4": "bypass",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 0.0
+  },
+  {
+   "cell": "L6k3",
+   "seed": 401,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "bypass",
+   "R4": "bypass",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 0.0
+  },
+  {
+   "cell": "L6k3",
+   "seed": 402,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "use",
+   "R4": "use",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 1.0
+  },
+  {
+   "cell": "L6k3",
+   "seed": 403,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "use",
+   "R4": "use",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 1.0
+  },
+  {
+   "cell": "L6k3",
+   "seed": 404,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "bypass",
+   "R4": "bypass",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 0.0
+  },
+  {
+   "cell": "L6k3",
+   "seed": 405,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "use",
+   "R4": "use",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 1.0
+  },
+  {
+   "cell": "L6k3",
+   "seed": 406,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "use",
+   "R4": "use",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 1.0
+  },
+  {
+   "cell": "L6k3",
+   "seed": 407,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "bypass",
+   "R4": "bypass",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 0.0
+  },
+  {
+   "cell": "L6k3",
+   "seed": 408,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "bypass",
+   "R4": "bypass",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 0.0
+  },
+  {
+   "cell": "L6k3",
+   "seed": 409,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "use",
+   "R4": "use",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 1.0
+  },
+  {
+   "cell": "L6k3",
+   "seed": 410,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "use",
+   "R4": "use",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 0.8125
+  },
+  {
+   "cell": "L6k3",
+   "seed": 411,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "bypass",
+   "R4": "bypass",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 0.0
+  },
+  {
+   "cell": "L6k4",
+   "seed": 400,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "use",
+   "R4": "use",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 1.0
+  },
+  {
+   "cell": "L6k4",
+   "seed": 401,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "bypass",
+   "R4": "bypass",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 0.0
+  },
+  {
+   "cell": "L6k4",
+   "seed": 402,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "bypass",
+   "R4": "bypass",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 0.0
+  },
+  {
+   "cell": "L6k4",
+   "seed": 403,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "use",
+   "R4": "use",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 1.0
+  },
+  {
+   "cell": "L6k4",
+   "seed": 404,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "use",
+   "R4": "use",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 1.0
+  },
+  {
+   "cell": "L6k4",
+   "seed": 405,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "bypass",
+   "R4": "bypass",
+   "D": "use",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 0.0
+  },
+  {
+   "cell": "L6k4",
+   "seed": 406,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "bypass",
+   "R4": "bypass",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 0.0
+  },
+  {
+   "cell": "L6k4",
+   "seed": 407,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "use",
+   "R4": "use",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 1.0
+  },
+  {
+   "cell": "L6k4",
+   "seed": 408,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "use",
+   "R4": "use",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 1.0
+  },
+  {
+   "cell": "L6k4",
+   "seed": 409,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "use",
+   "R4": "use",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 1.0
+  },
+  {
+   "cell": "L6k4",
+   "seed": 410,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "use",
+   "R4": "use",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 1.0
+  },
+  {
+   "cell": "L6k4",
+   "seed": 411,
+   "G1": "use",
+   "G1_ok": true,
+   "G2": "use",
+   "H": "use",
+   "R4": "use",
+   "D": "bypass",
+   "G2_isr_any": 1.0,
+   "H_isr_any": 1.0
+  }
+ ],
+ "manipulation": {
+  "G1_converged": "36/36",
+  "G1_converged_and_using": "36/36",
+  "G1_isr1_median": 1.0
+ },
+ "H6": {
+  "n_evaluable": 36,
+  "G2_use": 36,
+  "share": 1.0,
+  "wilson": [
+   0.9035813714055363,
+   1.0
+  ],
+  "H_use_same_seeds": 21,
+  "discordant_G2_only": 15,
+  "discordant_H_only": 0,
+  "mcnemar_p_one_sided": 3.0517578125e-05,
+  "verdict": "supported",
+  "G2_status_counts": {
+   "use": 36
+  },
+  "excluded": {
+   "G1_failed_manipulation": 0,
+   "G2_not_converged_or_missing": 0,
+   "H_not_converged_or_missing": 0
+  }
+ },
+ "S6": {
+  "n": 36,
+  "same_status_as_R4": 35,
+  "share": 0.9722222222222222,
+  "verdict": "holds"
+ },
+ "descriptive": {
+  "use_by_cell_and_start": {
+   "L4k3": {
+    "R4": 6,
+    "D": 1,
+    "H": 7,
+    "G2": 12,
+    "G1": 12,
+    "n": 12
+   },
+   "L6k3": {
+    "R4": 6,
+    "D": 0,
+    "H": 6,
+    "G2": 12,
+    "G1": 12,
+    "n": 12
+   },
+   "L6k4": {
+    "R4": 8,
+    "D": 1,
+    "H": 8,
+    "G2": 12,
+    "G1": 12,
+    "n": 12
+   }
+  },
+  "use_total": {
+   "R4": 20,
+   "D": 2,
+   "H": 21,
+   "G2": 36,
+   "G1": 36
+  },
+  "G2_loaded_model_acc_median": {
+   "T0": 0.22724999487400055,
+   "Tk": 0.9474999904632568,
+   "Tk_blocked": 1.0
+  },
+  "H_loaded_model_acc_median": {
+   "T0": 0.3330000042915344,
+   "Tk": 1.0,
+   "Tk_blocked": 0.5289999842643738
+  },
+  "curriculum_steps_median": {
+   "G1": 2250.0,
+   "G2": 750.0,
+   "H": 750.0
+  },
+  "G2_stage_end_status": {
+   "stage1_use": 36,
+   "stage2_use": 36,
+   "stage3_use": 36,
+   "stage4_use": 12
+  },
+  "cross_readout_users_jstar_by_mhat": {
+   "G1": {
+    "j1_m0": 36
+   },
+   "G2": {
+    "j1_m0": 36
+   },
+   "H": {
+    "j1_m1": 8,
+    "j1_m2": 5,
+    "j2_m2": 2,
+    "j3_m1": 1,
+    "j3_m2": 2,
+    "j3_m3": 1,
+    "j4_m2": 2
+   }
+  },
+  "G2_users_same_jstar_and_mhat_as_G1": {
+   "n": 36,
+   "same_jstar": 36,
+   "same_mhat": 36
+  },
+  "answer_attention_to_x_maxhead": {
+   "G1_use": {
+    "n": 36,
+    "median": 0.0
+   },
+   "G2_use": {
+    "n": 36,
+    "median": 0.07886499999999999
+   },
+   "H_use": {
+    "n": 21,
+    "median": 0.14096
+   },
+   "H_bypass": {
+    "n": 15,
+    "median": 0.99549
+   }
+  }
+ }
+}

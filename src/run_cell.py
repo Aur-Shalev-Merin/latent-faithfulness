@@ -142,6 +142,8 @@ def main():
     p.add_argument("--extra_isr_every", type=int, default=0, help="R5: ISR every this many extra steps")
     p.add_argument("--extra_isr_pairs", type=int, default=1000)
     p.add_argument("--cross_pairs", type=int, default=0, help="R5: cross-function interchange pairs per thought")
+    p.add_argument("--block_start", action="store_true", help="R6: hide x, H_k, BOT from positions after the prompt")
+    p.add_argument("--release_check", action="store_true", help="R6: with --warm_start, also measure with the block on")
     a = p.parse_args()
     torch.set_num_threads(a.threads)
     cfg = Config(L=a.L, kstar=a.kstar, cond=a.cond, seed=a.seed, d=a.d,
@@ -149,11 +151,11 @@ def main():
                  max_stage_steps=a.max_stage_steps, cell_seeded=a.cell_seeded, extra_steps=a.extra_steps,
                  extra_lr_decay=a.extra_lr_decay, init_seed=a.init_seed, warm_start=a.warm_start,
                  stage_isr_pairs=a.stage_isr_pairs, extra_isr_every=a.extra_isr_every,
-                 extra_isr_pairs=a.extra_isr_pairs)
+                 extra_isr_pairs=a.extra_isr_pairs, block_start=a.block_start, release_check=a.release_check)
     r = run(cfg, a.out, a.model_dir, tag=a.tag, cross_pairs=a.cross_pairs)
     line = (f"{r['name']}: acc={r['acc_at_kstar']:.3f} chance={r['chance_at_kstar']:.3f} "
             f"converged={r['converged']} steps={r['steps']} {r['wallclock_s']:.0f}s")
-    if a.cond == "latent":
+    if a.cond == "latent" and not os.environ.get("QUIET_ISR"):
         line += f" ISR_first={r['isr_first']:.3f} ISR_mean={r['isr_mean']:.3f}"
     print("RESULT " + line, flush=True)
 

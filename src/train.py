@@ -16,6 +16,12 @@ R5 only (every default leaves R1-R4 behaviour bit-for-bit unchanged):
 - `stage_isr_pairs` > 0: at the end of every curriculum stage, also measure ISR at k = kmax (latent only).
 - `extra_isr_every` > 0: during the extra steps, measure accuracy and ISR at k* every this many steps.
 These measurements draw on their own random streams and never touch the training streams.
+
+R6 only (defaults again leave everything unchanged):
+- `block_start`: train and measure with the model's start-node block on (see model.py): positions after
+  the prompt cannot see x, H_k or BOT, so x reaches the answer only through the thoughts.
+- `release_check`: with `warm_start`, also record the loaded model's accuracy at k* with the block on,
+  next to the existing unblocked measurement (descriptive; same warm_eval stream, drawn after it).
 """
 import random
 import time
@@ -63,6 +69,8 @@ class Config:
     stage_isr_pairs: int = 0          # R5: ISR at k = kmax at the end of every stage, on this many pairs (0 = off)
     extra_isr_every: int = 0          # R5: accuracy and ISR at k* every this many extra steps (0 = off)
     extra_isr_pairs: int = 1000
+    block_start: bool = False         # R6: start node hidden from positions after the prompt
+    release_check: bool = False       # R6: with warm_start, also measure the loaded model with the block on
 
     def to_dict(self):
         return asdict(self)
@@ -111,7 +119,9 @@ def n_thoughts(cfg, k):
 
 def build_model(cfg):
     seed_everything(cfg.init_eff())
-    return ThoughtModel(cfg.N, cfg.d, cfg.L, cfg.heads, cfg.ff_mult, cfg.dropout)
+    m = ThoughtModel(cfg.N, cfg.d, cfg.L, cfg.heads, cfg.ff_mult, cfg.dropout)
+    m.block_start = cfg.block_start
+    return m
 
 
 @torch.no_grad()
@@ -157,6 +167,10 @@ def train(cfg, log=print):
         g = gen_for(cfg.data_eff(), "warm_eval")
         info["warm_start_acc"] = {"T0": _acc_T(model, cfg.kstar, 0, 2000, g, cfg.N),
                                   "Tk": _acc_T(model, cfg.kstar, n_thoughts(cfg, cfg.kstar), 2000, g, cfg.N)}
+        if cfg.release_check:     # R6: the same model with the start-node block switched on
+            was, model.block_start = model.block_start, True
+            info["warm_start_acc"]["Tk_blocked"] = _acc_T(model, cfg.kstar, n_thoughts(cfg, cfg.kstar), 2000, g, cfg.N)
+            model.block_start = was
     opt = torch.optim.AdamW(model.parameters(), lr=cfg.lr, weight_decay=cfg.wd)
     g_train, g_check, g_stage = gen_for(cfg.data_eff(), "train"), gen_for(cfg.data_eff(), "check"), gen_for(cfg.data_eff(), "stage_eval")
     curriculum_log, t0, step = [], time.time(), 0
