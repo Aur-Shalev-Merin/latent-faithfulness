@@ -53,3 +53,8 @@
 [12:28:19] OK   L6_k3_latent_s405_control 604s (53/72, 0 failed, 4.49 h)
 [12:29:10] OK   L6_k3_latent_s404_control 674s (54/72, 0 failed, 4.50 h)
 [12:29:33] OK   L6_k3_latent_s406_control 608s (55/72, 0 failed, 4.51 h)
+[12:30:30] OK   L6_k3_latent_s407_control 609s (56/72, 0 failed, 4.53 h)
+[12:38:18] OK   L6_k3_latent_s408_control 600s (57/72, 0 failed, 4.66 h)
+[12:39:11] OK   L6_k3_latent_s409_control 601s (58/72, 0 failed, 4.67 h)
+[12:39:43] OK   L6_k3_latent_s410_control 610s (59/72, 0 failed, 4.68 h)
+[12:40:44] OK   L6_k3_latent_s411_control 614s (60/72, 0 failed, 4.70 h)
