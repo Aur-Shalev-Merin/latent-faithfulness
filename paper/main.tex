@@ -21,14 +21,16 @@
 
 \title{Latent Thoughts Are Used Even When They Are Not Needed:\\
 A Preregistered Study in Small Transformers}
-\author{Aur Shalev Merin\thanks{\todo{Affiliation and contact e-mail.} Code, data and all preregistrations: \url{https://github.com/Aur-Shalev-Merin/latent-faithfulness}.}}
+\author{Aur Shalev Merin\thanks{Code, data and all preregistrations: \url{https://github.com/Aur-Shalev-Merin/latent-faithfulness}.}\\
+Independent researcher\\
+\texttt{aur.merin@gmail.com}}
 \date{}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Latent reasoning methods such as Coconut let a language model reason in continuous vectors, or ``thoughts'', instead of words. Before such thoughts can be monitored, we need to know whether the answer actually depends on them. A natural guess is that a model uses its thoughts only when it needs them, that is, when a model of the same size could not solve the task without them. We test this guess in small transformers trained to follow a pointer through a random function for several hops. Here need can be measured with a matched model without thoughts, and use by swapping a thought between two inputs. Over seven preregistered rounds (2,123 training runs), the guess first seemed to hold, but mostly because the no-thought models had been stopped before they finished learning. Fully trained, they solve 9 of 12 multi-hop settings essentially perfectly, yet 41\% of the models with thoughts in those settings (73 of 180) still route their answer through a thought, and fall to around chance without it. What decides use instead is the training history. Use is all-or-nothing and varies between seeds, more through the initialisation than through the order of the data. It appears only after the first stage of training, and is never lost. Started from a no-thought model that already solves the task, only 2 of 36 runs come to use a thought, against 20 of the same seeds from scratch; where no-thought models fail, all 30 runs do. Conversely, models first forced to route the input through their thoughts keep doing so once the direct route is open (36 of 36, against 21 of 36 controls). Used thoughts hold points along the chain being followed, never a copy of the start. Whether a latent reasoner's thoughts matter has to be measured, model by model.
+Latent reasoning methods such as Coconut let a language model reason in continuous vectors, or ``thoughts'', instead of words. Before such thoughts can be monitored, we need to know whether the answer actually depends on them. A natural guess is that a model uses its thoughts only when it needs them, that is, when a model of the same size could not solve the task without them. We test this guess in small transformers trained to follow a pointer through a random function for several hops. Here need can be measured with a matched model without thoughts, and use by swapping a thought between two inputs. Over seven preregistered rounds (2,123 training runs), the guess first seemed to hold, but mostly because the no-thought models had been stopped before they finished learning. Fully trained, they solve 9 of 12 multi-hop settings essentially perfectly, yet 41\% of the models with thoughts in those settings (73 of 180) still route their answer through a thought, and fall to around chance without it. What decides use instead is the training history. Use is all-or-nothing and varies between seeds, more through the initialisation than through the order of the data. It appears only after the first stage of training, and is never lost. Started from a no-thought model that already solves the task, only 2 of 36 runs come to use a thought, against 20 of the same seeds from scratch; where no-thought models fail, all 30 runs do. Conversely, models first forced to route the input through their thoughts keep doing so once the direct route is open (36 of 36, against 21 of 36 controls). In naturally trained models, used thoughts hold points along the chain being followed, never a copy of the start. Whether a latent reasoner's thoughts matter has to be measured, model by model.
 \end{abstract}
 
 \section{Introduction}
@@ -46,7 +48,7 @@ Our contributions:
   \item A preregistered falsification of the necessity hypothesis: where a same-size model without thoughts is perfect, 41\% of models with thoughts still route their answer through one (the prediction was at least 90\% bypass).
   \item A cautionary example: undertrained baselines manufactured an apparent need effect that passed two earlier preregistered tests.
   \item Evidence that training history decides use: the route a model learns first persists, whether it is the direct route or the thought route, and which one comes first from scratch is tilted mostly by the initialisation.
-  \item A readout showing that used thoughts hold intermediate results of the computation, never a copy of the input.
+  \item A readout showing that, in naturally trained models, used thoughts hold intermediate results of the computation, never a copy of the input.
 \end{itemize}
 
 \begin{figure}[t]
@@ -240,10 +242,10 @@ The forced models of round 6 are the exception, and an instructive one (post hoc
 
 \section{Conclusion}
 
-We set out to test a simple idea: that latent thoughts are used only when they are needed. With fully trained baselines, the idea fails. In 9 of 12 multi-hop settings, a model of the same size solves the task perfectly without thoughts, yet 41\% of the models with thoughts still depend on one and fail when it is erased. The earlier support for the idea came from baselines that had not finished training. What decides use instead is which route to the answer a model learns first. Models started from a solved no-thought model keep bypassing their thoughts. Models that cannot solve the task without thoughts always use them. Models first forced to route through their thoughts keep doing so after the force is lifted. Models in between choose during training, with the initialisation tilting the choice, and do not go back. When thoughts are used, they hold points along the chain being computed, not a copy of the input. Whether a latent reasoner's thoughts matter has to be measured, but its training history is a strong hint.
+We set out to test a simple idea: that latent thoughts are used only when they are needed. With fully trained baselines, the idea fails. In 9 of 12 multi-hop settings, a model of the same size solves the task perfectly without thoughts, yet 41\% of the models with thoughts still depend on one and fail when it is erased. The earlier support for the idea came from baselines that had not finished training. What decides use instead is which route to the answer a model learns first. Models started from a solved no-thought model keep bypassing their thoughts. Models that cannot solve the task without thoughts always use them. Models first forced to route through their thoughts keep doing so after the force is lifted. Models in between choose during training, with the initialisation tilting the choice, and do not go back. When naturally trained models use their thoughts, the thoughts hold points along the chain being computed, not a copy of the input. Whether a latent reasoner's thoughts matter has to be measured, but its training history is a strong hint.
 
-\section*{Acknowledgments and AI-assistance disclosure}
-\todo{Acknowledgments.} The experiment code, analyses and a first draft of this paper were produced with the help of an AI assistant (Claude, by Anthropic) working under the author's direction. The author is responsible for all content.
+\section*{AI-assistance disclosure}
+The experiment code, analyses and a first draft of this paper were produced with the help of an AI assistant (Claude, by Anthropic) working under the author's direction. The author is responsible for all content.
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
