@@ -162,31 +162,41 @@ def fig_r5():
     arm = {a: A5.load_runs(os.path.join(root, a, "runs")) for a in ("A", "D", "E")}
     cross = A5.load_runs(os.path.join(root, "F_cross_r4"))
     uses = lambda r: r["converged"] and A5.isr_any(r["isr"]) > A5.USE      # noqa: E731
-    fig, (a, b, c) = plt.subplots(1, 3, figsize=(6.5, 2.35), gridspec_kw={"width_ratios": [1.35, 1, 0.85]})
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(6.5, 2.5), gridspec_kw={"width_ratios": [1.7, 1, 0.85]})
 
-    # (a) share using a thought: from scratch vs warm start (arm D), and zone-B cells (arm E)
-    names, scratch, warm, hard = [], [], [], []
+    # (a) share using a thought by starting point (R4 scratch, R5 arm D, R6 control H and released G2),
+    #     and the unsolved cells of R5 arm E
+    r6 = {a: A5.load_runs(os.path.join(R4.ROOT, "results_r6", a, "runs")) for a in ("G2", "H")}
+    names, scratch, warm, ctrl, forced, hard = [], [], [], [], [], []
+    cell = lambda rs, L, k: [r for r in rs.values() if (r["config"]["L"], r["config"]["kstar"]) == (L, k)]  # noqa: E731
     for L, k in G5.A_CELLS:
-        rs = [r for r in arm["D"].values() if (r["config"]["L"], r["config"]["kstar"]) == (L, k)]
+        rs = cell(arm["D"], L, k)
         names.append(f"L{L}k{k}")
         scratch.append(np.mean([uses(runs4[(L, k, "latent", r["config"]["seed"])]) for r in rs]))
         warm.append(np.mean([uses(r) for r in rs]))
+        ctrl.append(np.mean([uses(r) for r in cell(r6["H"], L, k)]))
+        forced.append(np.mean([uses(r) for r in cell(r6["G2"], L, k)]))
     for L, k in G5.E_CELLS:
         rs = [r for r in arm["E"].values() if (r["config"]["L"], r["config"]["kstar"], r["config"]["cond"]) == (L, k, "latent")]
         names.append(f"L{L}k{k}")
         hard.append(np.mean([uses(r) for r in rs]))
-    x = np.arange(3)
-    a.bar(x - 0.19, scratch, 0.36, color=A.SURFACE, edgecolor=A.INK2, linewidth=0.9, label="from scratch (round 4)")
-    a.bar(x + 0.19, warm, 0.36, color=BLUE, label="started from a solved\nno-thought model")
-    a.bar(np.arange(3, 6), hard, 0.5, color=A.INK2, label="unsolved settings")
-    a.axvline(2.6, color=A.GRID, lw=0.8)
-    a.set_xticks(range(6))
-    a.set_xticklabels(names, rotation=0, fontsize=6.5)
-    a.set_ylim(0, 1.72)
+    x = np.arange(3) * 1.2
+    w = 0.25
+    a.bar(x - 1.5 * w, warm, w, color="#a9cbf2", label="from solved no-thought")
+    a.bar(x - 0.5 * w, scratch, w, color=A.SURFACE, edgecolor=A.INK2, linewidth=0.8, label="from scratch")
+    a.bar(x + 0.5 * w, ctrl, w, color="#c9c9c9", label="restarted (control)")
+    a.bar(x + 1.5 * w, forced, w, color=BLUE, label="from forced thoughts")
+    xh = 3 * 1.2 + np.arange(3) * 1.0
+    a.bar(xh, hard, 0.45, color=A.INK2, label="unsolved settings")
+    a.axvline((x[-1] + 2 * w + xh[0] - 0.23) / 2, color=A.GRID, lw=0.8, ymax=0.55)
+    a.set_xticks(list(x) + list(xh))
+    a.set_xticklabels(names, rotation=0, fontsize=5.8)
+    a.set_ylim(0, 1.95)
     a.set_yticks([0, 0.5, 1])
     a.set_ylabel("share using a thought")
     a.set_title("(a) the starting point", loc="left")
-    a.legend(frameon=False, fontsize=6, loc="upper left", handlelength=1.2, borderaxespad=0.2)
+    a.legend(frameon=False, fontsize=5.6, loc="upper left", handlelength=1.0, borderaxespad=0.1, ncol=2,
+             columnspacing=0.8, labelspacing=0.25)
 
     # (b) when: share of eventual users already using a thought at the end of each stage
     def curve(rs, K):
