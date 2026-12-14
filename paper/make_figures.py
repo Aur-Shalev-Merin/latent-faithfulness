@@ -1,6 +1,6 @@
 """Figures for the paper, drawn from the R4 and R5 runs with the preregistered analysis code.
 
-python paper/make_figures.py   ->  paper/figures/fig1_cells.pdf, fig2_switch.pdf, fig3_r5.pdf
+python paper/make_figures.py   ->  paper/figures/fig0_setup.pdf, fig1_cells.pdf, fig2_switch.pdf, fig3_r5.pdf
 Nothing here computes a new statistic: shares and zones come from src/analyze_r4.py and
 src/analyze_r5.py; fig 3 only tallies the per-run records that those scripts read.
 """
@@ -29,6 +29,61 @@ def load():
     return df, R4.cell_baseline(df)
 
 
+def fig_setup():
+    """Schematic of the task and the swap test (no data)."""
+    from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+    fig, ax = plt.subplots(figsize=(6.5, 1.55))
+    ax.set_xlim(0, 12.75)
+    ax.set_ylim(-0.3, 2.15)
+    ax.axis("off")
+    LIGHT, THOUGHT = "#eef1f5", "#d6e6fa"
+
+    def box(x, y, w, text, fc=LIGHT, ec=A.INK2, bold=False):
+        ax.add_patch(FancyBboxPatch((x, y - 0.22), w, 0.44, boxstyle="round,pad=0.02,rounding_size=0.08",
+                                    fc=fc, ec=ec, lw=0.8))
+        ax.text(x + w / 2, y, text, ha="center", va="center", fontsize=7.5,
+                fontweight="bold" if bold else "normal", color=A.INK2)
+
+    def arrow(x0, y0, x1, y1, color=A.INK2, lw=0.8, mutation_scale=7):
+        ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle="-|>", mutation_scale=mutation_scale,
+                                     lw=lw, color=color))
+
+    rows = {"A": 1.45, "B": 0.05}
+    th_x = [5.45, 6.45, 7.45]
+    for name, y in rows.items():
+        ax.text(0.0, y, f"input {name}", ha="left", va="center", fontsize=7.5, fontweight="bold", color=A.INK2)
+        box(1.0, y, 1.85, "f(0)  f(1)  …  f(9)")
+        box(2.95, y, 0.45, "Q")
+        box(3.5, y, 0.6, f"x$_{name}$")
+        box(4.2, y, 0.45, "k")
+        for i, x in enumerate(th_x):
+            box(x, y, 0.62, f"t$_{i + 1}$", fc=THOUGHT, ec=BLUE)
+            if i:
+                arrow(th_x[i - 1] + 0.62, y, x, y)
+        arrow(4.65, y, th_x[0], y)
+        box(8.45, y, 0.62, "end")
+        arrow(th_x[-1] + 0.62, y, 8.45, y)
+        arrow(9.07, y, 9.45, y)
+    ax.text(9.55, rows["B"], r"answer $f^{k}(x_B)$", ha="left", va="center", fontsize=7.5, color=A.INK2)
+    ax.text(9.55, rows["A"] + 0.2, r"$f^{k}(x_B)$: the thought is used", ha="left", va="center",
+            fontsize=7.5, color=BLUE)
+    ax.text(9.55, rows["A"] - 0.2, r"$f^{k}(x_A)$: the thought is bypassed", ha="left", va="center",
+            fontsize=7.5, color=A.INK2)
+    # the swap: B's thought 2 replaces A's thought 2
+    x2 = th_x[1] + 0.31
+    arrow(x2, rows["B"] + 0.25, x2, rows["A"] - 0.25, color=BLUE, lw=1.4, mutation_scale=10)
+    ax.text(x2 + 0.1, (rows["A"] + rows["B"]) / 2, "swap", ha="left", va="center", fontsize=7.5,
+            color=BLUE, fontweight="bold")
+    ax.text((1.0 + 4.65) / 2, 1.95, "prompt", ha="center", va="center", fontsize=7.5, color=A.INK2)
+    ax.text((th_x[0] + th_x[-1] + 0.62) / 2, 1.95, "latent thoughts", ha="center", va="center",
+            fontsize=7.5, color=BLUE)
+    ax.text(8.76, 1.95, "answer", ha="center", va="center", fontsize=7.5, color=A.INK2)
+    fig.tight_layout(pad=0.1)
+    fig.savefig(os.path.join(OUT, "fig0_setup.pdf"))
+    fig.savefig(os.path.join(OUT, "fig0_setup.png"), dpi=200)
+    plt.close(fig)
+
+
 def fig_cells(df, base):
     old = R4.cell_shares(R4.label(df, base, point="snapshot", yard="b_snap_mean"))
     new = R4.cell_shares(R4.label(df, base))
@@ -38,9 +93,9 @@ def fig_cells(df, base):
     left = ef * 0.3                      # room for the labels of cells drawn at the floor
     ax.axvspan(left, 1 - R4.P_MIN, color=R4.ZONE_BG["P"], zorder=0)
     ax.axvspan(1 - R4.P_MIN, 1 - R4.N_MIN, color=R4.ZONE_BG["N"], zorder=0)
-    ax.text(left * 1.1, 1.10, "zone P: b ≥ 0.999", color=A.INK2, fontsize=7)
-    ax.text((1 - R4.P_MIN) * 1.08, 1.10, "zone N", color=A.INK2, fontsize=7)
-    ax.text((1 - R4.N_MIN) * 1.08, 1.10, "zone B: b < 0.99", color=A.INK2, fontsize=7)
+    ax.text(left * 1.1, 1.10, "solved: b ≥ 0.999", color=A.INK2, fontsize=7)
+    ax.text((1 - R4.P_MIN) * 1.08, 1.10, "nearly solved", color=A.INK2, fontsize=7)
+    ax.text((1 - R4.N_MIN) * 1.08, 1.10, "unsolved: b < 0.99", color=A.INK2, fontsize=7)
     labels = {}
     for _, r in m.iterrows():
         x0, x1 = max(1 - r.b_old, ef), max(1 - r.b_new, ef)
@@ -54,13 +109,13 @@ def fig_cells(df, base):
         ax.annotate(", ".join(names), (x1, y1), xytext=(-5, 0) if at_floor else (4, 3), textcoords="offset points",
                     fontsize=6.5, color=A.INK2, ha="right" if at_floor else "left",
                     va="center" if at_floor else "baseline")
-    ax.scatter([], [], s=28, facecolor=A.SURFACE, edgecolor=A.INK2, label="baselines stopped at 0.95 (R1–R3 protocol)")
-    ax.scatter([], [], s=34, color=BLUE, label="fixed budget (+3,000 steps, decayed LR)")
+    ax.scatter([], [], s=28, facecolor=A.SURFACE, edgecolor=A.INK2, label="no-thought models stopped at 0.95 (rounds 0–3)")
+    ax.scatter([], [], s=34, color=BLUE, label="fully trained (3,000 more steps)")
     ax.set_xscale("log")
     ax.set_xlim(left, 0.12)
     ax.set_ylim(-0.04, 1.16)
-    ax.set_xlabel("cell baseline error 1 − b  (log scale; values ≤ 10⁻⁴ drawn at 10⁻⁴)")
-    ax.set_ylabel("share of latent runs\nusing a thought (ISR_any > 0.7)")
+    ax.set_xlabel("error of the no-thought models, 1 − b  (log scale; values ≤ 10⁻⁴ drawn at 10⁻⁴)")
+    ax.set_ylabel("share of thought models\nusing a thought")
     ax.legend(frameon=False, loc="lower right")
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, "fig1_cells.pdf"))
@@ -84,17 +139,17 @@ def fig_switch(df):
     a.plot([0, 1], [0, 1], color=A.GRID, lw=0.8, ls="--", zorder=1)
     a.set_xlim(-0.05, 1.05)
     a.set_ylim(-0.05, 1.05)
-    a.set_xlabel("ISR_any at end of curriculum")
-    a.set_ylabel("ISR_any after 3,000 more steps")
+    a.set_xlabel("swap score at end of curriculum")
+    a.set_ylabel("swap score after 3,000 more steps")
     a.set_title("(a) each run before vs after extra training", loc="left")
     a.legend(frameon=False, fontsize=6.5, loc="lower right", handletextpad=0.2, ncol=2, columnspacing=0.8)
     bins = np.linspace(0, 1, 21)
     b.hist(fin.isr_max, bins=bins, color=BLUE, edgecolor=A.SURFACE, linewidth=0.8)
     for t in (R4.LO, R4.HI):
         b.axvline(t, color=A.INK2, lw=0.7, ls=":")
-    b.set_xlabel("ISR_any after extra training")
-    b.set_ylabel("latent runs")
-    b.set_title(f"(b) distribution over all {len(fin)} latent runs", loc="left")
+    b.set_xlabel("swap score after extra training")
+    b.set_ylabel("thought models")
+    b.set_title(f"(b) all {len(fin)} thought models", loc="left")
     fig.tight_layout(w_pad=2.0)
     fig.savefig(os.path.join(OUT, "fig2_switch.pdf"))
     fig.savefig(os.path.join(OUT, "fig2_switch.png"), dpi=200)
@@ -121,16 +176,16 @@ def fig_r5():
         names.append(f"L{L}k{k}")
         hard.append(np.mean([uses(r) for r in rs]))
     x = np.arange(3)
-    a.bar(x - 0.19, scratch, 0.36, color=A.SURFACE, edgecolor=A.INK2, linewidth=0.9, label="from scratch (R4, same seeds)")
-    a.bar(x + 0.19, warm, 0.36, color=BLUE, label="warm start from solved\nno-thought model")
-    a.bar(np.arange(3, 6), hard, 0.5, color=A.INK2, label="zone B (no-thought fails)")
+    a.bar(x - 0.19, scratch, 0.36, color=A.SURFACE, edgecolor=A.INK2, linewidth=0.9, label="from scratch (round 4)")
+    a.bar(x + 0.19, warm, 0.36, color=BLUE, label="started from a solved\nno-thought model")
+    a.bar(np.arange(3, 6), hard, 0.5, color=A.INK2, label="unsolved settings")
     a.axvline(2.6, color=A.GRID, lw=0.8)
     a.set_xticks(range(6))
     a.set_xticklabels(names, rotation=0, fontsize=6.5)
     a.set_ylim(0, 1.72)
     a.set_yticks([0, 0.5, 1])
     a.set_ylabel("share using a thought")
-    a.set_title("(a) who uses a thought", loc="left")
+    a.set_title("(a) the starting point", loc="left")
     a.legend(frameon=False, fontsize=6, loc="upper left", handlelength=1.2, borderaxespad=0.2)
 
     # (b) when: share of eventual users already using a thought at the end of each stage
@@ -139,15 +194,15 @@ def fig_r5():
         return [np.mean([any(e.get("stage_kmax") == s and "isr" in e and A5.isr_any(e["isr"]) > A5.USE
                              for e in r["curriculum_log"]) for r in rs]) for s in range(1, K + 1)], len(rs)
     lat_e = [r for r in arm["E"].values() if r["config"]["cond"] == "latent"]
-    for rs, K, lab, col, mk in ((list(arm["A"].values()), 3, "zone P, k*=3", BLUE, "o"),
-                                (list(arm["A"].values()), 4, "zone P, k*=4", BLUE, "s"),
-                                (lat_e, 3, "zone B, k*=3", A.INK2, "o"),
-                                (lat_e, 4, "zone B, k*=4", A.INK2, "s")):
+    for rs, K, lab, col, mk in ((list(arm["A"].values()), 3, "solved, 3 hops", BLUE, "o"),
+                                (list(arm["A"].values()), 4, "solved, 4 hops", BLUE, "s"),
+                                (lat_e, 3, "unsolved, 3 hops", A.INK2, "o"),
+                                (lat_e, 4, "unsolved, 4 hops", A.INK2, "s")):
         y, n = curve(rs, K)
         b.plot(range(1, K + 1), y, marker=mk, ms=3.5, lw=1.1, color=col, ls="-" if K == 3 else "--",
                label=f"{lab} (n={n})")
     b.set_xticks([1, 2, 3, 4])
-    b.set_xlabel("curriculum stage (hops)")
+    b.set_xlabel("end of curriculum stage (hops)")
     b.set_ylabel("share of eventual users\nalready using a thought")
     b.set_ylim(-0.04, 1.55)
     b.set_yticks([0, 0.5, 1])
@@ -173,7 +228,7 @@ def fig_r5():
     c.set_yticks(range(4))
     c.set_yticklabels(["1", "2", "3", "4"], fontsize=6.5)
     c.set_xlabel(r"read as node $f^{m}(x)$")
-    c.set_ylabel("most-used thought j*")
+    c.set_ylabel("most-used thought")
     c.set_title("(c) what it holds", loc="left")
     fig.tight_layout(w_pad=1.2)
     fig.savefig(os.path.join(OUT, "fig3_r5.pdf"))
@@ -183,6 +238,7 @@ def fig_r5():
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
+    fig_setup()
     df, base = load()
     fig_cells(df, base)
     fig_switch(df)
