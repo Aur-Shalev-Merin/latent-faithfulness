@@ -68,3 +68,5 @@
 [12:55:14] OK   L4_k3_latent_s407_control 413s (68/72, 0 failed, 4.94 h)
 [12:59:36] OK   L4_k3_latent_s408_control 394s (69/72, 0 failed, 5.01 h)
 [13:00:26] OK   L4_k3_latent_s409_control 395s (70/72, 0 failed, 5.03 h)
+[13:00:51] OK   L4_k3_latent_s410_control 394s (71/72, 0 failed, 5.03 h)
+[13:01:52] OK   L4_k3_latent_s411_control 398s (72/72, 0 failed, 5.05 h)
