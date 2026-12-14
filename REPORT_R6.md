@@ -55,8 +55,8 @@ No seed was excluded: every G1 run passed the manipulation check, and every G2 a
   Compute: 20.1 CPU-hours, 5.05 hours on 4 workers (the prereg estimated about 15 CPU-hours and 4 hours).
 - Identity patch bitwise exact in 108 of 108 runs.
 - The block was on in every G1 run and off in every G2 and H run.
-- Test suite before the grid: 96 passed (`results_r6/tests_pre_run.log`). After the grid: see
-  `results_r6/tests_post_run.log`.
+- Test suite: 96 passed before the grid (`results_r6/tests_pre_run.log`) and 96 passed after it
+  (`results_r6/tests_post_run.log`).
 - Deviations: none in the runs or in the decision rules. `src/describe_r6.py` was written after the
   primary analysis had been run.
 
