@@ -1,0 +1,1 @@
+  [latent L=6 k*=3 s400] stage 1 done at step 1500 (mastered=True): {1: 1.0, 2: 0.216, 3: 0.346} (215s)
