@@ -1,1 +1,4 @@
   [latent L=6 k*=3 s402] stage 1 done at step 250 (mastered=True): {1: 1.0, 2: 0.986, 3: 0.998} (34s)
+  [latent L=6 k*=3 s402] stage 2 done at step 500 (mastered=True): {1: 1.0, 2: 1.0, 3: 0.448} (74s)
+  [latent L=6 k*=3 s402] stage 3 done at step 750 (mastered=True): {1: 1.0, 2: 1.0, 3: 1.0} (118s)
+RESULT L6_k3_latent_s402_control: acc=1.000 chance=0.439 converged=True steps=3750 622s ISR_first=1.000 ISR_mean=0.666
