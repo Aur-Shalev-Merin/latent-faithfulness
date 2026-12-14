@@ -1,3 +1,4 @@
   [latent L=6 k*=3 s406] stage 1 done at step 1500 (mastered=True): {1: 1.0, 2: 0.19, 3: 0.34} (197s)
   [latent L=6 k*=3 s406] stage 2 done at step 1750 (mastered=True): {1: 1.0, 2: 1.0, 3: 0.347} (235s)
   [latent L=6 k*=3 s406] stage 3 done at step 2000 (mastered=True): {1: 1.0, 2: 1.0, 3: 1.0} (279s)
+RESULT L6_k3_latent_s406_forced: acc=1.000 chance=0.439 converged=True steps=5000 805s ISR_first=1.000 ISR_mean=1.000

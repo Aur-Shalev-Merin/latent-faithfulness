@@ -14,3 +14,7 @@
 [09:48:50] OK   L6_k3_latent_s402_released 1492s (14/72, 0 failed, 1.83 h)
 [09:49:20] OK   L6_k3_latent_s401_released 1527s (15/72, 0 failed, 1.84 h)
 [09:51:32] OK   L6_k3_latent_s403_released 1441s (16/72, 0 failed, 1.88 h)
+[10:13:23] OK   L6_k3_latent_s404_released 1498s (17/72, 0 failed, 2.24 h)
+[10:13:24] OK   L6_k3_latent_s406_released 1444s (18/72, 0 failed, 2.24 h)
+[10:14:57] OK   L6_k3_latent_s407_released 1405s (19/72, 0 failed, 2.27 h)
+[10:15:01] OK   L6_k3_latent_s405_released 1571s (20/72, 0 failed, 2.27 h)
