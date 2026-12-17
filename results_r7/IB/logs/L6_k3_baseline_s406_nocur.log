@@ -1,0 +1,2 @@
+  [baseline L=6 k*=3 s406] stage 3 done at step 500 (mastered=True): {1: 0.343, 2: 0.26, 3: 0.999} (49s)
+RESULT L6_k3_baseline_s406_nocur: acc=1.000 chance=0.439 converged=True steps=3500 324s

@@ -1,0 +1,2 @@
+  [latent L=6 k*=3 s405] stage 3 done at step 500 (mastered=True): {1: 0.254, 2: 0.385, 3: 0.983} (89s)
+RESULT L6_k3_latent_s405_nocur: acc=1.000 chance=0.439 converged=True steps=3500 570s ISR_first=0.000 ISR_mean=0.000

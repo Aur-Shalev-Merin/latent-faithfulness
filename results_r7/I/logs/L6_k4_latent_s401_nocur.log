@@ -1,1 +1,2 @@
   [latent L=6 k*=4 s401] stage 4 done at step 1000 (mastered=True): {1: 0.249, 2: 0.302, 3: 0.387, 4: 0.987} (189s)
+RESULT L6_k4_latent_s401_nocur: acc=1.000 chance=0.477 converged=True steps=4000 833s ISR_first=0.000 ISR_mean=0.000
