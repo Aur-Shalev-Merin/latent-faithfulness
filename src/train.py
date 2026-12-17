@@ -22,6 +22,21 @@ R6 only (defaults again leave everything unchanged):
   the prompt cannot see x, H_k or BOT, so x reaches the answer only through the thoughts.
 - `release_check`: with `warm_start`, also record the loaded model's accuracy at k* with the block on,
   next to the existing unblocked measurement (descriptive; same warm_eval stream, drawn after it).
+
+R7 only (defaults again leave everything unchanged; tested against hashes recorded before the change):
+- `no_curriculum`: "" keeps the adaptive curriculum. "fixed" trains in a single stage with every batch at
+  k = k* from step 0 (the extra steps too); "mix" trains in a single stage with k ~ U{1..k*} from step 0.
+  The single stage ends at `advance_at` or at `max_steps`.
+- `isr_every` > 0: during the main phase (curriculum or single stage), measure accuracy and ISR at k* every
+  this many steps, on a stream of its own (the same samples and pairs every time).
+- `mix_routes`: every training step alternates between two forced routes. Odd steps erase every fed-back
+  thought (all thought inputs replaced by zeros, as in the zero ablation), so the start node can reach the
+  answer only directly; even steps switch the start-node block on, so it can reach the answer only through
+  the thoughts. Curriculum checks require accuracy >= `advance_at` under both. At the end, accuracy at k*
+  under each is recorded (`mix_check`, 4,000 samples, the same samples for both). The model is returned,
+  and measured, with neither on.
+- `erase_check`: with `warm_start`, also record the loaded model's accuracy at k* with every thought erased
+  (same warm_eval stream, drawn after the other loaded-model measurements).
 """
 import random
 import time
@@ -71,6 +86,11 @@ class Config:
     extra_isr_pairs: int = 1000
     block_start: bool = False         # R6: start node hidden from positions after the prompt
     release_check: bool = False       # R6: with warm_start, also measure the loaded model with the block on
+    no_curriculum: str = ""           # R7: "" (curriculum), "fixed" (all batches at k*), "mix" (k ~ U{1..k*})
+    isr_every: int = 0                # R7: accuracy and ISR at k* every this many main-phase steps (0 = off)
+    isr_every_pairs: int = 500
+    mix_routes: bool = False          # R7: alternate erased-thought steps and start-node-block steps
+    erase_check: bool = False         # R7: with warm_start, also measure the loaded model with thoughts erased
 
     def to_dict(self):
         return asdict(self)
@@ -99,7 +119,8 @@ class Config:
 # Independent random streams per purpose, derived from the run seed.
 STREAMS = {"train": 1, "check": 2, "eval": 3, "pairs": 4, "ablation": 5,
            "probe": 6, "attn": 7, "stage_eval": 8, "extra_check": 9,
-           "stage_isr": 10, "extra_isr": 11, "cross": 12, "warm_eval": 13}
+           "stage_isr": 10, "extra_isr": 11, "cross": 12, "warm_eval": 13,
+           "main_isr": 14, "mix_check": 15}
 
 
 def gen_for(seed, purpose):
@@ -124,15 +145,42 @@ def build_model(cfg):
     return m
 
 
+def erase_patch(T, B, d):
+    """R7: every fed-back thought replaced by zeros (the zero ablation applied to all thoughts at once)."""
+    return {j: torch.zeros(B, d) for j in range(1, T + 1)}
+
+
+def forward_mode(model, prompt, T, mode=None):
+    """R7: mode None runs the model as configured (exactly the R1-R6 call). "erase": block off and every
+    thought erased; "block": start-node block on; "open": block off, nothing erased."""
+    if mode is None:
+        return model(prompt, T)
+    if mode not in ("erase", "block", "open"):
+        raise ValueError(mode)
+    was = model.block_start
+    model.block_start = mode == "block"
+    try:
+        return model(prompt, T, erase_patch(T, prompt.shape[0], model.d) if mode == "erase" else None)
+    finally:
+        model.block_start = was
+
+
+def step_mode(cfg, step):
+    """R7: the forced route of training step `step` (1-based) under mix_routes: odd erase, even block."""
+    if not cfg.mix_routes:
+        return None
+    return "erase" if step % 2 == 1 else "block"
+
+
 @torch.no_grad()
-def accuracy(model, cfg, k, n, gen, chunk=2000):
+def accuracy(model, cfg, k, n, gen, chunk=2000, mode=None):
     was = model.training
     model.eval()
     correct = 0
     for s in range(0, n, chunk):
         m = min(chunk, n - s)
         prompt, hops = make_batch(m, k, cfg.N, gen)
-        logits, _ = model(prompt, n_thoughts(cfg, k))
+        logits, _ = forward_mode(model, prompt, n_thoughts(cfg, k), mode)
         correct += (logits.argmax(-1) == hops[:, -1]).sum().item()
     model.train(was)
     return correct / n
@@ -152,13 +200,25 @@ def _isr_all(model, cfg, k, n_pairs, purpose):
 
 
 @torch.no_grad()
-def _acc_T(model, k, T, n, gen, N=10):
+def _acc_T(model, k, T, n, gen, N=10, mode=None):
     prompt, hops = make_batch(n, k, N, gen)
-    logits, _ = model(prompt, T)
+    logits, _ = forward_mode(model, prompt, T, mode)
     return (logits.argmax(-1) == hops[:, -1]).float().mean().item()
 
 
+def _check(model, cfg, kmax, g_check):
+    """Curriculum check at kmax. R7 mix_routes: the smaller of the two forced-route accuracies."""
+    if not cfg.mix_routes:
+        return accuracy(model, cfg, kmax, cfg.check_n, g_check)
+    return min(accuracy(model, cfg, kmax, cfg.check_n, g_check, mode="erase"),
+               accuracy(model, cfg, kmax, cfg.check_n, g_check, mode="block"))
+
+
 def train(cfg, log=print):
+    if cfg.no_curriculum not in ("", "fixed", "mix"):
+        raise ValueError(f"no_curriculum={cfg.no_curriculum!r}")
+    if cfg.mix_routes and (cfg.cond != "latent" or cfg.block_start):
+        raise ValueError("mix_routes needs cond=latent and block_start off")
     model = build_model(cfg)
     info = {}
     if cfg.warm_start:
@@ -171,25 +231,38 @@ def train(cfg, log=print):
             was, model.block_start = model.block_start, True
             info["warm_start_acc"]["Tk_blocked"] = _acc_T(model, cfg.kstar, n_thoughts(cfg, cfg.kstar), 2000, g, cfg.N)
             model.block_start = was
+        if cfg.erase_check:       # R7: the same model with every thought erased
+            info["warm_start_acc"]["Tk_erased"] = _acc_T(model, cfg.kstar, n_thoughts(cfg, cfg.kstar), 2000, g,
+                                                         cfg.N, mode="erase")
     opt = torch.optim.AdamW(model.parameters(), lr=cfg.lr, weight_decay=cfg.wd)
     g_train, g_check, g_stage = gen_for(cfg.data_eff(), "train"), gen_for(cfg.data_eff(), "check"), gen_for(cfg.data_eff(), "stage_eval")
     curriculum_log, t0, step = [], time.time(), 0
+    main_isr_log = []
+    # R7 no_curriculum: one stage at kmax = k*, capped only by max_steps
+    stages = [cfg.kstar] if cfg.no_curriculum else range(1, cfg.kstar + 1)
+    stage_cap = cfg.max_steps if cfg.no_curriculum else cfg.max_stage_steps
     model.train()
-    for kmax in range(1, cfg.kstar + 1):
+    for kmax in stages:
         stage_steps, last_check = 0, None
         while True:
-            _train_step(model, opt, cfg, kmax, g_train)
+            _train_step(model, opt, cfg, kmax, g_train, step_mode(cfg, step + 1))
             step += 1
             stage_steps += 1
+            if cfg.isr_every and step % cfg.isr_every == 0:
+                main_isr_log.append(_main_isr(model, cfg, step, kmax))
             if stage_steps % cfg.check_every == 0:
-                last_check = accuracy(model, cfg, kmax, cfg.check_n, g_check)
-                if (last_check >= cfg.advance_at or stage_steps >= cfg.max_stage_steps
+                last_check = _check(model, cfg, kmax, g_check)
+                if (last_check >= cfg.advance_at or stage_steps >= stage_cap
                         or step >= cfg.max_steps):
                     break
         accs = {k: round(accuracy(model, cfg, k, 1000, g_stage), 4) for k in range(1, cfg.kstar + 1)}
         entry = {"stage_kmax": kmax, "steps": step, "stage_steps": stage_steps,
                  "mastered": bool(last_check is not None and last_check >= cfg.advance_at),
                  "last_check_acc": last_check, "acc": accs, "sec": round(time.time() - t0, 1)}
+        if cfg.mix_routes:
+            for mode in ("erase", "block"):
+                entry[f"acc_{mode}"] = {k: round(accuracy(model, cfg, k, 1000, g_stage, mode=mode), 4)
+                                        for k in range(1, cfg.kstar + 1)}
         if cfg.stage_isr_pairs and cfg.cond == "latent":
             entry["isr"] = _isr_all(model, cfg, kmax, cfg.stage_isr_pairs, "stage_isr")
         curriculum_log.append(entry)
@@ -199,6 +272,8 @@ def train(cfg, log=print):
             break
     info.update({"curriculum_steps": step, "reached_final_stage": curriculum_log[-1]["stage_kmax"] == cfg.kstar,
                  "curriculum_log": curriculum_log})
+    if cfg.isr_every:
+        info["main_isr_log"] = main_isr_log
     if cfg.extra_steps > 0:
         # R4: keep the end-of-curriculum model (exactly what R1-R3 evaluated), then train on, with no early stop
         info["snapshot_state"] = {n: v.detach().clone() for n, v in model.state_dict().items()}
@@ -208,7 +283,7 @@ def train(cfg, log=print):
             if cfg.extra_lr_decay:
                 for group in opt.param_groups:
                     group["lr"] = cfg.lr * (cfg.extra_steps - i + 1) / cfg.extra_steps
-            _train_step(model, opt, cfg, cfg.kstar, g_train)
+            _train_step(model, opt, cfg, cfg.kstar, g_train, step_mode(cfg, step + 1))
             step += 1
             if cfg.extra_log_every and i % cfg.extra_log_every == 0:
                 extra_log.append({"extra_step": i, "acc": accuracy(model, cfg, cfg.kstar, cfg.extra_log_n, g_extra)})
@@ -221,14 +296,31 @@ def train(cfg, log=print):
         if cfg.extra_isr_every:
             info["extra_isr_log"] = extra_isr_log
     model.eval()
+    if cfg.mix_routes:     # R7: both forced routes at k*, on the same 4,000 samples
+        info["mix_check"] = {m: accuracy(model, cfg, cfg.kstar, 4000, gen_for(cfg.data_eff(), "mix_check"), mode=m)
+                             for m in ("erase", "block")}
     info.update({"steps": step, "wallclock_train_s": round(time.time() - t0, 1)})
     return model, info
 
 
-def _train_step(model, opt, cfg, kmax, g_train):
-    k = int(torch.randint(1, kmax + 1, (), generator=g_train))
+@torch.no_grad()
+def _main_isr(model, cfg, step, kmax):
+    """R7: accuracy and ISR at k* during the main phase (same samples and pairs every time)."""
+    e = {"step": step, "kmax": kmax,
+         "acc": accuracy(model, cfg, cfg.kstar, 2000, gen_for(cfg.data_eff(), "main_isr"))}
+    if cfg.cond == "latent":
+        e["isr"] = {j: v["isr"] for j, v in _isr_all(model, cfg, cfg.kstar, cfg.isr_every_pairs, "main_isr").items()}
+    model.train()
+    return e
+
+
+def _train_step(model, opt, cfg, kmax, g_train, mode=None):
+    if cfg.no_curriculum == "fixed":     # R7: every batch at k*
+        k = cfg.kstar
+    else:
+        k = int(torch.randint(1, kmax + 1, (), generator=g_train))
     prompt, hops = make_batch(cfg.batch, k, cfg.N, g_train)
-    logits, _ = model(prompt, n_thoughts(cfg, k))
+    logits, _ = forward_mode(model, prompt, n_thoughts(cfg, k), mode)
     loss = F.cross_entropy(logits, hops[:, -1])
     opt.zero_grad(set_to_none=True)
     loss.backward()

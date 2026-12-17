@@ -47,7 +47,7 @@ def run(cfg, out_dir, model_dir=None, n_eval=N_EVAL, n_pairs=N_PAIRS, tag="", lo
         "curriculum_log": info["curriculum_log"],
         "wallclock_train_s": info["wallclock_train_s"],
     }
-    for key in ("warm_start_acc", "extra_isr_log"):     # R5 only
+    for key in ("warm_start_acc", "extra_isr_log", "main_isr_log", "mix_check"):     # R5-R7 only
         if key in info:
             res[key] = info[key]
     acc = accuracy(model, cfg, k, n_eval, gen_for(cfg.data_eff(), "eval"))
@@ -144,6 +144,12 @@ def main():
     p.add_argument("--cross_pairs", type=int, default=0, help="R5: cross-function interchange pairs per thought")
     p.add_argument("--block_start", action="store_true", help="R6: hide x, H_k, BOT from positions after the prompt")
     p.add_argument("--release_check", action="store_true", help="R6: with --warm_start, also measure with the block on")
+    p.add_argument("--no_curriculum", choices=["", "fixed", "mix"], default="",
+                   help="R7: one stage from step 0, every batch at k* (fixed) or k ~ U{1..k*} (mix)")
+    p.add_argument("--isr_every", type=int, default=0, help="R7: accuracy and ISR at k* every this many main-phase steps")
+    p.add_argument("--isr_every_pairs", type=int, default=500)
+    p.add_argument("--mix_routes", action="store_true", help="R7: alternate erased-thought and blocked steps")
+    p.add_argument("--erase_check", action="store_true", help="R7: with --warm_start, also measure with thoughts erased")
     a = p.parse_args()
     torch.set_num_threads(a.threads)
     cfg = Config(L=a.L, kstar=a.kstar, cond=a.cond, seed=a.seed, d=a.d,
@@ -151,7 +157,9 @@ def main():
                  max_stage_steps=a.max_stage_steps, cell_seeded=a.cell_seeded, extra_steps=a.extra_steps,
                  extra_lr_decay=a.extra_lr_decay, init_seed=a.init_seed, warm_start=a.warm_start,
                  stage_isr_pairs=a.stage_isr_pairs, extra_isr_every=a.extra_isr_every,
-                 extra_isr_pairs=a.extra_isr_pairs, block_start=a.block_start, release_check=a.release_check)
+                 extra_isr_pairs=a.extra_isr_pairs, block_start=a.block_start, release_check=a.release_check,
+                 no_curriculum=a.no_curriculum, isr_every=a.isr_every, isr_every_pairs=a.isr_every_pairs,
+                 mix_routes=a.mix_routes, erase_check=a.erase_check)
     r = run(cfg, a.out, a.model_dir, tag=a.tag, cross_pairs=a.cross_pairs)
     line = (f"{r['name']}: acc={r['acc_at_kstar']:.3f} chance={r['chance_at_kstar']:.3f} "
             f"converged={r['converged']} steps={r['steps']} {r['wallclock_s']:.0f}s")
