@@ -1,0 +1,4 @@
+  [latent L=6 k*=4 s403] stage 1 done at step 250 (mastered=True): {1: 1.0, 2: 0.187, 3: 0.323, 4: 0.326} (28s)
+  [latent L=6 k*=4 s403] stage 2 done at step 500 (mastered=True): {1: 1.0, 2: 1.0, 3: 0.351, 4: 0.377} (60s)
+  [latent L=6 k*=4 s403] stage 3 done at step 750 (mastered=True): {1: 1.0, 2: 0.996, 3: 0.981, 4: 0.359} (94s)
+  [latent L=6 k*=4 s403] stage 4 done at step 1000 (mastered=True): {1: 1.0, 2: 1.0, 3: 0.99, 4: 0.978} (135s)
