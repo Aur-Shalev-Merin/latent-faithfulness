@@ -1,4 +1,4 @@
-"""Figures for the paper, drawn from the R4 and R5 runs with the preregistered analysis code.
+"""Figures for the paper, drawn from the R4-R7 runs with the preregistered analysis code.
 
 python paper/make_figures.py   ->  paper/figures/fig_start.pdf, fig0_setup.pdf, fig1_cells.pdf, fig2_switch.pdf,
                                    fig3_r5.pdf
@@ -158,8 +158,10 @@ def fig_switch(df):
 
 
 def start_counts():
-    """Users among the same 36 seeds (L4k3, L6k3, L6k4; seeds 400-411) by starting point, and the unsolved
-    settings of R5 arm E. Tallies of the per-run records read by analyze_r5.py and analyze_r6.py."""
+    """Users among the same 36 seeds (L4k3, L6k3, L6k4; seeds 400-411) by how they were trained, and the unsolved
+    settings of R5 arm E. Tallies of the per-run records read by analyze_r5.py and analyze_r6.py, and of the
+    per-seed status table that analyze_r7.py writes (results_r7/analysis_r7.json)."""
+    import json
     root, r4 = os.path.join(R4.ROOT, "results_r5"), os.path.join(R4.ROOT, "results_r4")
     runs4 = A5.r4_runs(r4)
     D = A5.load_runs(os.path.join(root, "D", "runs"))
@@ -172,30 +174,44 @@ def start_counts():
            "control": [uses(r) for r in r6["H"].values()],
            "forced": [uses(r) for r in r6["G2"].values()],
            "unsolved": [uses(r) for r in E.values() if r["config"]["cond"] == "latent"]}
+    rows7 = json.load(open(os.path.join(R4.ROOT, "results_r7", "analysis_r7.json")))["runs"]
+    for key, col in (("nocur", "I"), ("mixed_direct", "JD2"), ("mixed_scratch", "JS2"), ("mixed_thought", "JT2")):
+        out[key] = [x[col] == "use" for x in rows7]
+    assert sum(out["scratch"]) == sum(x["R4"] == "use" for x in rows7)
     return out
 
 
 def fig_start():
     c = start_counts()
-    rows = [("starting from a no-thought model\nthat already solves the task", c["warm"], "#a9cbf2"),
-            ("from scratch", c["scratch"], "#6fa6e6"),
-            ("from scratch, then restarted\n(control)", c["control"], "#6fa6e6"),
-            ("with the thought route forced,\nthen released", c["forced"], BLUE),
-            ("unsolved settings, from scratch\n(30 other seeds)", c["unsolved"], A.INK2)]
-    fig, ax = plt.subplots(figsize=(5.2, 2.2))
-    y = np.array([0, 1, 2, 3, 4.55])
-    for yi, (lab, v, col) in zip(y, rows):
-        ax.barh(yi, np.mean(v), 0.62, color=col, edgecolor="none")
+    LIGHT, MID = "#a9cbf2", "#6fa6e6"
+    rows = [("from scratch, without the hop curriculum", c["nocur"], "#c9ced6", False),
+            ("from a no-thought model that already solves the task", c["warm"], LIGHT, False),
+            ("the same, then both routes trained", c["mixed_direct"], LIGHT, True),
+            ("from scratch", c["scratch"], MID, False),
+            ("from scratch, then restarted (control)", c["control"], MID, False),
+            ("from scratch, both routes trained", c["mixed_scratch"], MID, True),
+            ("with the thought route forced, then both routes trained", c["mixed_thought"], BLUE, True),
+            ("with the thought route forced, then released", c["forced"], BLUE, False),
+            ("unsolved settings, from scratch (30 other seeds)", c["unsolved"], A.INK2, False)]
+    fig, ax = plt.subplots(figsize=(5.6, 2.9))
+    y = np.array([0, 1, 2, 3, 4, 5, 6, 7, 8.55])
+    for yi, (lab, v, col, hatch) in zip(y, rows):
+        ax.barh(yi, np.mean(v), 0.62, color=col, edgecolor="white" if hatch else "none",
+                hatch="////" if hatch else None, linewidth=0)
         ax.text(np.mean(v) + 0.015, yi, f"{sum(v)} of {len(v)}", va="center", ha="left", fontsize=7.5, color=A.INK2)
     ax.set_yticks(y)
     ax.set_yticklabels([r[0] for r in rows], fontsize=7)
-    ax.set_ylim(5.05, -1.05)
-    ax.axhline(3.78, color=A.GRID, lw=0.8)
+    ax.set_ylim(9.05, -1.05)
+    ax.axhline(7.78, color=A.GRID, lw=0.8)
     ax.set_xlim(0, 1.16)
     ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
     ax.set_xlabel("share of thought models whose answer depends on a thought")
     ax.text(-0.01, -0.8, "the same 36 seeds, trained:", ha="right", va="center", fontsize=7, color=A.INK2,
             transform=ax.get_yaxis_transform(), fontweight="bold")
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(facecolor="#9aa3ae", edgecolor="white", hatch="////", linewidth=0,
+                             label="both routes trained to work, each on its own,\nbefore release (round 7)")],
+              loc="upper right", bbox_to_anchor=(1.0, 1.02), frameon=False, fontsize=6.5, handlelength=1.6)
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
     ax.grid(axis="x", color=A.GRID, lw=0.5)
