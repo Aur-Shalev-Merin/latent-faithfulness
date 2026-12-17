@@ -15,3 +15,7 @@ grid_r7: 180 jobs, 0 done, 180 to run, 4 workers
 [05:17:11] OK   L6_k4_latent_s404_releasedT 1718s (14/180, 0 failed, 1.71 h)
 [05:23:01] OK   L6_k4_latent_s405_releasedT 1682s (15/180, 0 failed, 1.81 h)
 [05:25:58] OK   L6_k4_latent_s404_releasedS 1865s (16/180, 0 failed, 1.86 h)
+[05:37:46] OK   L6_k4_latent_s405_releasedD 1551s (17/180, 0 failed, 2.05 h)
+[05:45:55] OK   L6_k4_latent_s406_releasedD 1197s (18/180, 0 failed, 2.19 h)
+[05:48:45] OK   L6_k4_latent_s406_releasedT 1543s (19/180, 0 failed, 2.24 h)
+[05:49:56] OK   L6_k4_latent_s405_releasedS 1965s (20/180, 0 failed, 2.26 h)
