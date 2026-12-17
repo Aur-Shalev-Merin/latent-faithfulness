@@ -1,6 +1,7 @@
 """Figures for the paper, drawn from the R4 and R5 runs with the preregistered analysis code.
 
-python paper/make_figures.py   ->  paper/figures/fig0_setup.pdf, fig1_cells.pdf, fig2_switch.pdf, fig3_r5.pdf
+python paper/make_figures.py   ->  paper/figures/fig_start.pdf, fig0_setup.pdf, fig1_cells.pdf, fig2_switch.pdf,
+                                   fig3_r5.pdf
 Nothing here computes a new statistic: shares and zones come from src/analyze_r4.py and
 src/analyze_r5.py; fig 3 only tallies the per-run records that those scripts read.
 """
@@ -156,47 +157,62 @@ def fig_switch(df):
     plt.close(fig)
 
 
+def start_counts():
+    """Users among the same 36 seeds (L4k3, L6k3, L6k4; seeds 400-411) by starting point, and the unsolved
+    settings of R5 arm E. Tallies of the per-run records read by analyze_r5.py and analyze_r6.py."""
+    root, r4 = os.path.join(R4.ROOT, "results_r5"), os.path.join(R4.ROOT, "results_r4")
+    runs4 = A5.r4_runs(r4)
+    D = A5.load_runs(os.path.join(root, "D", "runs"))
+    E = A5.load_runs(os.path.join(root, "E", "runs"))
+    r6 = {a: A5.load_runs(os.path.join(R4.ROOT, "results_r6", a, "runs")) for a in ("G2", "H")}
+    uses = lambda r: r["converged"] and A5.isr_any(r["isr"]) > A5.USE      # noqa: E731
+    seeds = [(r["config"]["L"], r["config"]["kstar"], r["config"]["seed"]) for r in D.values()]
+    out = {"warm": [uses(r) for r in D.values()],
+           "scratch": [uses(runs4[(L, k, "latent", s)]) for L, k, s in seeds],
+           "control": [uses(r) for r in r6["H"].values()],
+           "forced": [uses(r) for r in r6["G2"].values()],
+           "unsolved": [uses(r) for r in E.values() if r["config"]["cond"] == "latent"]}
+    return out
+
+
+def fig_start():
+    c = start_counts()
+    rows = [("starting from a no-thought model\nthat already solves the task", c["warm"], "#a9cbf2"),
+            ("from scratch", c["scratch"], "#6fa6e6"),
+            ("from scratch, then restarted\n(control)", c["control"], "#6fa6e6"),
+            ("with the thought route forced,\nthen released", c["forced"], BLUE),
+            ("unsolved settings, from scratch\n(30 other seeds)", c["unsolved"], A.INK2)]
+    fig, ax = plt.subplots(figsize=(5.2, 2.2))
+    y = np.array([0, 1, 2, 3, 4.55])
+    for yi, (lab, v, col) in zip(y, rows):
+        ax.barh(yi, np.mean(v), 0.62, color=col, edgecolor="none")
+        ax.text(np.mean(v) + 0.015, yi, f"{sum(v)} of {len(v)}", va="center", ha="left", fontsize=7.5, color=A.INK2)
+    ax.set_yticks(y)
+    ax.set_yticklabels([r[0] for r in rows], fontsize=7)
+    ax.set_ylim(5.05, -1.05)
+    ax.axhline(3.78, color=A.GRID, lw=0.8)
+    ax.set_xlim(0, 1.16)
+    ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
+    ax.set_xlabel("share of thought models whose answer depends on a thought")
+    ax.text(-0.01, -0.8, "the same 36 seeds, trained:", ha="right", va="center", fontsize=7, color=A.INK2,
+            transform=ax.get_yaxis_transform(), fontweight="bold")
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    ax.grid(axis="x", color=A.GRID, lw=0.5)
+    ax.set_axisbelow(True)
+    fig.tight_layout()
+    fig.savefig(os.path.join(OUT, "fig_start.pdf"))
+    fig.savefig(os.path.join(OUT, "fig_start.png"), dpi=200)
+    plt.close(fig)
+
+
 def fig_r5():
     root, r4 = os.path.join(R4.ROOT, "results_r5"), os.path.join(R4.ROOT, "results_r4")
     runs4 = A5.r4_runs(r4)
     arm = {a: A5.load_runs(os.path.join(root, a, "runs")) for a in ("A", "D", "E")}
     cross = A5.load_runs(os.path.join(root, "F_cross_r4"))
     uses = lambda r: r["converged"] and A5.isr_any(r["isr"]) > A5.USE      # noqa: E731
-    fig, (a, b, c) = plt.subplots(1, 3, figsize=(6.5, 2.5), gridspec_kw={"width_ratios": [1.7, 1, 0.85]})
-
-    # (a) share using a thought by starting point (R4 scratch, R5 arm D, R6 control H and released G2),
-    #     and the unsolved cells of R5 arm E
-    r6 = {a: A5.load_runs(os.path.join(R4.ROOT, "results_r6", a, "runs")) for a in ("G2", "H")}
-    names, scratch, warm, ctrl, forced, hard = [], [], [], [], [], []
-    cell = lambda rs, L, k: [r for r in rs.values() if (r["config"]["L"], r["config"]["kstar"]) == (L, k)]  # noqa: E731
-    for L, k in G5.A_CELLS:
-        rs = cell(arm["D"], L, k)
-        names.append(f"L{L}k{k}")
-        scratch.append(np.mean([uses(runs4[(L, k, "latent", r["config"]["seed"])]) for r in rs]))
-        warm.append(np.mean([uses(r) for r in rs]))
-        ctrl.append(np.mean([uses(r) for r in cell(r6["H"], L, k)]))
-        forced.append(np.mean([uses(r) for r in cell(r6["G2"], L, k)]))
-    for L, k in G5.E_CELLS:
-        rs = [r for r in arm["E"].values() if (r["config"]["L"], r["config"]["kstar"], r["config"]["cond"]) == (L, k, "latent")]
-        names.append(f"L{L}k{k}")
-        hard.append(np.mean([uses(r) for r in rs]))
-    x = np.arange(3) * 1.2
-    w = 0.25
-    a.bar(x - 1.5 * w, warm, w, color="#a9cbf2", label="from solved no-thought")
-    a.bar(x - 0.5 * w, scratch, w, color=A.SURFACE, edgecolor=A.INK2, linewidth=0.8, label="from scratch")
-    a.bar(x + 0.5 * w, ctrl, w, color="#c9c9c9", label="restarted (control)")
-    a.bar(x + 1.5 * w, forced, w, color=BLUE, label="from forced thoughts")
-    xh = 3 * 1.2 + np.arange(3) * 1.0
-    a.bar(xh, hard, 0.45, color=A.INK2, label="unsolved settings")
-    a.axvline((x[-1] + 2 * w + xh[0] - 0.23) / 2, color=A.GRID, lw=0.8, ymax=0.55)
-    a.set_xticks(list(x) + list(xh))
-    a.set_xticklabels(names, rotation=0, fontsize=5.8)
-    a.set_ylim(0, 1.95)
-    a.set_yticks([0, 0.5, 1])
-    a.set_ylabel("share using a thought")
-    a.set_title("(a) the starting point", loc="left")
-    a.legend(frameon=False, fontsize=5.6, loc="upper left", handlelength=1.0, borderaxespad=0.1, ncol=2,
-             columnspacing=0.8, labelspacing=0.25)
+    fig, (b, c) = plt.subplots(1, 2, figsize=(5.2, 2.3), gridspec_kw={"width_ratios": [1.25, 1]})
 
     # (b) when: share of eventual users already using a thought at the end of each stage
     def curve(rs, K):
@@ -216,7 +232,7 @@ def fig_r5():
     b.set_ylabel("share of eventual users\nalready using a thought")
     b.set_ylim(-0.04, 1.55)
     b.set_yticks([0, 0.5, 1])
-    b.set_title("(b) when use appears", loc="left")
+    b.set_title("(a) when use appears", loc="left")
     b.legend(frameon=False, fontsize=5.8, loc="upper left", handlelength=1.6, borderaxespad=0.2, labelspacing=0.25)
 
     # (c) what: the node a used thought is read as (arm F, 110 R4 users)
@@ -239,7 +255,7 @@ def fig_r5():
     c.set_yticklabels(["1", "2", "3", "4"], fontsize=6.5)
     c.set_xlabel(r"read as node $f^{m}(x)$")
     c.set_ylabel("most-used thought")
-    c.set_title("(c) what it holds", loc="left")
+    c.set_title("(b) what it holds", loc="left")
     fig.tight_layout(w_pad=1.2)
     fig.savefig(os.path.join(OUT, "fig3_r5.pdf"))
     fig.savefig(os.path.join(OUT, "fig3_r5.png"), dpi=200)
@@ -248,6 +264,7 @@ def fig_r5():
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
+    fig_start()
     fig_setup()
     df, base = load()
     fig_cells(df, base)
