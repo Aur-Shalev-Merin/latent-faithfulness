@@ -1,0 +1,2 @@
+  [baseline L=3 k*=4 s609] stage 4 done at step 2750 (mastered=True): {1: 0.295, 2: 0.48, 3: 0.324, 4: 0.965} (111s)
+RESULT L3_k4_baseline_s609_nocur: acc=0.998 chance=0.477 converged=True steps=5750 233s

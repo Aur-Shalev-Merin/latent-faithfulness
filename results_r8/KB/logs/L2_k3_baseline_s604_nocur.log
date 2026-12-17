@@ -1,0 +1,2 @@
+  [baseline L=2 k*=3 s604] stage 3 done at step 7000 (mastered=True): {1: 0.361, 2: 0.26, 3: 0.943} (161s)
+RESULT L2_k3_baseline_s604_nocur: acc=0.986 chance=0.439 converged=True steps=10000 228s

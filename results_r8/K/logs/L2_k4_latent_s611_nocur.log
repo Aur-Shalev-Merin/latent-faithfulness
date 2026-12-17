@@ -1,0 +1,2 @@
+  [latent L=2 k*=4 s611] stage 4 done at step 750 (mastered=True): {1: 0.207, 2: 0.232, 3: 0.329, 4: 0.999} (39s)
+RESULT L2_k4_latent_s611_nocur: acc=1.000 chance=0.477 converged=True steps=3750 214s ISR_first=1.000 ISR_mean=0.969

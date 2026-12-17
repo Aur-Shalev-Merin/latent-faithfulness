@@ -1,0 +1,2 @@
+  [latent L=2 k*=3 s607] stage 3 done at step 1000 (mastered=True): {1: 0.258, 2: 0.348, 3: 1.0} (44s)
+RESULT L2_k3_latent_s607_nocur: acc=1.000 chance=0.439 converged=True steps=4000 195s ISR_first=1.000 ISR_mean=0.667
