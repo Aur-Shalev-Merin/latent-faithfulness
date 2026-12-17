@@ -1,0 +1,4 @@
+  [latent L=4 k*=3 s405] stage 1 done at step 500 (mastered=True): {1: 1.0, 2: 0.201, 3: 0.296} (41s)
+  [latent L=4 k*=3 s405] stage 2 done at step 1000 (mastered=True): {1: 1.0, 2: 0.769, 3: 0.301} (84s)
+  [latent L=4 k*=3 s405] stage 3 done at step 3250 (mastered=True): {1: 1.0, 2: 0.807, 3: 0.933} (283s)
+RESULT L4_k3_latent_s405_mixedS: acc=0.815 chance=0.439 converged=False steps=6250 585s ISR_first=0.070 ISR_mean=0.069
