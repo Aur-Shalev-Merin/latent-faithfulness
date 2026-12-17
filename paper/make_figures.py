@@ -160,7 +160,8 @@ def fig_switch(df):
 def start_counts():
     """Users among the same 36 seeds (L4k3, L6k3, L6k4; seeds 400-411) by how they were trained, and the unsolved
     settings of R5 arm E. Tallies of the per-run records read by analyze_r5.py and analyze_r6.py, and of the
-    per-seed status table that analyze_r7.py writes (results_r7/analysis_r7.json)."""
+    per-seed status tables that analyze_r7.py and analyze_r8.py write (results_r7/analysis_r7.json,
+    results_r8/analysis_r8.json)."""
     import json
     root, r4 = os.path.join(R4.ROOT, "results_r5"), os.path.join(R4.ROOT, "results_r4")
     runs4 = A5.r4_runs(r4)
@@ -178,6 +179,10 @@ def start_counts():
     for key, col in (("nocur", "I"), ("mixed_direct", "JD2"), ("mixed_scratch", "JS2"), ("mixed_thought", "JT2")):
         out[key] = [x[col] == "use" for x in rows7]
     assert sum(out["scratch"]) == sum(x["R4"] == "use" for x in rows7)
+    a8 = json.load(open(os.path.join(R4.ROOT, "results_r8", "analysis_r8.json")))
+    out["mix"] = [x["M"] == "use" for x in a8["runs_M"]]
+    out["unsolved_nocur"] = [x["K"] == "use" for x in a8["runs_K"]]
+    assert sum(x["R4"] == "use" for x in a8["runs_M"]) == sum(out["scratch"])
     return out
 
 
@@ -185,6 +190,7 @@ def fig_start():
     c = start_counts()
     LIGHT, MID = "#a9cbf2", "#6fa6e6"
     rows = [("from scratch, without the hop curriculum", c["nocur"], "#c9ced6", False),
+            ("from scratch, 1 to $k$ hops mixed, without stages", c["mix"], "#c9ced6", False),
             ("from a no-thought model that already solves the task", c["warm"], LIGHT, False),
             ("the same, then both routes trained", c["mixed_direct"], LIGHT, True),
             ("from scratch", c["scratch"], MID, False),
@@ -192,21 +198,24 @@ def fig_start():
             ("from scratch, both routes trained", c["mixed_scratch"], MID, True),
             ("with the thought route forced, then both routes trained", c["mixed_thought"], BLUE, True),
             ("with the thought route forced, then released", c["forced"], BLUE, False),
-            ("unsolved settings, from scratch (30 other seeds)", c["unsolved"], A.INK2, False)]
-    fig, ax = plt.subplots(figsize=(5.6, 2.9))
-    y = np.array([0, 1, 2, 3, 4, 5, 6, 7, 8.55])
+            ("from scratch (round 5, 30 runs)", c["unsolved"], A.INK2, False),
+            ("from scratch, without the curriculum (round 8, 36 runs)", c["unsolved_nocur"], "#8a929c", False)]
+    fig, ax = plt.subplots(figsize=(5.6, 3.35))
+    y = np.array([0, 1, 2, 3, 4, 5, 6, 7, 8, 10.15, 11.15])
     for yi, (lab, v, col, hatch) in zip(y, rows):
         ax.barh(yi, np.mean(v), 0.62, color=col, edgecolor="white" if hatch else "none",
                 hatch="////" if hatch else None, linewidth=0)
         ax.text(np.mean(v) + 0.015, yi, f"{sum(v)} of {len(v)}", va="center", ha="left", fontsize=7.5, color=A.INK2)
     ax.set_yticks(y)
     ax.set_yticklabels([r[0] for r in rows], fontsize=7)
-    ax.set_ylim(9.05, -1.05)
-    ax.axhline(7.78, color=A.GRID, lw=0.8)
+    ax.set_ylim(11.65, -1.05)
+    ax.axhline(8.7, color=A.GRID, lw=0.8)
     ax.set_xlim(0, 1.16)
     ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
     ax.set_xlabel("share of thought models whose answer depends on a thought")
     ax.text(-0.01, -0.8, "the same 36 seeds, trained:", ha="right", va="center", fontsize=7, color=A.INK2,
+            transform=ax.get_yaxis_transform(), fontweight="bold")
+    ax.text(-0.01, 9.25, "settings that need thoughts:", ha="right", va="center", fontsize=7, color=A.INK2,
             transform=ax.get_yaxis_transform(), fontweight="bold")
     from matplotlib.patches import Patch
     ax.legend(handles=[Patch(facecolor="#9aa3ae", edgecolor="white", hatch="////", linewidth=0,
