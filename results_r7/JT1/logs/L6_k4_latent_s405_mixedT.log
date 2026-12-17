@@ -2,3 +2,4 @@
   [latent L=6 k*=4 s405] stage 2 done at step 1000 (mastered=True): {1: 1.0, 2: 0.98, 3: 0.864, 4: 0.82} (118s)
   [latent L=6 k*=4 s405] stage 3 done at step 2500 (mastered=True): {1: 1.0, 2: 0.987, 3: 0.991, 4: 0.57} (297s)
   [latent L=6 k*=4 s405] stage 4 done at step 4750 (mastered=True): {1: 0.999, 2: 0.996, 3: 0.995, 4: 0.992} (608s)
+RESULT L6_k4_latent_s405_mixedT: acc=1.000 chance=0.477 converged=True steps=7750 1076s ISR_first=0.998 ISR_mean=0.995
