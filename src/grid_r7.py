@@ -3,8 +3,8 @@ is skipped); longest jobs start first.
 
   I   no curriculum. From scratch, a single stage from step 0 (NOCUR below), then 3,000 extra steps with
       the learning rate decayed to 0. Thought model (I) and no-thought model (IB), same init and data
-      streams as the R4 runs of the same cell and seed; the thought model also logs ISR at k* every
-      1,000 steps of the main phase.
+      streams as the R4 runs of the same cell and seed; the thought model also logs accuracy and ISR at k*
+      every 250 steps of the main phase.
   J   a race between two routes that both work. Per start point, two runs in sequence:
       J1 "mixed":    R4 latent protocol with mixed routes: odd steps erase every fed-back thought (only the
                      direct route works), even steps switch the start-node block on (only the thought
@@ -39,9 +39,9 @@ NOCUR = "fixed"                      # arm I: every batch at k* from step 0
 COMMON = ["--cell_seeded", "--threads", "1", "--extra_steps", "3000", "--extra_lr_decay"]
 LATENT = ["--cond", "latent"] + COMMON + ["--cross_pairs", "2000", "--stage_isr_pairs", "1000"]
 STARTS = ("T", "D", "S")
-# seconds per job, from the dry runs (filled in before the prereg is committed)
-EST = {"I": {(4, 3): 1, (6, 3): 1, (6, 4): 1}, "IB": {(4, 3): 1, (6, 3): 1, (6, 4): 1},
-       "J": {(4, 3): 1, (6, 3): 1, (6, 4): 1}}
+# seconds per job (J: J1 + J2), from the dry runs; used only to start the longest jobs first
+EST = {"I": {(4, 3): 500, (6, 3): 700, (6, 4): 930}, "IB": {(4, 3): 290, (6, 3): 400, (6, 4): 500},
+       "J": {(4, 3): 1050, (6, 3): 1500, (6, 4): 2300}}
 
 
 def i_name(L, k, s, cond="latent"):
@@ -65,7 +65,7 @@ def _cell(L, k, s, tag):
 
 
 def i_argv(root, L, k, s):
-    return _cell(L, k, s, "nocur") + LATENT + ["--no_curriculum", NOCUR, "--isr_every", "1000",
+    return _cell(L, k, s, "nocur") + LATENT + ["--no_curriculum", NOCUR, "--isr_every", "250",
                                                 "--isr_every_pairs", "500"] + _out(root, "I")
 
 
