@@ -1,0 +1,2 @@
+  [latent L=4 k*=3 s406] stage 3 done at step 500 (mastered=True): {1: 0.288, 2: 0.316, 3: 1.0} (50s)
+RESULT L4_k3_latent_s406_nocur: acc=1.000 chance=0.439 converged=True steps=3500 343s ISR_first=0.000 ISR_mean=0.000

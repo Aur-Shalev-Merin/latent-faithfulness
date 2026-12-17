@@ -1,0 +1,4 @@
+  [latent L=6 k*=3 s409] stage 1 done at step 250 (mastered=True): {1: 1.0, 2: 0.688, 3: 0.767} (32s)
+  [latent L=6 k*=3 s409] stage 2 done at step 1250 (mastered=True): {1: 1.0, 2: 0.971, 3: 0.648} (155s)
+  [latent L=6 k*=3 s409] stage 3 done at step 3000 (mastered=True): {1: 1.0, 2: 0.999, 3: 0.98} (358s)
+RESULT L6_k3_latent_s409_mixedT: acc=0.996 chance=0.439 converged=True steps=6000 804s ISR_first=0.985 ISR_mean=0.982

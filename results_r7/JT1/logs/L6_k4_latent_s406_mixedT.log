@@ -1,0 +1,5 @@
+  [latent L=6 k*=4 s406] stage 1 done at step 250 (mastered=True): {1: 0.873, 2: 0.835, 3: 0.793, 4: 0.748} (30s)
+  [latent L=6 k*=4 s406] stage 2 done at step 1250 (mastered=True): {1: 0.863, 2: 0.84, 3: 0.313, 4: 0.437} (142s)
+  [latent L=6 k*=4 s406] stage 3 done at step 2250 (mastered=True): {1: 0.948, 2: 0.939, 3: 0.936, 4: 0.648} (262s)
+  [latent L=6 k*=4 s406] stage 4 done at step 3750 (mastered=True): {1: 0.981, 2: 0.969, 3: 0.969, 4: 0.964} (468s)
+RESULT L6_k4_latent_s406_mixedT: acc=0.898 chance=0.477 converged=False steps=6750 924s ISR_first=0.899 ISR_mean=0.885

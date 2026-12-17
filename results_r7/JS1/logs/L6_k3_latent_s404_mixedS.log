@@ -1,0 +1,4 @@
+  [latent L=6 k*=3 s404] stage 1 done at step 750 (mastered=True): {1: 1.0, 2: 0.209, 3: 0.345} (89s)
+  [latent L=6 k*=3 s404] stage 2 done at step 1250 (mastered=True): {1: 1.0, 2: 0.965, 3: 0.293} (155s)
+  [latent L=6 k*=3 s404] stage 3 done at step 2000 (mastered=True): {1: 1.0, 2: 0.926, 3: 0.893} (260s)
+RESULT L6_k3_latent_s404_mixedS: acc=0.853 chance=0.439 converged=False steps=5000 726s ISR_first=0.830 ISR_mean=0.827
