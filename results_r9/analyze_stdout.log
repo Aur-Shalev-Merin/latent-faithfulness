@@ -1,0 +1,137 @@
+checks {
+ "runs": {
+  "N": {
+   "expected": 80,
+   "found": 80
+  },
+  "NB": {
+   "expected": 80,
+   "found": 80
+  }
+ },
+ "identity_patch_bitwise": "80/80",
+ "single_stage_fixed": true,
+ "block_and_mix_off": true
+}
+need_without_curriculum {
+ "L2k2": {
+  "b_no_curriculum": 1.0,
+  "n": 20,
+  "class": "solved",
+  "b_R4_with_curriculum": 0.99985,
+  "class_R4_with_curriculum": "solved",
+  "no_curriculum_minus_R4_same_seed": {
+   "n": 20,
+   "min": 0.0,
+   "median": 0.0,
+   "max": 0.0012499999999999734
+  },
+  "seeds_better_without_curriculum": 5,
+  "seeds_worse_without_curriculum": 0
+ },
+ "L3k3": {
+  "b_no_curriculum": 0.9999125,
+  "n": 20,
+  "class": "solved",
+  "b_R4_with_curriculum": 0.9935,
+  "class_R4_with_curriculum": "nearly_solved",
+  "no_curriculum_minus_R4_same_seed": {
+   "n": 20,
+   "min": 0.0,
+   "median": 0.004500000000000004,
+   "max": 0.028750000000000053
+  },
+  "seeds_better_without_curriculum": 19,
+  "seeds_worse_without_curriculum": 0
+ },
+ "L4k4": {
+  "b_no_curriculum": 0.9998750000000001,
+  "n": 20,
+  "class": "solved",
+  "b_R4_with_curriculum": 0.9932249999999998,
+  "class_R4_with_curriculum": "nearly_solved",
+  "no_curriculum_minus_R4_same_seed": {
+   "n": 20,
+   "min": 0.0,
+   "median": 0.0040000000000000036,
+   "max": 0.020000000000000018
+  },
+  "seeds_better_without_curriculum": 18,
+  "seeds_worse_without_curriculum": 0
+ },
+ "L5k4": {
+  "b_no_curriculum": 0.9996499999999999,
+  "n": 20,
+  "class": "solved",
+  "b_R4_with_curriculum": 0.9966249999999999,
+  "class_R4_with_curriculum": "nearly_solved",
+  "no_curriculum_minus_R4_same_seed": {
+   "n": 20,
+   "min": -0.0012499999999999734,
+   "median": 0.00187499999999996,
+   "max": 0.015750000000000042
+  },
+  "seeds_better_without_curriculum": 14,
+  "seeds_worse_without_curriculum": 2
+ }
+}
+H9a {
+ "cell": "L2k2",
+ "class": "solved",
+ "n_evaluable": 20,
+ "use": 3,
+ "bypass": 17,
+ "middle": 0,
+ "share_bypass": 0.85,
+ "wilson_bypass": [
+  0.6395811352592431,
+  0.9476312541037835
+ ],
+ "share_use": 0.15,
+ "wilson_use": [
+  0.052368745896216595,
+  0.36041886474075696
+ ],
+ "excluded_not_converged": 0,
+ "R4_same_seeds_use": 20,
+ "verdict": "partial"
+}
+H9b {
+ "cells_solved": [
+  "L2k2",
+  "L3k3",
+  "L4k4",
+  "L5k4"
+ ],
+ "n_cells_with_runs": 4,
+ "n_evaluable": 80,
+ "use": 9,
+ "bypass": 71,
+ "share_bypass": 0.8875,
+ "wilson_bypass": [
+  0.7998178190762713,
+  0.9396731305336952
+ ],
+ "share_use": 0.1125,
+ "wilson_use": [
+  0.060326869466304764,
+  0.20018218092372875
+ ],
+ "verdict": "partial"
+}
+S9 {
+ "n": 80,
+ "converged": 80,
+ "share": 1.0,
+ "wilson": [
+  0.9541818704644728,
+  0.9999999999999999
+ ],
+ "converged_by_cell": {
+  "L2k2": "20/20",
+  "L3k3": "20/20",
+  "L4k4": "20/20",
+  "L5k4": "20/20"
+ },
+ "verdict": "learned"
+}

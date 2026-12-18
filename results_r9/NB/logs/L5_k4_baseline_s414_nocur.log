@@ -1,0 +1,2 @@
+  [baseline L=5 k*=4 s414] stage 4 done at step 750 (mastered=True): {1: 0.312, 2: 0.44, 3: 0.324, 4: 0.995} (52s)
+RESULT L5_k4_baseline_s414_nocur: acc=1.000 chance=0.477 converged=True steps=3750 249s

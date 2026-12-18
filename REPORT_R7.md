@@ -224,3 +224,11 @@ JS2 users are mixed. 11 of 26 hold x in thought 1, which R4 users never do in th
 - `results_r7/{I,IB,JT1,JT2,JD1,JD2,JS1,JS2}`: per-run records and logs (models are not committed).
 - `results_r7/grid_stdout.log`, `results_r7/grid_progress.log`: grid logs.
 - `results_r7/tests_pre_run.log`, `results_r7/tests_post_run.log`: test suite before and after the grid.
+
+## Correction to the disclosure (added during round 9)
+
+PREREG_R7 says the round followed "outside feedback on the paper draft", shared by the author. The
+author has since stated that this feedback came from an AI: the author sent the draft to a separate
+Claude session and passed its critique on. The same holds for the reviewer whose suggestion PREREG_R5
+tests (already identified as another AI model in REPORT_R4's second addendum) and for the feedback that
+proposed round 9. The preregistrations are left as committed; this note corrects them.

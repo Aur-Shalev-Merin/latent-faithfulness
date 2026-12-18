@@ -1,0 +1,2 @@
+  [baseline L=2 k*=2 s417] stage 2 done at step 1500 (mastered=True): {1: 0.175, 2: 0.991} (33s)
+RESULT L2_k2_baseline_s417_nocur: acc=1.000 chance=0.368 converged=True steps=4500 102s

@@ -1,0 +1,2 @@
+  [latent L=2 k*=2 s400] stage 2 done at step 1250 (mastered=True): {1: 0.275, 2: 0.958} (49s)
+RESULT L2_k2_latent_s400_nocur: acc=1.000 chance=0.368 converged=True steps=4250 174s ISR_first=0.000 ISR_mean=0.000
