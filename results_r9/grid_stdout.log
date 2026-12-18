@@ -126,3 +126,7 @@ grid_r9: 160 jobs, 0 done, 160 to run, 4 workers
 [05:37:38] OK   L3_k3_baseline_s404_nocur 138s (125/160, 0 failed, 2.87 h)
 [05:38:12] OK   L3_k3_baseline_s405_nocur 138s (126/160, 0 failed, 2.88 h)
 [05:38:27] OK   L3_k3_baseline_s406_nocur 137s (127/160, 0 failed, 2.88 h)
+[05:39:51] OK   L3_k3_baseline_s407_nocur 139s (128/160, 0 failed, 2.90 h)
+[05:39:57] OK   L3_k3_baseline_s408_nocur 139s (129/160, 0 failed, 2.91 h)
+[05:40:34] OK   L3_k3_baseline_s409_nocur 142s (130/160, 0 failed, 2.92 h)
+[05:40:48] OK   L3_k3_baseline_s410_nocur 141s (131/160, 0 failed, 2.92 h)
