@@ -3,3 +3,4 @@
   [coconut L=5 k*=4 s417] stage 2 done at step 1000 (mastered=True, acc 0.988) (108s)
   [coconut L=5 k*=4 s417] stage 3 done at step 1250 (mastered=True, acc 0.95) (143s)
   [coconut L=5 k*=4 s417] stage 4 done at step 1500 (mastered=True, acc 0.997) (182s)
+RESULT L5_k4_latent_s417_coconut: acc=1.000 chance=0.477 converged=True steps=4500 680s ISR_first=0.000 ISR_mean=0.000
