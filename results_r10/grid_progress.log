@@ -126,3 +126,7 @@
 [17:54:13] OK   L4_k3_latent_s401_coconutwarm 438s (18/80, 0 failed, 0.64 h)
 [17:54:38] OK   L4_k3_latent_s403_coconutwarm 424s (19/80, 0 failed, 0.65 h)
 [17:55:02] OK   L4_k3_latent_s402_coconutwarm 458s (20/80, 0 failed, 0.65 h)
+[18:00:33] OK   L4_k3_latent_s404_coconutwarm 419s (21/80, 0 failed, 0.75 h)
+[18:01:22] OK   L4_k3_latent_s405_coconutwarm 430s (22/80, 0 failed, 0.76 h)
+[18:01:42] OK   L4_k3_latent_s406_coconutwarm 424s (23/80, 0 failed, 0.76 h)
+[18:02:12] OK   L4_k3_latent_s407_coconutwarm 430s (24/80, 0 failed, 0.77 h)
