@@ -1,2 +1,5 @@
   [coconut L=3 k*=3 s413] stage 0 done at step 250 (mastered=True, acc 1.0) (16s)
   [coconut L=3 k*=3 s413] stage 1 done at step 750 (mastered=True, acc 0.999) (50s)
+  [coconut L=3 k*=3 s413] stage 2 done at step 1500 (mastered=True, acc 0.939) (100s)
+  [coconut L=3 k*=3 s413] stage 3 done at step 2000 (mastered=True, acc 0.99) (135s)
+RESULT L3_k3_latent_s413_coconut: acc=1.000 chance=0.439 converged=True steps=5000 385s ISR_first=0.002 ISR_mean=0.003
