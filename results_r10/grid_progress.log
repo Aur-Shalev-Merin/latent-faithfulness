@@ -106,3 +106,7 @@
 [17:09:34] OK   L6_k3_latent_s405_nocurwarm 383s (106/188, 0 failed, 5.12 h)
 [17:11:26] OK   L6_k3_latent_s406_nocurwarm 441s (107/188, 0 failed, 5.15 h)
 [17:11:53] OK   L6_k3_latent_s407_nocurwarm 412s (108/188, 0 failed, 5.15 h)
+[17:24:39] OK   L6_k3_latent_s409_nocurwarm 530s (1/80, 0 failed, 0.15 h)
+[17:24:53] OK   L6_k3_latent_s408_nocurwarm 544s (2/80, 0 failed, 0.15 h)
+[17:24:54] OK   L6_k3_latent_s410_nocurwarm 546s (3/80, 0 failed, 0.15 h)
+[17:24:58] OK   L6_k3_latent_s411_nocurwarm 550s (4/80, 0 failed, 0.15 h)
