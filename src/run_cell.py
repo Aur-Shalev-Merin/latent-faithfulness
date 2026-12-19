@@ -150,6 +150,7 @@ def main():
     p.add_argument("--isr_every_pairs", type=int, default=500)
     p.add_argument("--mix_routes", action="store_true", help="R7: alternate erased-thought and blocked steps")
     p.add_argument("--erase_check", action="store_true", help="R7: with --warm_start, also measure with thoughts erased")
+    p.add_argument("--coconut", action="store_true", help="R10: Coconut's curriculum (written steps replaced by thoughts)")
     a = p.parse_args()
     torch.set_num_threads(a.threads)
     cfg = Config(L=a.L, kstar=a.kstar, cond=a.cond, seed=a.seed, d=a.d,
@@ -159,7 +160,7 @@ def main():
                  stage_isr_pairs=a.stage_isr_pairs, extra_isr_every=a.extra_isr_every,
                  extra_isr_pairs=a.extra_isr_pairs, block_start=a.block_start, release_check=a.release_check,
                  no_curriculum=a.no_curriculum, isr_every=a.isr_every, isr_every_pairs=a.isr_every_pairs,
-                 mix_routes=a.mix_routes, erase_check=a.erase_check)
+                 mix_routes=a.mix_routes, erase_check=a.erase_check, coconut=a.coconut)
     r = run(cfg, a.out, a.model_dir, tag=a.tag, cross_pairs=a.cross_pairs)
     line = (f"{r['name']}: acc={r['acc_at_kstar']:.3f} chance={r['chance_at_kstar']:.3f} "
             f"converged={r['converged']} steps={r['steps']} {r['wallclock_s']:.0f}s")

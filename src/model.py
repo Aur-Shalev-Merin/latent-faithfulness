@@ -13,6 +13,11 @@ unchanged), positions after the prompt (thoughts and EOT) cannot attend to the s
 prompt tokens after it (H_k, BOT), which are the only prompt positions that can carry x. The function
 listing and the query token stay visible. The start node can then reach the answer only through the
 fed-back thought vectors. The flag is an attribute, not a parameter, so it is not saved with the weights.
+
+R10 only: `forward_coconut` and `generate_coconut` run the Coconut format of curriculum stage s: the prompt,
+s thoughts, EOT, then the written steps not yet replaced by thoughts (node tokens f^{s+1}(x), ..., f^k(x)),
+and the answer after them. With s = k there are no written steps and both equal `forward` (tested).
+Neither touches `forward`, so every earlier round is unchanged.
 """
 import torch
 import torch.nn as nn
@@ -76,9 +81,14 @@ class ThoughtModel(nn.Module):
             a = F.scaled_dot_product_attention(q, k, v, attn_mask=m)
         elif s == 1:    # single new position: attends to every cached position and itself
             a = F.scaled_dot_product_attention(q, k, v)
-        else:           # prompt block (no cache): causal
-            assert cache is None
+        elif cache is None:     # prompt block (no cache): causal
             a = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+        else:           # R10: several new positions after a cache; all cached positions visible, causal within
+            assert not self.block_start
+            Lc = k.shape[2] - s
+            m = torch.zeros(s, k.shape[2], dtype=q.dtype, device=q.device)
+            m[:, Lc:] = torch.triu(torch.full((s, s), float("-inf"), dtype=q.dtype, device=q.device), 1)
+            a = F.scaled_dot_product_attention(q, k, v, attn_mask=m)
         a = layer.self_attn.out_proj(a.transpose(1, 2).reshape(B, s, d))
         x = x + layer.dropout1(a)
         x = x + layer._ff_block(layer.norm2(x))
@@ -122,6 +132,56 @@ class ThoughtModel(nn.Module):
         x = self.tok(torch.full_like(prompt[:, :1], self.lay.EOT)) + self.pos.weight[P + T]
         h, _ = self._step(x, caches)
         return self.head(h[:, -1]), thoughts
+
+    # ---- R10: Coconut curriculum format (see module docstring)
+    def _prompt_thoughts(self, prompt, T, patch):
+        """Prompt and T thoughts with the KV cache, exactly as in `forward`. Returns (thoughts, caches, P)."""
+        P = prompt.shape[1]
+        dev = prompt.device
+        h, caches = self._step(self.tok(prompt) + self.pos(torch.arange(P, device=dev)),
+                               [None] * len(self.body.layers))
+        h = h[:, -1]
+        thoughts = []
+        for j in range(1, T + 1):
+            if j in patch:
+                h = patch[j].to(h.dtype)
+            thoughts.append(h)
+            x = (h + self.pos.weight[P + j - 1])[:, None]
+            h, caches = self._step(x, caches)
+            h = h[:, -1]
+        return thoughts, caches, P
+
+    def forward_coconut(self, prompt, T, written, patch=None):
+        """Teacher-forced stage-T sequence: prompt, T thoughts, EOT, written (B, W) node tokens.
+        Returns (logits (B, W + 1, N), thoughts): the output at EOT and at each written token, i.e. the
+        predictions of written[:, 0], ..., written[:, W-1] and of the answer."""
+        patch = patch or {}
+        thoughts, caches, P = self._prompt_thoughts(prompt, T, patch)
+        toks = torch.cat([torch.full_like(prompt[:, :1], self.lay.EOT), written], 1)
+        W1 = toks.shape[1]
+        x = self.tok(toks) + self.pos(torch.arange(P + T, P + T + W1, device=prompt.device))
+        h, _ = self._step(x, caches)
+        return self.head(h), thoughts
+
+    @torch.no_grad()
+    def generate_coconut(self, prompt, T, k, patch=None):
+        """Greedy stage-T run: prompt, T thoughts, EOT, then the model writes the k - T remaining steps one
+        node token at a time, and the answer is read after the last one (at EOT when T = k).
+        Returns (answer logits (B, N), written tokens (B, k - T), thoughts)."""
+        patch = patch or {}
+        thoughts, caches, P = self._prompt_thoughts(prompt, T, patch)
+        x = self.tok(torch.full_like(prompt[:, :1], self.lay.EOT)) + self.pos.weight[P + T]
+        h, caches = self._step(x, caches)
+        logits = self.head(h[:, -1])
+        written = []
+        for i in range(1, k - T + 1):
+            w = logits.argmax(-1)
+            written.append(w)
+            x = (self.tok(w) + self.pos.weight[P + T + i])[:, None]
+            h, caches = self._step(x, caches)
+            logits = self.head(h[:, -1])
+        W = torch.stack(written, 1) if written else prompt[:, :0]
+        return logits, W, thoughts
 
     def _forward_recompute(self, prompt, T, patch):
         emb = self.tok(prompt)

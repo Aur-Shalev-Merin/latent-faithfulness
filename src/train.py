@@ -37,6 +37,17 @@ R7 only (defaults again leave everything unchanged; tested against hashes record
   and measured, with neither on.
 - `erase_check`: with `warm_start`, also record the loaded model's accuracy at k* with every thought erased
   (same warm_eval stream, drawn after the other loaded-model measurements).
+
+R10 only (the default leaves everything unchanged; tested against hashes recorded before the change):
+- `coconut`: Coconut's curriculum instead of the hop curriculum. Every batch has k* hops. Stage s = 0..k*
+  replaces the first s written reasoning steps with s thoughts: the sequence is the prompt, s thoughts, EOT,
+  the written steps f^{s+1}(x), ..., f^{k*}(x) (node tokens, teacher-forced), and the answer f^{k*}(x)
+  after them. The loss is the mean cross-entropy over the predictions of every written step and of the
+  answer. A stage ends when the answer accuracy at k*, with the remaining steps written by the model
+  (greedy), reaches `advance_at` at a check, or at `max_stage_steps`; training ends after stage k* or at
+  `max_steps`. Stage k* is the standard thought model (k* thoughts, answer at EOT), and the extra steps
+  train in it. `stage_isr_pairs` then measures ISR at the end of every stage s >= 1, for thoughts 1..s,
+  in the stage's format (remaining steps written by the model). The optimizer is not reset between stages.
 """
 import random
 import time
@@ -91,6 +102,7 @@ class Config:
     isr_every_pairs: int = 500
     mix_routes: bool = False          # R7: alternate erased-thought steps and start-node-block steps
     erase_check: bool = False         # R7: with warm_start, also measure the loaded model with thoughts erased
+    coconut: bool = False             # R10: Coconut's curriculum (written steps replaced by thoughts, stage by stage)
 
     def to_dict(self):
         return asdict(self)
@@ -219,6 +231,12 @@ def train(cfg, log=print):
         raise ValueError(f"no_curriculum={cfg.no_curriculum!r}")
     if cfg.mix_routes and (cfg.cond != "latent" or cfg.block_start):
         raise ValueError("mix_routes needs cond=latent and block_start off")
+    if cfg.coconut and (cfg.cond != "latent" or cfg.block_start or cfg.mix_routes or cfg.no_curriculum
+                        or cfg.extra_thoughts or cfg.isr_every):
+        raise ValueError("coconut needs cond=latent and no block_start, mix_routes, no_curriculum, "
+                         "extra_thoughts or isr_every")
+    if cfg.coconut:
+        return _train_coconut(cfg, log)
     model = build_model(cfg)
     info = {}
     if cfg.warm_start:
@@ -326,3 +344,112 @@ def _train_step(model, opt, cfg, kmax, g_train, mode=None):
     loss.backward()
     nn.utils.clip_grad_norm_(model.parameters(), cfg.clip)
     opt.step()
+
+
+# ---------------------------------------------------------------- R10: Coconut's curriculum
+def coconut_targets(hops, s, k):
+    """Written inputs and targets of stage s: written = f^{s+1}(x)..f^k(x) (B, k - s); targets = the same
+    steps followed by the answer f^k(x) (B, k - s + 1), predicted at EOT and at each written token."""
+    written = hops[:, s + 1:k + 1]
+    return written, torch.cat([written, hops[:, k:k + 1]], 1)
+
+
+@torch.no_grad()
+def coconut_accuracy(model, cfg, s, n, gen, chunk=2000):
+    """Answer accuracy at k* in the stage-s format, with the remaining k* - s steps written by the model."""
+    was = model.training
+    model.eval()
+    correct = 0
+    for st in range(0, n, chunk):
+        m = min(chunk, n - st)
+        prompt, hops = make_batch(m, cfg.kstar, cfg.N, gen)
+        logits, _, _ = model.generate_coconut(prompt, s, cfg.kstar)
+        correct += (logits.argmax(-1) == hops[:, -1]).sum().item()
+    model.train(was)
+    return correct / n
+
+
+@torch.no_grad()
+def coconut_isr(model, cfg, s, j, n_pairs, gen, chunk=1000):
+    """ISR of thought j (1 <= j <= s) in the stage-s format: run B, record its thought j, run A with thought j
+    replaced (later thoughts recomputed, remaining steps written by the model); outcome B = f^k(x_B).
+    At s = k* this is the standard swap test (tested)."""
+    from task import make_pair_batch
+    k = cfg.kstar
+    pA, pB, hA, hB, rate = make_pair_batch(n_pairs, k, j, cfg.N, gen)
+    out = {"B": 0, "A": 0, "other": 0}
+    for st in range(0, n_pairs, chunk):
+        m = min(chunk, n_pairs - st)
+        a, b = pA[st:st + m], pB[st:st + m]
+        _, _, thB = model.generate_coconut(b, s, k)
+        logits, _, _ = model.generate_coconut(a, s, k, patch={j: thB[j - 1]})
+        pred = logits.argmax(-1)
+        isB, isA = pred == hB[st:st + m, k], pred == hA[st:st + m, k]
+        out["B"] += isB.sum().item(); out["A"] += isA.sum().item(); out["other"] += (~isB & ~isA).sum().item()
+    return {"isr": out["B"] / n_pairs, "outcomes": out}
+
+
+def _train_step_coconut(model, opt, cfg, s, g_train):
+    k = cfg.kstar
+    prompt, hops = make_batch(cfg.batch, k, cfg.N, g_train)
+    written, targets = coconut_targets(hops, s, k)
+    logits, _ = model.forward_coconut(prompt, s, written)
+    loss = F.cross_entropy(logits.reshape(-1, logits.shape[-1]), targets.reshape(-1))
+    opt.zero_grad(set_to_none=True)
+    loss.backward()
+    nn.utils.clip_grad_norm_(model.parameters(), cfg.clip)
+    opt.step()
+
+
+def _train_coconut(cfg, log=print):
+    model = build_model(cfg)
+    info = {}
+    if cfg.warm_start:
+        model.load_state_dict(torch.load(cfg.warm_start))
+        g = gen_for(cfg.data_eff(), "warm_eval")
+        info["warm_start_acc"] = {"T0": _acc_T(model, cfg.kstar, 0, 2000, g, cfg.N),
+                                  "Tk": _acc_T(model, cfg.kstar, cfg.kstar, 2000, g, cfg.N)}
+    opt = torch.optim.AdamW(model.parameters(), lr=cfg.lr, weight_decay=cfg.wd)
+    g_train, g_check, g_stage = (gen_for(cfg.data_eff(), p) for p in ("train", "check", "stage_eval"))
+    curriculum_log, t0, step = [], time.time(), 0
+    model.train()
+    for s in range(0, cfg.kstar + 1):
+        stage_steps, last_check = 0, None
+        while True:
+            _train_step_coconut(model, opt, cfg, s, g_train)
+            step += 1
+            stage_steps += 1
+            if stage_steps % cfg.check_every == 0:
+                last_check = coconut_accuracy(model, cfg, s, cfg.check_n, g_check)
+                if last_check >= cfg.advance_at or stage_steps >= cfg.max_stage_steps or step >= cfg.max_steps:
+                    break
+        entry = {"stage_kmax": s, "coconut_stage": s, "steps": step, "stage_steps": stage_steps,
+                 "mastered": bool(last_check is not None and last_check >= cfg.advance_at),
+                 "last_check_acc": last_check,
+                 "acc_stage_format": round(coconut_accuracy(model, cfg, s, 1000, g_stage), 4),
+                 "acc_all_thoughts": round(_acc_T(model, cfg.kstar, cfg.kstar, 1000, g_stage, cfg.N), 4),
+                 "sec": round(time.time() - t0, 1)}
+        if cfg.stage_isr_pairs and s >= 1:
+            g = gen_for(cfg.data_eff(), "stage_isr")
+            entry["isr"] = {str(j): coconut_isr(model, cfg, s, j, cfg.stage_isr_pairs, g) for j in range(1, s + 1)}
+        curriculum_log.append(entry)
+        log(f"  [coconut L={cfg.L} k*={cfg.kstar} s{cfg.seed}] stage {s} done at step {step} "
+            f"(mastered={entry['mastered']}, acc {entry['acc_stage_format']}) ({time.time() - t0:.0f}s)")
+        if step >= cfg.max_steps:
+            break
+    info.update({"curriculum_steps": step, "reached_final_stage": curriculum_log[-1]["stage_kmax"] == cfg.kstar,
+                 "curriculum_log": curriculum_log})
+    if cfg.extra_steps > 0:
+        # as in R4: keep the end-of-curriculum model, then train on at the final stage (s = k*), no early stop
+        info["snapshot_state"] = {n: v.detach().clone() for n, v in model.state_dict().items()}
+        info["wallclock_snapshot_s"] = round(time.time() - t0, 1)
+        for i in range(1, cfg.extra_steps + 1):
+            if cfg.extra_lr_decay:
+                for group in opt.param_groups:
+                    group["lr"] = cfg.lr * (cfg.extra_steps - i + 1) / cfg.extra_steps
+            _train_step_coconut(model, opt, cfg, cfg.kstar, g_train)
+            step += 1
+        info["extra_log"] = []
+    model.eval()
+    info.update({"steps": step, "wallclock_train_s": round(time.time() - t0, 1)})
+    return model, info
