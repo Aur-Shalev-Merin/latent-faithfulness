@@ -22,7 +22,7 @@ import sys
 import time
 
 REPO = "https://github.com/Aur-Shalev-Merin/latent-faithfulness"
-REVISION = "REVISION_PLACEHOLDER"
+REVISION = "9ae7e53c50bb"  # the commit that preregistered round 10
 WORK = "/kaggle/working" if os.path.isdir("/kaggle/working") else os.path.abspath("kaggle_working")
 SRC = os.path.join(WORK, "latent-faithfulness")
 WORKERS = os.cpu_count() or 4
