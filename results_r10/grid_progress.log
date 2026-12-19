@@ -36,3 +36,5 @@
 [14:06:17] OK   L6_k4_latent_s411_nocurwarm 729s (36/188, 0 failed, 2.06 h)
 [14:16:05] OK   L5_k4_latent_s400_coconut 825s (37/188, 0 failed, 2.22 h)
 [14:18:11] OK   L5_k4_latent_s402_coconut 762s (38/188, 0 failed, 2.26 h)
+[14:18:47] OK   L5_k4_latent_s401_coconut 799s (39/188, 0 failed, 2.27 h)
+[14:18:55] OK   L5_k4_latent_s403_coconut 759s (40/188, 0 failed, 2.27 h)
