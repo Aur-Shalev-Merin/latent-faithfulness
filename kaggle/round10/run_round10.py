@@ -10,16 +10,21 @@ Steps (all output in /kaggle/working):
   2. run the round-10 tests and the sanity tests;
   3. retrain the 36 R4 no-thought models that arms CD and ID start from (the R4 protocol; trained models
      are not in the repository) and compare their accuracy with R4's records;
-  4. run the 188 round-10 jobs on all CPUs;
+  4. run the 188 round-10 jobs on all CPUs, stopped after 11.25 hours if not done (jobs not finished by
+     then leave no record and count as missing);
   5. run the round-10 analysis and print the verdicts.
 
 Kaggle's CPU sessions have 4 cores and a 12-hour limit; the whole rerun needs about 8 hours there.
 """
 import json
 import os
+import signal
 import subprocess
 import sys
 import time
+
+T0 = time.time()
+DEADLINE_H = 11.25      # stop the grid here, inside Kaggle's 12-hour limit, to keep the outputs
 
 REPO = "https://github.com/Aur-Shalev-Merin/latent-faithfulness"
 REVISION = "9ae7e53c50bb"  # the commit that preregistered round 10
@@ -65,17 +70,37 @@ def retrain_starts():
         print(f"starts: accuracy against R4's records, largest difference {max(diffs):.4f}", flush=True)
 
 
+def run_grid_until(root, deadline):
+    """The grid, stopped at the deadline so that the analysis and the outputs still get saved (Kaggle keeps
+    nothing from a session that hits its 12-hour limit). Unfinished jobs leave no record and count as
+    missing in the analysis."""
+    cmd = [sys.executable, "src/grid_r10.py", "--workers", str(WORKERS), "--root", root]
+    print("+", " ".join(cmd), flush=True)
+    p = subprocess.Popen(cmd, cwd=SRC, env=ENV, start_new_session=True)
+    try:
+        p.wait(timeout=max(60, deadline - time.time()))
+    except subprocess.TimeoutExpired:
+        print("deadline reached: stopping the grid; unfinished jobs leave no record", flush=True)
+        os.killpg(p.pid, signal.SIGTERM)
+        time.sleep(30)
+        if p.poll() is None:
+            os.killpg(p.pid, signal.SIGKILL)
+
+
 def main():
+    deadline = T0 + DEADLINE_H * 3600
     os.makedirs(WORK, exist_ok=True)
     if not os.path.isdir(SRC):
         subprocess.run(["git", "clone", "--quiet", REPO, SRC], check=True)
     sh(["git", "checkout", "--quiet", REVISION])
     sh([sys.executable, "-m", "pip", "install", "--quiet", "pytest", "scipy"])
-    sh([sys.executable, "-m", "pytest", "-q", "tests/test_r10.py", "tests/test_sanity.py"])
+    # the bit-for-bit hash tests pin this repository's torch version and machine; skipped here
+    sh([sys.executable, "-m", "pytest", "-q", "tests/test_r10.py", "tests/test_sanity.py", "-k", "not bit_for_bit"])
     retrain_starts()
     root = os.path.join(WORK, "results_r10")
-    sh([sys.executable, "src/grid_r10.py", "--workers", str(WORKERS), "--root", root])
+    run_grid_until(root, deadline)
     sh([sys.executable, "src/analyze_r10.py", "--root", root])
+    sh([sys.executable, "-c", "import torch, platform; print('torch', torch.__version__, 'python', platform.python_version())"])
 
 
 if __name__ == "__main__":

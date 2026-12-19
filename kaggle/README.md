@@ -7,8 +7,9 @@ their counts up to a few seeds, not exactly.
 
 The kernel clones this repository at the commit that preregistered round 10, runs the round-10 tests,
 retrains the 36 R4 no-thought models that arms CD and ID start from (trained models are not in the
-repository), runs the 188 jobs on 4 CPUs (about 8 hours, inside Kaggle's 12-hour limit) and prints the
-analysis. No GPU is used; the models are small enough that a GPU would not speed them up much.
+repository), runs the 188 jobs on 4 CPUs (about 8 hours, inside Kaggle's 12-hour limit; the grid is stopped after
+11.25 hours if it is not done, so the outputs are kept) and prints the analysis. The bit-for-bit hash
+tests are skipped there, because they pin this repository's torch version and machine. No GPU is used; the models are small enough that a GPU would not speed them up much.
 
 To push it (needs the Kaggle CLI and an API token in `~/.kaggle/kaggle.json`):
 
