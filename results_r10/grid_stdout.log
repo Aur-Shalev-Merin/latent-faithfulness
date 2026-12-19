@@ -43,3 +43,7 @@ grid_r10: 188 jobs, 0 done, 188 to run, 4 workers
 [14:29:50] OK   L5_k4_latent_s405_coconut 699s (42/188, 0 failed, 2.45 h)
 [14:30:21] OK   L5_k4_latent_s407_coconut 685s (43/188, 0 failed, 2.46 h)
 [14:30:55] OK   L5_k4_latent_s406_coconut 729s (44/188, 0 failed, 2.47 h)
+[14:40:57] OK   L5_k4_latent_s408_coconut 730s (45/188, 0 failed, 2.64 h)
+[14:41:28] OK   L5_k4_latent_s409_coconut 698s (46/188, 0 failed, 2.65 h)
+[14:42:43] OK   L5_k4_latent_s410_coconut 743s (47/188, 0 failed, 2.67 h)
+[14:43:17] OK   L5_k4_latent_s411_coconut 742s (48/188, 0 failed, 2.68 h)
