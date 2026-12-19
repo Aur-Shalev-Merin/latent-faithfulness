@@ -97,6 +97,10 @@ runs are below 0.999 (0.998 and 0.9985).
   non-users, 2 use a thought without it (L4 k\*=4 seed 416, in between in R4 at 0.47; L5 k\*=4 seed 405,
   a bypasser in R4 at 0.00). **Post hoc:** exact one-sided McNemar, fewer users without the curriculum:
   50 against 2 discordant seeds, p = 3 × 10⁻¹³.
+- **Pooled with R7 arm I (post hoc).** R7 arm I trained R4's seeds 400–411 in three more solved settings
+  without the curriculum. Over the 116 seeds of R7 I and R9 N, R4's thought models (with the curriculum)
+  use a thought in 77 and the models trained without it in 9. 70 seeds use one only with the curriculum,
+  2 only without it (exact one-sided McNemar, p = 6 × 10⁻¹⁹).
 - **The users** (all converged at accuracy 1.000):
 
 | run | swap score | node held by thought 1, 2, … | first logged use (step) | R4, same seed |

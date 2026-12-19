@@ -10,7 +10,8 @@ No decision rule depends on anything here. It reads the same per-run records as 
   - an exact one-sided McNemar test of N against R4 on the same seeds (users against non-users), descriptive;
   - use by shape (as many layers as hops, or more), in R9 and in R7 arm I, exploratory;
   - every thought model trained without the curriculum in a setting its no-thought models solve
-    (R7 arm I and R9 arm N), pooled;
+    (R7 arm I and R9 arm N), pooled, and the same 116 seeds in R4 (with the curriculum), with an exact
+    one-sided McNemar test;
   - accuracy, swap score and mean-ablation ranges for N, by status;
   - the 250-step main-phase log of N;
   - compute (wall-clock seconds summed over runs).
@@ -105,6 +106,17 @@ def describe(root, r4dir, r7dir, r5dir):
     # ---- every thought model without the curriculum where its no-thought models solve the setting
     pooled = Counter(status(r) for r in I.values()) + Counter(status(r) for r in N.values())
     out["solved_settings_without_curriculum_pooled_R7_I_and_R9_N"] = dict(pooled)
+
+    # ---- pooled with R7 arm I (the same R4 seeds, three more solved settings), post hoc
+    rows7 = json.load(open(os.path.join(r7dir, "analysis_r7.json")))["runs"]
+    with_c = sum(x["R4"] == "use" for x in rows7) + sum(b == "use" for a, b in pairs)
+    without_c = sum(x["I"] == "use" for x in rows7) + sum(a == "use" for a, b in pairs)
+    only_with = sum(x["R4"] == "use" and x["I"] != "use" for x in rows7) + only_r4
+    only_without = sum(x["I"] == "use" and x["R4"] != "use" for x in rows7) + only_n
+    out["pooled_R7_I_and_R9_N_vs_R4_same_seeds"] = {
+        "seeds": len(rows7) + len(pairs), "use_with_curriculum_R4": with_c, "use_without_curriculum": without_c,
+        "use_only_with": only_with, "use_only_without": only_without,
+        "one_sided_exact_p (fewer users without)": float(binom.cdf(only_without, only_with + only_without, 0.5))}
 
     out["N_by_status"] = by_status(list(N.values()))
     out["N_main_phase_log"] = main_log(list(N.values()))

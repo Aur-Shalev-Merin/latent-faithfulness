@@ -287,6 +287,14 @@
   "bypass": 107,
   "use": 9
  },
+ "pooled_R7_I_and_R9_N_vs_R4_same_seeds": {
+  "seeds": 116,
+  "use_with_curriculum_R4": 77,
+  "use_without_curriculum": 9,
+  "use_only_with": 70,
+  "use_only_without": 2,
+  "one_sided_exact_p (fewer users without)": 5.567124045828889e-19
+ },
  "N_by_status": {
   "use": {
    "n": 9,
