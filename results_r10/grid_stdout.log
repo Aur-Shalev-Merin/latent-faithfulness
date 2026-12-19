@@ -1,2 +1,5 @@
 grid_r10: 188 jobs, 0 done, 188 to run, 4 workers
 [12:18:31] OK   L6_k4_latent_s402_coconut 955s (1/188, 0 failed, 0.27 h)
+[12:19:03] OK   L6_k4_latent_s403_coconut 987s (2/188, 0 failed, 0.27 h)
+[12:20:16] OK   L6_k4_latent_s401_coconut 1060s (3/188, 0 failed, 0.29 h)
+[12:20:19] OK   L6_k4_latent_s400_coconut 1063s (4/188, 0 failed, 0.30 h)
