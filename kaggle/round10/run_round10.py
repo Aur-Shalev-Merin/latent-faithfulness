@@ -59,7 +59,7 @@ def retrain_starts():
         name = f"L{L}_k{k}_baseline_s{s}.json"
         mine = json.load(open(os.path.join(runs, name)))
         orig = json.load(open(os.path.join(SRC, "results_r4", "runs", name)))
-        assert mine["config"] == orig["config"], name
+        assert all(mine["config"].get(key) == v for key, v in orig["config"].items()), name   # R4 had fewer fields
         diffs.append(abs(mine["acc_at_kstar"] - orig["acc_at_kstar"]))
     if diffs:
         print(f"starts: accuracy against R4's records, largest difference {max(diffs):.4f}", flush=True)
