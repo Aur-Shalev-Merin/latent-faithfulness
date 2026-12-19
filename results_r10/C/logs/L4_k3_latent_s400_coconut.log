@@ -1,3 +1,5 @@
   [coconut L=4 k*=3 s400] stage 0 done at step 250 (mastered=True, acc 1.0) (17s)
   [coconut L=4 k*=3 s400] stage 1 done at step 500 (mastered=True, acc 0.975) (39s)
   [coconut L=4 k*=3 s400] stage 2 done at step 750 (mastered=True, acc 0.965) (62s)
+  [coconut L=4 k*=3 s400] stage 3 done at step 1000 (mastered=True, acc 0.998) (89s)
+RESULT L4_k3_latent_s400_coconut: acc=1.000 chance=0.439 converged=True steps=4000 400s ISR_first=0.592 ISR_mean=0.197
