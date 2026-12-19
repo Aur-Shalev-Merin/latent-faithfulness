@@ -186,14 +186,24 @@ def start_counts():
     a9 = json.load(open(os.path.join(R4.ROOT, "results_r9", "analysis_r9.json")))
     out["more_with"] = [x["R4"] == "use" for x in a9["runs"]]
     out["more_without"] = [x["N"] == "use" for x in a9["runs"]]
+    a10 = json.load(open(os.path.join(R4.ROOT, "results_r10", "analysis_r10.json")))
+    for key, col in (("coconut", "C"), ("coconut_warm", "CD"), ("warm_nocur", "ID")):
+        out[key] = [x[col] == "use" for x in a10["runs_36"]]
+    assert sum(x["R4"] == "use" for x in a10["runs_36"]) == sum(out["scratch"])
+    out["more_coconut"] = [x["C9"] == "use" for x in a10["runs_80"]]
+    assert [x["R4"] == "use" for x in a10["runs_80"]] == out["more_with"]
     return out
 
 
 def fig_start():
     c = start_counts()
     LIGHT, MID = "#a9cbf2", "#6fa6e6"
+    COCO, COCO_L = "#d9963c", "#efc98f"
     rows = [("from scratch, without the hop curriculum", c["nocur"], "#c9ced6", False),
+            ("from the solving no-thought model, without a curriculum", c["warm_nocur"], "#c9ced6", False),
             ("from scratch, 1 to $k$ hops mixed, without stages", c["mix"], "#c9ced6", False),
+            ("Coconut's curriculum, from the solving no-thought model", c["coconut_warm"], COCO_L, False),
+            ("Coconut's curriculum, from scratch", c["coconut"], COCO, False),
             ("from a no-thought model that already solves the task", c["warm"], LIGHT, False),
             ("the same, then both routes trained", c["mixed_direct"], LIGHT, True),
             ("from scratch", c["scratch"], MID, False),
@@ -202,32 +212,35 @@ def fig_start():
             ("with the thought route forced, then both routes trained", c["mixed_thought"], BLUE, True),
             ("with the thought route forced, then released", c["forced"], BLUE, False),
             ("from scratch (round 4, 80 runs)", c["more_with"], MID, False),
+            ("Coconut's curriculum, from scratch (round 10, 80 runs)", c["more_coconut"], COCO, False),
             ("from scratch, without the curriculum (round 9, 80 runs)", c["more_without"], "#c9ced6", False),
             ("from scratch (round 5, 30 runs)", c["unsolved"], A.INK2, False),
             ("from scratch, without the curriculum (round 8, 36 runs)", c["unsolved_nocur"], "#8a929c", False)]
-    fig, ax = plt.subplots(figsize=(5.6, 3.85))
-    y = np.array([0, 1, 2, 3, 4, 5, 6, 7, 8, 10.15, 11.15, 13.3, 14.3])
+    fig, ax = plt.subplots(figsize=(5.6, 4.6))
+    y = np.array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13.15, 14.15, 15.15, 17.3, 18.3])
     for yi, (lab, v, col, hatch) in zip(y, rows):
         ax.barh(yi, np.mean(v), 0.62, color=col, edgecolor="white" if hatch else "none",
                 hatch="////" if hatch else None, linewidth=0)
         ax.text(np.mean(v) + 0.015, yi, f"{sum(v)} of {len(v)}", va="center", ha="left", fontsize=7.5, color=A.INK2)
     ax.set_yticks(y)
     ax.set_yticklabels([r[0] for r in rows], fontsize=7)
-    ax.set_ylim(14.8, -1.05)
-    ax.axhline(8.7, color=A.GRID, lw=0.8)
-    ax.axhline(11.85, color=A.GRID, lw=0.8)
+    ax.set_ylim(18.8, -1.05)
+    ax.axhline(11.7, color=A.GRID, lw=0.8)
+    ax.axhline(15.85, color=A.GRID, lw=0.8)
     ax.set_xlim(0, 1.16)
     ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
     ax.set_xlabel("share of thought models whose answer depends on a thought")
     ax.text(-0.01, -0.8, "the same 36 seeds, trained:", ha="right", va="center", fontsize=7, color=A.INK2,
             transform=ax.get_yaxis_transform(), fontweight="bold")
-    ax.text(-0.01, 9.25, "four more settings that do not need them:", ha="right", va="center", fontsize=7, color=A.INK2,
+    ax.text(-0.01, 12.25, "four more settings that do not need them:", ha="right", va="center", fontsize=7, color=A.INK2,
             transform=ax.get_yaxis_transform(), fontweight="bold")
-    ax.text(-0.01, 12.4, "settings that need thoughts:", ha="right", va="center", fontsize=7, color=A.INK2,
+    ax.text(-0.01, 16.4, "settings that need thoughts:", ha="right", va="center", fontsize=7, color=A.INK2,
             transform=ax.get_yaxis_transform(), fontweight="bold")
     from matplotlib.patches import Patch
     ax.legend(handles=[Patch(facecolor="#9aa3ae", edgecolor="white", hatch="////", linewidth=0,
-                             label="both routes trained to work, each on its own,\nbefore release (round 7)")],
+                             label="both routes trained to work, each on its own,\nbefore release (round 7)"),
+                       Patch(facecolor=COCO, linewidth=0,
+                             label="Coconut's curriculum: written steps\nreplaced by thoughts (round 10)")],
               loc="upper right", bbox_to_anchor=(1.0, 1.02), frameon=False, fontsize=6.5, handlelength=1.6)
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
