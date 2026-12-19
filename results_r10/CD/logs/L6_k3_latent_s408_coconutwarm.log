@@ -2,3 +2,4 @@
   [coconut L=6 k*=3 s408] stage 1 done at step 500 (mastered=True, acc 1.0) (62s)
   [coconut L=6 k*=3 s408] stage 2 done at step 750 (mastered=True, acc 1.0) (99s)
   [coconut L=6 k*=3 s408] stage 3 done at step 1000 (mastered=True, acc 0.999) (142s)
+RESULT L6_k3_latent_s408_coconutwarm: acc=1.000 chance=0.439 converged=True steps=4000 644s ISR_first=0.000 ISR_mean=0.000
