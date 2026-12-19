@@ -1,0 +1,126 @@
+checks {
+ "runs": {
+  "C": {
+   "expected": 36,
+   "found": 36
+  },
+  "CD": {
+   "expected": 36,
+   "found": 36
+  },
+  "C9": {
+   "expected": 80,
+   "found": 80
+  },
+  "ID": {
+   "expected": 36,
+   "found": 36
+  }
+ },
+ "identity_patch_bitwise": "188/188",
+ "coconut_flags": true,
+ "ID_single_stage_fixed": true,
+ "stages_in_order": true,
+ "reached_final_stage": "152/152",
+ "warm_start_only_CD_ID": true
+}
+H10a {
+ "n_evaluable": 36,
+ "C_use": 9,
+ "I_use": 0,
+ "share_C": 0.25,
+ "wilson_C": [
+  0.13750477662994837,
+  0.4107045376672835
+ ],
+ "discordant_C_only": 9,
+ "discordant_I_only": 0,
+ "mcnemar_p_C_more_than_I": 0.001953125,
+ "status_counts_C": {
+  "middle": 2,
+  "bypass": 25,
+  "use": 9
+ },
+ "excluded": {
+  "C_not_converged_or_missing": 0,
+  "I_not_converged_or_missing": 0
+ },
+ "verdict": "partial"
+}
+H10b {
+ "n_evaluable": 36,
+ "C_use": 9,
+ "CD_use": 4,
+ "share_C": 0.25,
+ "share_CD": 0.1111111111111111,
+ "wilson_CD": [
+  0.04406640300315648,
+  0.25314808590364857
+ ],
+ "discordant_C_only": 8,
+ "discordant_CD_only": 3,
+ "mcnemar_p_C_more_than_CD": 0.11328125,
+ "status_counts_CD": {
+  "bypass": 32,
+  "use": 4
+ },
+ "excluded_CD_not_converged_or_missing": 0,
+ "verdict": "not evaluable"
+}
+H10c {
+ "n_evaluable": 80,
+ "C9_use": 41,
+ "N_use": 9,
+ "share_C9": 0.5125,
+ "wilson_C9": [
+  0.40493334216542254,
+  0.6189212045961893
+ ],
+ "discordant_C9_only": 34,
+ "discordant_N_only": 2,
+ "mcnemar_p_C9_more_than_N": 9.70612745732069e-09,
+ "by_cell": {
+  "L2k2": {
+   "C9": 18,
+   "N": 3,
+   "n": 20
+  },
+  "L3k3": {
+   "C9": 9,
+   "N": 1,
+   "n": 20
+  },
+  "L4k4": {
+   "C9": 7,
+   "N": 4,
+   "n": 20
+  },
+  "L5k4": {
+   "C9": 7,
+   "N": 1,
+   "n": 20
+  }
+ },
+ "excluded": {
+  "C9_not_converged_or_missing": 0,
+  "N_not_converged_or_missing": 0
+ },
+ "verdict": "creates use"
+}
+S10 {
+ "n": 152,
+ "converged": 152,
+ "share": 1.0,
+ "wilson": [
+  0.9753502126471109,
+  0.9999999999999999
+ ],
+ "by_arm": {
+  "C": "36/36",
+  "CD": "36/36",
+  "C9": "80/80",
+  "ID": "36/36"
+ },
+ "note": "the verdict counts C, CD and C9; by_arm also shows ID",
+ "verdict": "learned"
+}

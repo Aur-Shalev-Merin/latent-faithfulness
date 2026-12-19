@@ -1,3 +1,4 @@
   [coconut L=2 k*=2 s412] stage 0 done at step 250 (mastered=True, acc 1.0) (7s)
   [coconut L=2 k*=2 s412] stage 1 done at step 500 (mastered=True, acc 1.0) (16s)
   [coconut L=2 k*=2 s412] stage 2 done at step 750 (mastered=True, acc 1.0) (26s)
+RESULT L2_k2_latent_s412_coconut: acc=1.000 chance=0.368 converged=True steps=3750 154s ISR_first=1.000 ISR_mean=0.500
