@@ -139,3 +139,8 @@ grid_r10: 188 jobs, 108 done, 80 to run, 4 workers
 [18:14:43] OK   L4_k3_latent_s400_nocurwarm 397s (29/80, 0 failed, 0.98 h)
 [18:15:00] OK   L4_k3_latent_s401_nocurwarm 375s (30/80, 0 failed, 0.99 h)
 [18:15:19] OK   L4_k3_latent_s402_nocurwarm 376s (31/80, 0 failed, 0.99 h)
+[18:16:10] OK   L4_k3_latent_s403_nocurwarm 389s (32/80, 0 failed, 1.01 h)
+[18:21:26] OK   L4_k3_latent_s404_nocurwarm 403s (33/80, 0 failed, 1.09 h)
+[18:21:29] OK   L4_k3_latent_s405_nocurwarm 389s (34/80, 0 failed, 1.09 h)
+[18:21:43] OK   L4_k3_latent_s406_nocurwarm 383s (35/80, 0 failed, 1.10 h)
+[18:22:22] OK   L4_k3_latent_s407_nocurwarm 372s (36/80, 0 failed, 1.11 h)
