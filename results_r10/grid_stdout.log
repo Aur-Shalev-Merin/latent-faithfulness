@@ -103,3 +103,8 @@ grid_r10: 188 jobs, 0 done, 188 to run, 4 workers
 [17:03:11] OK   L6_k3_latent_s401_nocurwarm 454s (102/188, 0 failed, 5.01 h)
 [17:04:05] OK   L6_k3_latent_s402_nocurwarm 458s (103/188, 0 failed, 5.02 h)
 [17:05:02] OK   L6_k3_latent_s403_nocurwarm 447s (104/188, 0 failed, 5.04 h)
+[17:08:24] OK   L6_k3_latent_s404_nocurwarm 443s (105/188, 0 failed, 5.10 h)
+[17:09:34] OK   L6_k3_latent_s405_nocurwarm 383s (106/188, 0 failed, 5.12 h)
+[17:11:26] OK   L6_k3_latent_s406_nocurwarm 441s (107/188, 0 failed, 5.15 h)
+[17:11:53] OK   L6_k3_latent_s407_nocurwarm 412s (108/188, 0 failed, 5.15 h)
+grid_r10: 188 jobs, 108 done, 80 to run, 4 workers

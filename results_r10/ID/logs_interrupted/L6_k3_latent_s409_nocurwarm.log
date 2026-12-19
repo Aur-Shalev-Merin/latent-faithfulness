@@ -1,0 +1,1 @@
+  [latent L=6 k*=3 s409] stage 3 done at step 250 (mastered=True): {1: 0.352, 2: 0.322, 3: 0.998} (37s)
