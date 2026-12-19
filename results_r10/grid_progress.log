@@ -60,3 +60,6 @@
 [15:17:49] OK   L6_k3_latent_s403_coconut 677s (60/188, 0 failed, 3.25 h)
 [15:26:15] OK   L6_k3_latent_s404_coconut 696s (61/188, 0 failed, 3.39 h)
 [15:28:06] OK   L6_k3_latent_s405_coconut 690s (62/188, 0 failed, 3.42 h)
+[15:28:10] OK   L6_k3_latent_s406_coconut 647s (63/188, 0 failed, 3.43 h)
+[15:29:17] OK   L6_k3_latent_s407_coconut 688s (64/188, 0 failed, 3.44 h)
+[15:36:49] OK   L6_k3_latent_s408_coconut 634s (65/188, 0 failed, 3.57 h)
