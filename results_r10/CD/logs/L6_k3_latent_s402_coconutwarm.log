@@ -1,0 +1,4 @@
+  [coconut L=6 k*=3 s402] stage 0 done at step 250 (mastered=True, acc 1.0) (30s)
+  [coconut L=6 k*=3 s402] stage 1 done at step 500 (mastered=True, acc 1.0) (64s)
+  [coconut L=6 k*=3 s402] stage 2 done at step 750 (mastered=True, acc 1.0) (109s)
+  [coconut L=6 k*=3 s402] stage 3 done at step 1000 (mastered=True, acc 1.0) (149s)
