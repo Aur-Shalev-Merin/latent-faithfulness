@@ -1,0 +1,1 @@
+  [latent L=6 k*=4 s411] stage 4 done at step 250 (mastered=True): {1: 0.786, 2: 0.974, 3: 0.501, 4: 0.997} (63s)
