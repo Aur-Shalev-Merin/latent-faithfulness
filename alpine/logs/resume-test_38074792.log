@@ -1,0 +1,91 @@
+=== job=38074792 restart=0 node=c3gpu-c2-u13 commit=223d781 2026-12-20T14:41:18-07:00
+NVIDIA A100-PCIE-40GB, 620.70.06
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+gpu=NVIDIA A100-PCIE-40GB MIG 3g.20gb mem=19.6GiB torch=2.5.1+cu121 transformers=4.57.6 job=38074792 args={"data": "alpine/data/prosqa_train.json", "out": "alpine/logs/resume_test.json", "seed": 991, "steps": 40, "batch_size": 128, "micro_batch": 8, "precision": "bf16", "mode": "coconut", "init": "pretrained", "stage": "6", "warmup": 2, "ckpt": "alpine/ckpt/resume_test.pt", "ckpt_every": 10, "swap_pairs": 0, "swap_chunk": 100, "n_latent_eval": 6}
+step    0 stage 6 loss 7.0100 sec 4.059 seq_len 594
+step    1 stage 6 loss 3.8894 sec 3.754 seq_len 594
+step    2 stage 6 loss 2.2384 sec 3.727 seq_len 490
+step    3 stage 6 loss 1.4997 sec 3.825 seq_len 566
+step    4 stage 6 loss 1.1105 sec 3.720 seq_len 507
+step    5 stage 6 loss 0.8442 sec 3.744 seq_len 514
+step    6 stage 6 loss 0.5837 sec 3.758 seq_len 559
+step    7 stage 6 loss 0.4529 sec 3.815 seq_len 537
+step    8 stage 6 loss 0.3934 sec 3.759 seq_len 564
+step    9 stage 6 loss 0.2725 sec 3.796 seq_len 522
+checkpoint saved at step 10
+step   10 stage 6 loss 0.2567 sec 3.775 seq_len 497
+step   11 stage 6 loss 0.1563 sec 3.728 seq_len 588
+step   12 stage 6 loss 0.1721 sec 3.775 seq_len 549
+step   13 stage 6 loss 0.1739 sec 3.768 seq_len 534
+step   14 stage 6 loss 0.1534 sec 3.760 seq_len 553
+step   15 stage 6 loss 0.1594 sec 3.758 seq_len 525
+step   16 stage 6 loss 0.1542 sec 3.784 seq_len 531
+step   17 stage 6 loss 0.1617 sec 3.791 seq_len 555
+step   18 stage 6 loss 0.1629 sec 3.819 seq_len 578
+step   19 stage 6 loss 0.1473 sec 3.707 seq_len 512
+checkpoint saved at step 20
+step   20 stage 6 loss 0.1432 sec 3.852 seq_len 579
+step   21 stage 6 loss 0.1095 sec 3.775 seq_len 497
+step   22 stage 6 loss 0.1442 sec 3.756 seq_len 535
+step   23 stage 6 loss 0.1326 sec 3.772 seq_len 537
+step   24 stage 6 loss 0.1243 sec 3.719 seq_len 511
+step   25 stage 6 loss 0.1144 sec 3.791 seq_len 570
+step   26 stage 6 loss 0.1186 sec 3.791 seq_len 547
+step   27 stage 6 loss 0.1068 sec 3.707 seq_len 500
+step   28 stage 6 loss 0.1097 sec 3.726 seq_len 493
+step   29 stage 6 loss 0.1148 sec 3.724 seq_len 553
+checkpoint saved at step 30
+step   30 stage 6 loss 0.1305 sec 3.845 seq_len 537
+=== USR1 received 2026-12-20T14:44:06-07:00
+step   31 stage 6 loss 0.1145 sec 3.824 seq_len 547
+checkpoint saved at step 32
+SIGUSR1: stopping after step 32
+{
+ "gpu": "NVIDIA A100-PCIE-40GB MIG 3g.20gb",
+ "gpu_mem_gib": 19.625,
+ "job": "38074792",
+ "torch": "2.5.1+cu121",
+ "transformers": "4.57.6",
+ "args": {
+  "data": "alpine/data/prosqa_train.json",
+  "out": "alpine/logs/resume_test.json",
+  "seed": 991,
+  "steps": 40,
+  "batch_size": 128,
+  "micro_batch": 8,
+  "precision": "bf16",
+  "mode": "coconut",
+  "init": "pretrained",
+  "stage": "6",
+  "warmup": 2,
+  "ckpt": "alpine/ckpt/resume_test.pt",
+  "ckpt_every": 10,
+  "swap_pairs": 0,
+  "swap_chunk": 100,
+  "n_latent_eval": 6
+ },
+ "resumed_from_step": null,
+ "stopped_by_signal": true,
+ "last_step": 32,
+ "events": [],
+ "steps_per_epoch": 139,
+ "sec_per_step_mean": 3.7696215914019073,
+ "sec_per_step_median": 3.770027211983688,
+ "sec_per_step_max": 3.85241800599033,
+ "peak_allocated_gib": 7.322547435760498,
+ "peak_reserved_gib": 8.958984375
+}
+=== stopped for the time limit, requeueing 2026-12-20T14:44:21-07:00
+slurmstepd: error: *** JOB 38074792 ON c3gpu-c2-u13 CANCELLED AT 2026-12-20T14:44:21 DUE TO JOB REQUEUE ***
+=== job=38074792 restart=1 node=c3gpu-c2-u13 commit=223d781 2026-12-20T14:47:19-07:00
+NVIDIA A100-PCIE-40GB, 620.70.06
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+Traceback (most recent call last):
+  File "/home/aush8009/latent-faithfulness/alpine/coconut_timing.py", line 292, in <module>
+    main()
+  File "/home/aush8009/latent-faithfulness/alpine/coconut_timing.py", line 212, in main
+    torch.set_rng_state(ck["rng"]["torch"])
+  File "/projects/aush8009/envs/coconut/lib/python3.10/site-packages/torch/random.py", line 19, in set_rng_state
+    default_generator.set_state(new_state)
+TypeError: RNG state must be a torch.ByteTensor
+=== run failed rc=1

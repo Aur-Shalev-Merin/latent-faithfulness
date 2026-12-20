@@ -209,8 +209,8 @@ def main():
         opt.load_state_dict(ck["opt"])
         start_step, prev_stage, resumed_from = ck["step"], ck["stage"], ck["step"]
         random.setstate(ck["rng"]["py"])
-        torch.set_rng_state(ck["rng"]["torch"])
-        torch.cuda.set_rng_state_all(ck["rng"]["cuda"])
+        torch.set_rng_state(ck["rng"]["torch"].cpu())  # map_location moved these to the GPU
+        torch.cuda.set_rng_state_all([s.cpu() for s in ck["rng"]["cuda"]])
         print(f"resumed from checkpoint at step {start_step}", flush=True)
 
     gpu = torch.cuda.get_device_properties(0)
