@@ -1,0 +1,76 @@
+job=38068973 node=c3gpu-c2-u13 commit=4311501
+NVIDIA A100-PCIE-40GB, 620.70.06
+NVIDIA A100-PCIE-40GB, 620.70.06
+NVIDIA A100-PCIE-40GB, 620.70.06
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+gpu=NVIDIA A100-PCIE-40GB MIG 3g.20gb mem=19.6GiB torch=2.5.1+cu121 transformers=4.57.6 train_rows=17886
+step   0 loss 6.9858 sec 2.643 question_len 526
+step   1 loss 4.3715 sec 2.038 question_len 523
+step   2 loss 2.5211 sec 2.153 question_len 541
+step   3 loss 1.6395 sec 1.990 question_len 482
+step   4 loss 1.1132 sec 2.025 question_len 486
+step   5 loss 0.8820 sec 1.875 question_len 427
+step   6 loss 0.6006 sec 2.061 question_len 509
+step   7 loss 0.5541 sec 2.137 question_len 496
+step   8 loss 0.4277 sec 2.022 question_len 471
+step   9 loss 0.3224 sec 2.130 question_len 509
+step  10 loss 0.3889 sec 2.147 question_len 532
+step  11 loss 0.1994 sec 1.839 question_len 427
+step  12 loss 0.2236 sec 1.989 question_len 517
+step  13 loss 0.1646 sec 1.966 question_len 473
+step  14 loss 0.2025 sec 2.196 question_len 564
+step  15 loss 0.2399 sec 2.067 question_len 519
+step  16 loss 0.1598 sec 2.034 question_len 465
+step  17 loss 0.1502 sec 2.066 question_len 517
+step  18 loss 0.1021 sec 1.963 question_len 456
+step  19 loss 0.1070 sec 2.122 question_len 517
+step  20 loss 0.1802 sec 2.090 question_len 491
+step  21 loss 0.1264 sec 2.004 question_len 485
+step  22 loss 0.1714 sec 1.944 question_len 455
+step  23 loss 0.1397 sec 2.074 question_len 486
+step  24 loss 0.1562 sec 2.004 question_len 456
+step  25 loss 0.1428 sec 1.999 question_len 486
+step  26 loss 0.1277 sec 1.958 question_len 494
+step  27 loss 0.1264 sec 1.988 question_len 485
+step  28 loss 0.1295 sec 2.017 question_len 489
+step  29 loss 0.1187 sec 2.088 question_len 525
+step  30 loss 0.1089 sec 2.042 question_len 486
+step  31 loss 0.1714 sec 1.943 question_len 488
+step  32 loss 0.1368 sec 1.992 question_len 484
+step  33 loss 0.1363 sec 2.055 question_len 465
+step  34 loss 0.1540 sec 2.166 question_len 520
+step  35 loss 0.1834 sec 2.063 question_len 484
+step  36 loss 0.0978 sec 1.893 question_len 435
+step  37 loss 0.1209 sec 2.118 question_len 532
+step  38 loss 0.1308 sec 2.083 question_len 483
+step  39 loss 0.1158 sec 1.997 question_len 458
+step  40 loss 0.1152 sec 2.042 question_len 519
+step  41 loss 0.1085 sec 2.038 question_len 483
+step  42 loss 0.0778 sec 2.018 question_len 468
+step  43 loss 0.1317 sec 2.011 question_len 501
+step  44 loss 0.1166 sec 1.930 question_len 458
+step  45 loss 0.1208 sec 1.952 question_len 447
+step  46 loss 0.1203 sec 2.040 question_len 490
+step  47 loss 0.1296 sec 2.053 question_len 480
+step  48 loss 0.0905 sec 1.869 question_len 473
+step  49 loss 0.1209 sec 1.954 question_len 487
+{
+ "gpu": "NVIDIA A100-PCIE-40GB MIG 3g.20gb",
+ "gpu_mem_gib": 19.625,
+ "torch": "2.5.1+cu121",
+ "transformers": "4.57.6",
+ "seed": 990,
+ "steps": 50,
+ "batch_size": 32,
+ "micro_batch": 8,
+ "n_latent": 6,
+ "precision": "fp32",
+ "train_rows": 17886,
+ "sec_per_step_mean": 2.023132505490341,
+ "sec_per_step_median": 2.022425759001635,
+ "sec_per_step_max": 2.195719661016483,
+ "peak_allocated_gib": 9.875699043273926,
+ "peak_reserved_gib": 15.708984375,
+ "loss_first": 6.985832333564758,
+ "loss_last": 0.12089943513274193
+}
