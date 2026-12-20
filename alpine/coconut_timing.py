@@ -190,7 +190,7 @@ def main():
     else:
         model = GPT2LMHeadModel(GPT2Config.from_pretrained("openai-community/gpt2"))
     tok.add_tokens(["<|start-latent|>", "<|end-latent|>"])
-    model.resize_token_embeddings(len(tok), mean_resizing=False)
+    model.resize_token_embeddings(len(tok))  # default mean resizing, as in the smoke test (False broke the model)
     ids = dict(zip(["start", "end"], tok.convert_tokens_to_ids(["<|start-latent|>", "<|end-latent|>"])))
     model.to(device).train()
     new_opt = lambda: torch.optim.AdamW(model.parameters(), lr=1e-4, weight_decay=0.01)

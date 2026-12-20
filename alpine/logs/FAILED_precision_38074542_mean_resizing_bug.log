@@ -1,0 +1,22 @@
+=== job=38074542 restart=0 node=c3gpu-c2-u13 commit=edc1530 2026-12-20T14:27:26-07:00
+NVIDIA A100-PCIE-40GB, 620.70.06
+gpu=NVIDIA A100-PCIE-40GB MIG 3g.20gb mem=19.6GiB torch=2.5.1+cu121 transformers=4.57.6 job=38074542 args={"data": "alpine/data/prosqa_train.json", "out": "alpine/logs/precision_fp32.json", "seed": 990, "steps": 50, "batch_size": 128, "micro_batch": 8, "precision": "fp32", "mode": "coconut", "init": "pretrained", "stage": "6", "warmup": 5, "ckpt": "", "ckpt_every": 0, "swap_pairs": 500, "swap_chunk": 100, "n_latent_eval": 6}
+step    0 stage 6 loss 64.5547 sec 8.060 seq_len 559
+step    1 stage 6 loss 63.8966 sec 8.102 seq_len 522
+step    2 stage 6 loss 47.6144 sec 7.804 seq_len 494
+step    3 stage 6 loss 31.2491 sec 7.980 seq_len 524
+step    4 stage 6 loss 16.4595 sec 8.173 seq_len 578
+step    5 stage 6 loss 13.2223 sec 7.751 seq_len 499
+step    6 stage 6 loss 11.9994 sec 7.905 seq_len 531
+step    7 stage 6 loss 14.4150 sec 7.819 seq_len 514
+step    8 stage 6 loss 16.1237 sec 8.007 seq_len 494
+step    9 stage 6 loss 18.1637 sec 8.023 seq_len 571
+step   10 stage 6 loss 18.1762 sec 7.908 seq_len 509
+step   11 stage 6 loss 21.1675 sec 8.143 seq_len 587
+step   12 stage 6 loss 19.2636 sec 7.843 seq_len 534
+step   13 stage 6 loss 18.0752 sec 7.889 seq_len 525
+step   14 stage 6 loss 16.9677 sec 7.999 seq_len 539
+step   15 stage 6 loss 14.7605 sec 7.842 seq_len 500
+step   16 stage 6 loss 13.9856 sec 8.133 seq_len 589
+step   17 stage 6 loss 10.5504 sec 8.060 seq_len 504
+slurmstepd: error: *** JOB 38074542 ON c3gpu-c2-u13 CANCELLED AT 2026-12-20T14:30:07 ***
