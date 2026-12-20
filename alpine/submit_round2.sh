@@ -1,7 +1,7 @@
 #!/bin/bash
 # Round-2 off-grid timing jobs (seeds 990 and 991). Run from the repository root on a node with Slurm.
-set -euo pipefail
-source /etc/profile; module load slurm/alpine
+set -eo pipefail
+source /etc/profile; module load slurm/alpine; set -u
 S="sbatch --parsable -M alpine --export=NONE"
 MIG="-p aa100 --qos=gpu-testing --gres=gpu:a100_3g.20gb:1"
 FULL="-p aa100 --qos=gpu-normal --gres=gpu:a100-40gb:1"

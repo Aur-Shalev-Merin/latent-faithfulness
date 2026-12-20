@@ -20,3 +20,4 @@ step   15 stage 6 loss 14.7605 sec 7.842 seq_len 500
 step   16 stage 6 loss 13.9856 sec 8.133 seq_len 589
 step   17 stage 6 loss 10.5504 sec 8.060 seq_len 504
 slurmstepd: error: *** JOB 38074542 ON c3gpu-c2-u13 CANCELLED AT 2026-12-20T14:30:07 ***
+step   18 stage 6 loss 11.7114 sec 8.249 seq_len 583
