@@ -1,0 +1,50 @@
+=== job=38075908 restart=0 node=c3gpu-c2-u13 commit=79ea645 2026-12-20T14:47:52-07:00
+NVIDIA A100-PCIE-40GB, 620.70.06
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+resumed from checkpoint at step 32
+gpu=NVIDIA A100-PCIE-40GB MIG 3g.20gb mem=19.6GiB torch=2.5.1+cu121 transformers=4.57.6 job=38075908 args={"data": "alpine/data/prosqa_train.json", "out": "alpine/logs/resume_test.json", "seed": 991, "steps": 40, "batch_size": 128, "micro_batch": 8, "precision": "bf16", "mode": "coconut", "init": "pretrained", "stage": "6", "warmup": 2, "ckpt": "alpine/ckpt/resume_test.pt", "ckpt_every": 10, "swap_pairs": 0, "swap_chunk": 100, "n_latent_eval": 6}
+step   32 stage 6 loss 0.0925 sec 3.978 seq_len 549
+step   33 stage 6 loss 0.1110 sec 3.794 seq_len 534
+step   34 stage 6 loss 0.1220 sec 3.776 seq_len 534
+step   35 stage 6 loss 0.1044 sec 3.742 seq_len 527
+step   36 stage 6 loss 0.1191 sec 3.783 seq_len 519
+step   37 stage 6 loss 0.1157 sec 3.803 seq_len 528
+step   38 stage 6 loss 0.1179 sec 3.736 seq_len 516
+step   39 stage 6 loss 0.1129 sec 3.798 seq_len 549
+checkpoint saved at step 40
+{
+ "gpu": "NVIDIA A100-PCIE-40GB MIG 3g.20gb",
+ "gpu_mem_gib": 19.625,
+ "job": "38075908",
+ "torch": "2.5.1+cu121",
+ "transformers": "4.57.6",
+ "args": {
+  "data": "alpine/data/prosqa_train.json",
+  "out": "alpine/logs/resume_test.json",
+  "seed": 991,
+  "steps": 40,
+  "batch_size": 128,
+  "micro_batch": 8,
+  "precision": "bf16",
+  "mode": "coconut",
+  "init": "pretrained",
+  "stage": "6",
+  "warmup": 2,
+  "ckpt": "alpine/ckpt/resume_test.pt",
+  "ckpt_every": 10,
+  "swap_pairs": 0,
+  "swap_chunk": 100,
+  "n_latent_eval": 6
+ },
+ "resumed_from_step": 32,
+ "stopped_by_signal": false,
+ "last_step": 40,
+ "events": [],
+ "steps_per_epoch": 139,
+ "sec_per_step_mean": 3.773046249523759,
+ "sec_per_step_median": 3.779354691534536,
+ "sec_per_step_max": 3.8034983400139026,
+ "peak_allocated_gib": 7.4037556648254395,
+ "peak_reserved_gib": 11.509765625
+}
+=== done 2026-12-20T14:48:46-07:00
