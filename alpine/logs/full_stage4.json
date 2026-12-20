@@ -1,0 +1,179 @@
+{
+ "summary": {
+  "gpu": "NVIDIA A100-PCIE-40GB",
+  "gpu_mem_gib": 39.51995849609375,
+  "job": "38074791",
+  "torch": "2.5.1+cu121",
+  "transformers": "4.57.6",
+  "args": {
+   "data": "alpine/data/prosqa_train.json",
+   "out": "alpine/logs/full_stage4.json",
+   "seed": 990,
+   "steps": 20,
+   "batch_size": 128,
+   "micro_batch": 32,
+   "precision": "bf16",
+   "mode": "coconut",
+   "init": "pretrained",
+   "stage": "4",
+   "warmup": 5,
+   "ckpt": "",
+   "ckpt_every": 0,
+   "swap_pairs": 0,
+   "swap_chunk": 100,
+   "n_latent_eval": 6
+  },
+  "resumed_from_step": null,
+  "stopped_by_signal": false,
+  "last_step": 20,
+  "events": [],
+  "steps_per_epoch": 139,
+  "sec_per_step_mean": 1.2503183196065948,
+  "sec_per_step_median": 1.230171823001001,
+  "sec_per_step_max": 1.4859834820381366,
+  "peak_allocated_gib": 21.24387216567993,
+  "peak_reserved_gib": 38.900390625
+ },
+ "steps": [
+  {
+   "step": 0,
+   "stage": 4,
+   "loss": 6.496050238609314,
+   "sec": 1.4819505229825154,
+   "seq_len": 568
+  },
+  {
+   "step": 1,
+   "stage": 4,
+   "loss": 3.9798410534858704,
+   "sec": 1.2346781929954886,
+   "seq_len": 531
+  },
+  {
+   "step": 2,
+   "stage": 4,
+   "loss": 2.3776265382766724,
+   "sec": 1.2108640630031005,
+   "seq_len": 515
+  },
+  {
+   "step": 3,
+   "stage": 4,
+   "loss": 1.7867769598960876,
+   "sec": 1.2454771809861995,
+   "seq_len": 543
+  },
+  {
+   "step": 4,
+   "stage": 4,
+   "loss": 1.3707956969738007,
+   "sec": 1.2999856260139495,
+   "seq_len": 586
+  },
+  {
+   "step": 5,
+   "stage": 4,
+   "loss": 1.1531497240066528,
+   "sec": 1.1916061880183406,
+   "seq_len": 519
+  },
+  {
+   "step": 6,
+   "stage": 4,
+   "loss": 1.1131100356578827,
+   "sec": 1.2411209939746186,
+   "seq_len": 550
+  },
+  {
+   "step": 7,
+   "stage": 4,
+   "loss": 0.9529213756322861,
+   "sec": 1.212369619985111,
+   "seq_len": 525
+  },
+  {
+   "step": 8,
+   "stage": 4,
+   "loss": 0.7512516975402832,
+   "sec": 1.2127779590082355,
+   "seq_len": 516
+  },
+  {
+   "step": 9,
+   "stage": 4,
+   "loss": 0.7272682338953018,
+   "sec": 1.2742718360386789,
+   "seq_len": 591
+  },
+  {
+   "step": 10,
+   "stage": 4,
+   "loss": 0.5770365446805954,
+   "sec": 1.2235493239713833,
+   "seq_len": 518
+  },
+  {
+   "step": 11,
+   "stage": 4,
+   "loss": 0.5345538258552551,
+   "sec": 1.4859834820381366,
+   "seq_len": 608
+  },
+  {
+   "step": 12,
+   "stage": 4,
+   "loss": 0.4561328664422035,
+   "sec": 1.2346577060525306,
+   "seq_len": 553
+  },
+  {
+   "step": 13,
+   "stage": 4,
+   "loss": 0.3708015978336334,
+   "sec": 1.2202205330249853,
+   "seq_len": 534
+  },
+  {
+   "step": 14,
+   "stage": 4,
+   "loss": 0.374583899974823,
+   "sec": 1.240255523007363,
+   "seq_len": 546
+  },
+  {
+   "step": 15,
+   "stage": 4,
+   "loss": 0.38214854896068573,
+   "sec": 1.195284808985889,
+   "seq_len": 522
+  },
+  {
+   "step": 16,
+   "stage": 4,
+   "loss": 0.5251423269510269,
+   "sec": 1.2587974590132944,
+   "seq_len": 609
+  },
+  {
+   "step": 17,
+   "stage": 4,
+   "loss": 0.37231455743312836,
+   "sec": 1.226391549978871,
+   "seq_len": 521
+  },
+  {
+   "step": 18,
+   "stage": 4,
+   "loss": 0.35726602375507355,
+   "sec": 1.3073159880004823,
+   "seq_len": 603
+  },
+  {
+   "step": 19,
+   "stage": 4,
+   "loss": 0.33911021798849106,
+   "sec": 1.230171823001001,
+   "seq_len": 542
+  }
+ ]
+}

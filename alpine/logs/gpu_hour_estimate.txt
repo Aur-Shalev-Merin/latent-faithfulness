@@ -1,0 +1,13 @@
+steps per epoch at batch 128: 139
+stage epochs  sec/step  peak GiB   hours
+    0      5     1.012     19.46    0.20
+    1      5     1.090     20.81    0.21
+    2      5     1.130     21.00    0.22
+    3      5     1.173     21.11    0.23
+    4      5     1.230     21.24    0.24
+    5      5     1.287     21.39    0.25
+    6     20     1.354     22.42    1.05
+training total: 2.38 GPU-hours (upper bound if every epoch cost stage 6: 2.61)
+swap pass, 500 pairs, bf16 full A100: 4.3 s
+nothought: sec/step median 0.857, peak 18.09 GiB, loss 3.548 -> 0.097
+random_init: sec/step median 1.356, peak 22.42 GiB, loss 10.847 -> 1.423

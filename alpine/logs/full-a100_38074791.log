@@ -1,0 +1,608 @@
+=== job=38074791 restart=0 node=c3gpu-c2-u11 commit=779a45f 2026-12-20T15:25:26-07:00
+NVIDIA A100-PCIE-40GB, 620.70.06
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+gpu=NVIDIA A100-PCIE-40GB mem=39.5GiB torch=2.5.1+cu121 transformers=4.57.6 job=38074791 args={"data": "alpine/data/prosqa_train.json", "out": "alpine/logs/full_stage6.json", "seed": 990, "steps": 50, "batch_size": 128, "micro_batch": 32, "precision": "bf16", "mode": "coconut", "init": "pretrained", "stage": "6", "warmup": 5, "ckpt": "", "ckpt_every": 0, "swap_pairs": 500, "swap_chunk": 100, "n_latent_eval": 6}
+step    0 stage 6 loss 6.9821 sec 8.286 seq_len 560
+step    1 stage 6 loss 3.9762 sec 1.359 seq_len 522
+step    2 stage 6 loss 2.3846 sec 1.335 seq_len 495
+step    3 stage 6 loss 1.5788 sec 1.363 seq_len 525
+step    4 stage 6 loss 1.0407 sec 1.428 seq_len 578
+step    5 stage 6 loss 0.7872 sec 1.315 seq_len 500
+step    6 stage 6 loss 0.6226 sec 1.368 seq_len 531
+step    7 stage 6 loss 0.4687 sec 1.335 seq_len 516
+step    8 stage 6 loss 0.3757 sec 1.332 seq_len 495
+step    9 stage 6 loss 0.2684 sec 1.396 seq_len 571
+step   10 stage 6 loss 0.1740 sec 1.351 seq_len 510
+step   11 stage 6 loss 0.1616 sec 1.805 seq_len 587
+step   12 stage 6 loss 0.1888 sec 1.353 seq_len 535
+step   13 stage 6 loss 0.1683 sec 1.345 seq_len 525
+step   14 stage 6 loss 0.2109 sec 1.371 seq_len 539
+step   15 stage 6 loss 0.1858 sec 1.313 seq_len 500
+step   16 stage 6 loss 0.1393 sec 1.379 seq_len 589
+step   17 stage 6 loss 0.1345 sec 1.350 seq_len 505
+step   18 stage 6 loss 0.1356 sec 1.437 seq_len 585
+step   19 stage 6 loss 0.1597 sec 1.353 seq_len 519
+step   20 stage 6 loss 0.1362 sec 1.353 seq_len 524
+step   21 stage 6 loss 0.1446 sec 1.361 seq_len 512
+step   22 stage 6 loss 0.1379 sec 1.349 seq_len 513
+step   23 stage 6 loss 0.1299 sec 1.325 seq_len 516
+step   24 stage 6 loss 0.1458 sec 1.315 seq_len 509
+step   25 stage 6 loss 0.1185 sec 1.290 seq_len 480
+step   26 stage 6 loss 0.1140 sec 1.354 seq_len 522
+step   27 stage 6 loss 0.1114 sec 1.346 seq_len 506
+step   28 stage 6 loss 0.1168 sec 1.350 seq_len 527
+step   29 stage 6 loss 0.1105 sec 1.440 seq_len 549
+step   30 stage 6 loss 0.1246 sec 1.341 seq_len 494
+step   31 stage 6 loss 0.1051 sec 1.438 seq_len 568
+step   32 stage 6 loss 0.1006 sec 1.387 seq_len 555
+step   33 stage 6 loss 0.1319 sec 1.619 seq_len 612
+step   34 stage 6 loss 0.1069 sec 1.360 seq_len 518
+step   35 stage 6 loss 0.1232 sec 1.333 seq_len 516
+step   36 stage 6 loss 0.1222 sec 1.370 seq_len 538
+step   37 stage 6 loss 0.1016 sec 1.400 seq_len 566
+step   38 stage 6 loss 0.1163 sec 1.376 seq_len 547
+step   39 stage 6 loss 0.1115 sec 1.345 seq_len 535
+step   40 stage 6 loss 0.1021 sec 1.394 seq_len 548
+step   41 stage 6 loss 0.0863 sec 1.353 seq_len 507
+step   42 stage 6 loss 0.1054 sec 1.387 seq_len 539
+step   43 stage 6 loss 0.1065 sec 1.374 seq_len 533
+step   44 stage 6 loss 0.1088 sec 1.322 seq_len 505
+step   45 stage 6 loss 0.0923 sec 1.350 seq_len 541
+step   46 stage 6 loss 0.0993 sec 1.355 seq_len 518
+step   47 stage 6 loss 0.0861 sec 1.420 seq_len 539
+step   48 stage 6 loss 0.0914 sec 1.395 seq_len 557
+step   49 stage 6 loss 0.1051 sec 1.389 seq_len 535
+{
+ "gpu": "NVIDIA A100-PCIE-40GB",
+ "gpu_mem_gib": 39.51995849609375,
+ "job": "38074791",
+ "torch": "2.5.1+cu121",
+ "transformers": "4.57.6",
+ "args": {
+  "data": "alpine/data/prosqa_train.json",
+  "out": "alpine/logs/full_stage6.json",
+  "seed": 990,
+  "steps": 50,
+  "batch_size": 128,
+  "micro_batch": 32,
+  "precision": "bf16",
+  "mode": "coconut",
+  "init": "pretrained",
+  "stage": "6",
+  "warmup": 5,
+  "ckpt": "",
+  "ckpt_every": 0,
+  "swap_pairs": 500,
+  "swap_chunk": 100,
+  "n_latent_eval": 6
+ },
+ "resumed_from_step": null,
+ "stopped_by_signal": false,
+ "last_step": 50,
+ "events": [],
+ "steps_per_epoch": 139,
+ "sec_per_step_mean": 1.3775411053612414,
+ "sec_per_step_median": 1.3539445549831726,
+ "sec_per_step_max": 1.8048178179888055,
+ "peak_allocated_gib": 22.41593360900879,
+ "peak_reserved_gib": 38.9296875,
+ "swap_timing_sec": 4.26076670299517,
+ "swap_timing_note": "500 pairs, thought j=1, chunks of 100, 16 greedy tokens; outputs discarded"
+}
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+gpu=NVIDIA A100-PCIE-40GB mem=39.5GiB torch=2.5.1+cu121 transformers=4.57.6 job=38074791 args={"data": "alpine/data/prosqa_train.json", "out": "alpine/logs/full_stage0.json", "seed": 990, "steps": 20, "batch_size": 128, "micro_batch": 32, "precision": "bf16", "mode": "coconut", "init": "pretrained", "stage": "0", "warmup": 5, "ckpt": "", "ckpt_every": 0, "swap_pairs": 0, "swap_chunk": 100, "n_latent_eval": 6}
+step    0 stage 0 loss 1.8524 sec 1.198 seq_len 606
+step    1 stage 0 loss 1.1513 sec 0.999 seq_len 569
+step    2 stage 0 loss 0.9438 sec 0.991 seq_len 553
+step    3 stage 0 loss 0.8676 sec 1.023 seq_len 582
+step    4 stage 0 loss 0.7756 sec 1.066 seq_len 626
+step    5 stage 0 loss 0.6650 sec 0.976 seq_len 557
+step    6 stage 0 loss 0.5480 sec 1.018 seq_len 587
+step    7 stage 0 loss 0.4639 sec 0.996 seq_len 563
+step    8 stage 0 loss 0.4847 sec 0.999 seq_len 556
+step    9 stage 0 loss 0.4240 sec 1.050 seq_len 631
+step   10 stage 0 loss 0.3874 sec 1.002 seq_len 559
+step   11 stage 0 loss 0.3800 sec 1.060 seq_len 650
+step   12 stage 0 loss 0.3602 sec 1.017 seq_len 593
+step   13 stage 0 loss 0.3237 sec 0.987 seq_len 573
+step   14 stage 0 loss 0.3042 sec 1.012 seq_len 588
+step   15 stage 0 loss 0.3073 sec 0.980 seq_len 559
+step   16 stage 0 loss 0.2724 sec 1.160 seq_len 648
+step   17 stage 0 loss 0.2525 sec 1.004 seq_len 561
+step   18 stage 0 loss 0.2482 sec 1.071 seq_len 642
+step   19 stage 0 loss 0.2368 sec 1.016 seq_len 580
+{
+ "gpu": "NVIDIA A100-PCIE-40GB",
+ "gpu_mem_gib": 39.51995849609375,
+ "job": "38074791",
+ "torch": "2.5.1+cu121",
+ "transformers": "4.57.6",
+ "args": {
+  "data": "alpine/data/prosqa_train.json",
+  "out": "alpine/logs/full_stage0.json",
+  "seed": 990,
+  "steps": 20,
+  "batch_size": 128,
+  "micro_batch": 32,
+  "precision": "bf16",
+  "mode": "coconut",
+  "init": "pretrained",
+  "stage": "0",
+  "warmup": 5,
+  "ckpt": "",
+  "ckpt_every": 0,
+  "swap_pairs": 0,
+  "swap_chunk": 100,
+  "n_latent_eval": 6
+ },
+ "resumed_from_step": null,
+ "stopped_by_signal": false,
+ "last_step": 20,
+ "events": [],
+ "steps_per_epoch": 139,
+ "sec_per_step_mean": 1.0232663433339135,
+ "sec_per_step_median": 1.0119597589946352,
+ "sec_per_step_max": 1.1600055759772658,
+ "peak_allocated_gib": 19.46350860595703,
+ "peak_reserved_gib": 38.802734375
+}
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+gpu=NVIDIA A100-PCIE-40GB mem=39.5GiB torch=2.5.1+cu121 transformers=4.57.6 job=38074791 args={"data": "alpine/data/prosqa_train.json", "out": "alpine/logs/full_stage1.json", "seed": 990, "steps": 20, "batch_size": 128, "micro_batch": 32, "precision": "bf16", "mode": "coconut", "init": "pretrained", "stage": "1", "warmup": 5, "ckpt": "", "ckpt_every": 0, "swap_pairs": 0, "swap_chunk": 100, "n_latent_eval": 6}
+step    0 stage 1 loss 4.7293 sec 1.331 seq_len 599
+step    1 stage 1 loss 2.0184 sec 1.085 seq_len 562
+step    2 stage 1 loss 1.7387 sec 1.073 seq_len 545
+step    3 stage 1 loss 1.3240 sec 1.102 seq_len 575
+step    4 stage 1 loss 1.1970 sec 1.152 seq_len 618
+step    5 stage 1 loss 1.0276 sec 1.050 seq_len 549
+step    6 stage 1 loss 0.9685 sec 1.097 seq_len 580
+step    7 stage 1 loss 0.9072 sec 1.073 seq_len 555
+step    8 stage 1 loss 0.8382 sec 1.077 seq_len 547
+step    9 stage 1 loss 0.8030 sec 1.130 seq_len 622
+step   10 stage 1 loss 0.7531 sec 1.074 seq_len 550
+step   11 stage 1 loss 0.7040 sec 1.140 seq_len 641
+step   12 stage 1 loss 0.6638 sec 1.097 seq_len 584
+step   13 stage 1 loss 0.6388 sec 1.065 seq_len 565
+step   14 stage 1 loss 0.6291 sec 1.090 seq_len 579
+step   15 stage 1 loss 0.6181 sec 1.058 seq_len 551
+step   16 stage 1 loss 0.6074 sec 1.321 seq_len 641
+step   17 stage 1 loss 0.5904 sec 1.082 seq_len 553
+step   18 stage 1 loss 0.5746 sec 1.152 seq_len 634
+step   19 stage 1 loss 0.5500 sec 1.093 seq_len 572
+{
+ "gpu": "NVIDIA A100-PCIE-40GB",
+ "gpu_mem_gib": 39.51995849609375,
+ "job": "38074791",
+ "torch": "2.5.1+cu121",
+ "transformers": "4.57.6",
+ "args": {
+  "data": "alpine/data/prosqa_train.json",
+  "out": "alpine/logs/full_stage1.json",
+  "seed": 990,
+  "steps": 20,
+  "batch_size": 128,
+  "micro_batch": 32,
+  "precision": "bf16",
+  "mode": "coconut",
+  "init": "pretrained",
+  "stage": "1",
+  "warmup": 5,
+  "ckpt": "",
+  "ckpt_every": 0,
+  "swap_pairs": 0,
+  "swap_chunk": 100,
+  "n_latent_eval": 6
+ },
+ "resumed_from_step": null,
+ "stopped_by_signal": false,
+ "last_step": 20,
+ "events": [],
+ "steps_per_epoch": 139,
+ "sec_per_step_mean": 1.1065899860695936,
+ "sec_per_step_median": 1.0898717200034298,
+ "sec_per_step_max": 1.321089840028435,
+ "peak_allocated_gib": 20.808890342712402,
+ "peak_reserved_gib": 39.0
+}
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+gpu=NVIDIA A100-PCIE-40GB mem=39.5GiB torch=2.5.1+cu121 transformers=4.57.6 job=38074791 args={"data": "alpine/data/prosqa_train.json", "out": "alpine/logs/full_stage2.json", "seed": 990, "steps": 20, "batch_size": 128, "micro_batch": 32, "precision": "bf16", "mode": "coconut", "init": "pretrained", "stage": "2", "warmup": 5, "ckpt": "", "ckpt_every": 0, "swap_pairs": 0, "swap_chunk": 100, "n_latent_eval": 6}
+step    0 stage 2 loss 5.6669 sec 1.388 seq_len 588
+step    1 stage 2 loss 3.4136 sec 1.129 seq_len 552
+step    2 stage 2 loss 2.2912 sec 1.110 seq_len 534
+step    3 stage 2 loss 1.7603 sec 1.141 seq_len 564
+step    4 stage 2 loss 1.4256 sec 1.195 seq_len 608
+step    5 stage 2 loss 1.2209 sec 1.092 seq_len 539
+step    6 stage 2 loss 1.1732 sec 1.136 seq_len 570
+step    7 stage 2 loss 1.0492 sec 1.113 seq_len 545
+step    8 stage 2 loss 0.9743 sec 1.114 seq_len 536
+step    9 stage 2 loss 0.9353 sec 1.169 seq_len 611
+step   10 stage 2 loss 0.8366 sec 1.119 seq_len 540
+step   11 stage 2 loss 0.7984 sec 1.179 seq_len 630
+step   12 stage 2 loss 0.7363 sec 1.133 seq_len 573
+step   13 stage 2 loss 0.7112 sec 1.111 seq_len 554
+step   14 stage 2 loss 0.6520 sec 1.133 seq_len 568
+step   15 stage 2 loss 0.6361 sec 1.095 seq_len 542
+step   16 stage 2 loss 0.6228 sec 1.618 seq_len 631
+step   17 stage 2 loss 0.5984 sec 1.124 seq_len 543
+step   18 stage 2 loss 0.5680 sec 1.199 seq_len 623
+step   19 stage 2 loss 0.5494 sec 1.130 seq_len 562
+{
+ "gpu": "NVIDIA A100-PCIE-40GB",
+ "gpu_mem_gib": 39.51995849609375,
+ "job": "38074791",
+ "torch": "2.5.1+cu121",
+ "transformers": "4.57.6",
+ "args": {
+  "data": "alpine/data/prosqa_train.json",
+  "out": "alpine/logs/full_stage2.json",
+  "seed": 990,
+  "steps": 20,
+  "batch_size": 128,
+  "micro_batch": 32,
+  "precision": "bf16",
+  "mode": "coconut",
+  "init": "pretrained",
+  "stage": "2",
+  "warmup": 5,
+  "ckpt": "",
+  "ckpt_every": 0,
+  "swap_pairs": 0,
+  "swap_chunk": 100,
+  "n_latent_eval": 6
+ },
+ "resumed_from_step": null,
+ "stopped_by_signal": false,
+ "last_step": 20,
+ "events": [],
+ "steps_per_epoch": 139,
+ "sec_per_step_mean": 1.1644098726683296,
+ "sec_per_step_median": 1.130417075008154,
+ "sec_per_step_max": 1.6184987170272507,
+ "peak_allocated_gib": 20.99726963043213,
+ "peak_reserved_gib": 38.82421875
+}
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+gpu=NVIDIA A100-PCIE-40GB mem=39.5GiB torch=2.5.1+cu121 transformers=4.57.6 job=38074791 args={"data": "alpine/data/prosqa_train.json", "out": "alpine/logs/full_stage3.json", "seed": 990, "steps": 20, "batch_size": 128, "micro_batch": 32, "precision": "bf16", "mode": "coconut", "init": "pretrained", "stage": "3", "warmup": 5, "ckpt": "", "ckpt_every": 0, "swap_pairs": 0, "swap_chunk": 100, "n_latent_eval": 6}
+step    0 stage 3 loss 6.1883 sec 1.403 seq_len 578
+step    1 stage 3 loss 3.8012 sec 1.172 seq_len 542
+step    2 stage 3 loss 2.4493 sec 1.153 seq_len 524
+step    3 stage 3 loss 2.0222 sec 1.186 seq_len 553
+step    4 stage 3 loss 1.4890 sec 1.240 seq_len 597
+step    5 stage 3 loss 1.3081 sec 1.133 seq_len 529
+step    6 stage 3 loss 1.1680 sec 1.180 seq_len 560
+step    7 stage 3 loss 1.0469 sec 1.155 seq_len 535
+step    8 stage 3 loss 0.9480 sec 1.157 seq_len 526
+step    9 stage 3 loss 0.8852 sec 1.214 seq_len 601
+step   10 stage 3 loss 0.7902 sec 1.164 seq_len 529
+step   11 stage 3 loss 0.7513 sec 1.419 seq_len 619
+step   12 stage 3 loss 0.6602 sec 1.177 seq_len 563
+step   13 stage 3 loss 0.5964 sec 1.152 seq_len 544
+step   14 stage 3 loss 0.5897 sec 1.176 seq_len 557
+step   15 stage 3 loss 0.6331 sec 1.142 seq_len 533
+step   16 stage 3 loss 0.5844 sec 1.205 seq_len 620
+step   17 stage 3 loss 0.5441 sec 1.165 seq_len 532
+step   18 stage 3 loss 0.5070 sec 1.245 seq_len 612
+step   19 stage 3 loss 0.5145 sec 1.173 seq_len 552
+{
+ "gpu": "NVIDIA A100-PCIE-40GB",
+ "gpu_mem_gib": 39.51995849609375,
+ "job": "38074791",
+ "torch": "2.5.1+cu121",
+ "transformers": "4.57.6",
+ "args": {
+  "data": "alpine/data/prosqa_train.json",
+  "out": "alpine/logs/full_stage3.json",
+  "seed": 990,
+  "steps": 20,
+  "batch_size": 128,
+  "micro_batch": 32,
+  "precision": "bf16",
+  "mode": "coconut",
+  "init": "pretrained",
+  "stage": "3",
+  "warmup": 5,
+  "ckpt": "",
+  "ckpt_every": 0,
+  "swap_pairs": 0,
+  "swap_chunk": 100,
+  "n_latent_eval": 6
+ },
+ "resumed_from_step": null,
+ "stopped_by_signal": false,
+ "last_step": 20,
+ "events": [],
+ "steps_per_epoch": 139,
+ "sec_per_step_mean": 1.1905847190064378,
+ "sec_per_step_median": 1.1732536379713565,
+ "sec_per_step_max": 1.4193022210383788,
+ "peak_allocated_gib": 21.108686923980713,
+ "peak_reserved_gib": 38.80078125
+}
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+gpu=NVIDIA A100-PCIE-40GB mem=39.5GiB torch=2.5.1+cu121 transformers=4.57.6 job=38074791 args={"data": "alpine/data/prosqa_train.json", "out": "alpine/logs/full_stage4.json", "seed": 990, "steps": 20, "batch_size": 128, "micro_batch": 32, "precision": "bf16", "mode": "coconut", "init": "pretrained", "stage": "4", "warmup": 5, "ckpt": "", "ckpt_every": 0, "swap_pairs": 0, "swap_chunk": 100, "n_latent_eval": 6}
+step    0 stage 4 loss 6.4961 sec 1.482 seq_len 568
+step    1 stage 4 loss 3.9798 sec 1.235 seq_len 531
+step    2 stage 4 loss 2.3776 sec 1.211 seq_len 515
+step    3 stage 4 loss 1.7868 sec 1.245 seq_len 543
+step    4 stage 4 loss 1.3708 sec 1.300 seq_len 586
+step    5 stage 4 loss 1.1531 sec 1.192 seq_len 519
+step    6 stage 4 loss 1.1131 sec 1.241 seq_len 550
+step    7 stage 4 loss 0.9529 sec 1.212 seq_len 525
+step    8 stage 4 loss 0.7513 sec 1.213 seq_len 516
+step    9 stage 4 loss 0.7273 sec 1.274 seq_len 591
+step   10 stage 4 loss 0.5770 sec 1.224 seq_len 518
+step   11 stage 4 loss 0.5346 sec 1.486 seq_len 608
+step   12 stage 4 loss 0.4561 sec 1.235 seq_len 553
+step   13 stage 4 loss 0.3708 sec 1.220 seq_len 534
+step   14 stage 4 loss 0.3746 sec 1.240 seq_len 546
+step   15 stage 4 loss 0.3821 sec 1.195 seq_len 522
+step   16 stage 4 loss 0.5251 sec 1.259 seq_len 609
+step   17 stage 4 loss 0.3723 sec 1.226 seq_len 521
+step   18 stage 4 loss 0.3573 sec 1.307 seq_len 603
+step   19 stage 4 loss 0.3391 sec 1.230 seq_len 542
+{
+ "gpu": "NVIDIA A100-PCIE-40GB",
+ "gpu_mem_gib": 39.51995849609375,
+ "job": "38074791",
+ "torch": "2.5.1+cu121",
+ "transformers": "4.57.6",
+ "args": {
+  "data": "alpine/data/prosqa_train.json",
+  "out": "alpine/logs/full_stage4.json",
+  "seed": 990,
+  "steps": 20,
+  "batch_size": 128,
+  "micro_batch": 32,
+  "precision": "bf16",
+  "mode": "coconut",
+  "init": "pretrained",
+  "stage": "4",
+  "warmup": 5,
+  "ckpt": "",
+  "ckpt_every": 0,
+  "swap_pairs": 0,
+  "swap_chunk": 100,
+  "n_latent_eval": 6
+ },
+ "resumed_from_step": null,
+ "stopped_by_signal": false,
+ "last_step": 20,
+ "events": [],
+ "steps_per_epoch": 139,
+ "sec_per_step_mean": 1.2503183196065948,
+ "sec_per_step_median": 1.230171823001001,
+ "sec_per_step_max": 1.4859834820381366,
+ "peak_allocated_gib": 21.24387216567993,
+ "peak_reserved_gib": 38.900390625
+}
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+gpu=NVIDIA A100-PCIE-40GB mem=39.5GiB torch=2.5.1+cu121 transformers=4.57.6 job=38074791 args={"data": "alpine/data/prosqa_train.json", "out": "alpine/logs/full_stage5.json", "seed": 990, "steps": 20, "batch_size": 128, "micro_batch": 32, "precision": "bf16", "mode": "coconut", "init": "pretrained", "stage": "5", "warmup": 5, "ckpt": "", "ckpt_every": 0, "swap_pairs": 0, "swap_chunk": 100, "n_latent_eval": 6}
+step    0 stage 5 loss 6.8073 sec 1.532 seq_len 559
+step    1 stage 5 loss 3.8627 sec 1.288 seq_len 521
+step    2 stage 5 loss 2.2444 sec 1.269 seq_len 505
+step    3 stage 5 loss 1.5736 sec 1.296 seq_len 533
+step    4 stage 5 loss 1.0793 sec 1.357 seq_len 577
+step    5 stage 5 loss 0.8158 sec 1.246 seq_len 509
+step    6 stage 5 loss 0.7130 sec 1.297 seq_len 540
+step    7 stage 5 loss 0.6274 sec 1.269 seq_len 515
+step    8 stage 5 loss 0.4828 sec 1.269 seq_len 506
+step    9 stage 5 loss 0.4614 sec 1.326 seq_len 581
+step   10 stage 5 loss 0.3173 sec 1.280 seq_len 509
+step   11 stage 5 loss 0.4193 sec 1.684 seq_len 598
+step   12 stage 5 loss 0.5495 sec 1.294 seq_len 543
+step   13 stage 5 loss 0.4754 sec 1.272 seq_len 524
+step   14 stage 5 loss 0.3701 sec 1.298 seq_len 538
+step   15 stage 5 loss 0.3962 sec 1.248 seq_len 511
+step   16 stage 5 loss 0.4754 sec 1.314 seq_len 598
+step   17 stage 5 loss 0.3389 sec 1.279 seq_len 510
+step   18 stage 5 loss 0.2642 sec 1.367 seq_len 594
+step   19 stage 5 loss 0.2964 sec 1.287 seq_len 531
+{
+ "gpu": "NVIDIA A100-PCIE-40GB",
+ "gpu_mem_gib": 39.51995849609375,
+ "job": "38074791",
+ "torch": "2.5.1+cu121",
+ "transformers": "4.57.6",
+ "args": {
+  "data": "alpine/data/prosqa_train.json",
+  "out": "alpine/logs/full_stage5.json",
+  "seed": 990,
+  "steps": 20,
+  "batch_size": 128,
+  "micro_batch": 32,
+  "precision": "bf16",
+  "mode": "coconut",
+  "init": "pretrained",
+  "stage": "5",
+  "warmup": 5,
+  "ckpt": "",
+  "ckpt_every": 0,
+  "swap_pairs": 0,
+  "swap_chunk": 100,
+  "n_latent_eval": 6
+ },
+ "resumed_from_step": null,
+ "stopped_by_signal": false,
+ "last_step": 20,
+ "events": [],
+ "steps_per_epoch": 139,
+ "sec_per_step_mean": 1.3153239275173594,
+ "sec_per_step_median": 1.2867038499680348,
+ "sec_per_step_max": 1.6836605739663355,
+ "peak_allocated_gib": 21.387609004974365,
+ "peak_reserved_gib": 38.884765625
+}
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+gpu=NVIDIA A100-PCIE-40GB mem=39.5GiB torch=2.5.1+cu121 transformers=4.57.6 job=38074791 args={"data": "alpine/data/prosqa_train.json", "out": "alpine/logs/full_nothought.json", "seed": 990, "steps": 50, "batch_size": 128, "micro_batch": 32, "precision": "bf16", "mode": "nothought", "init": "pretrained", "stage": "6", "warmup": 5, "ckpt": "", "ckpt_every": 0, "swap_pairs": 0, "swap_chunk": 100, "n_latent_eval": 6}
+step    0 stage 6 loss 3.5483 sec 1.081 seq_len 552
+step    1 stage 6 loss 1.6090 sec 0.855 seq_len 514
+step    2 stage 6 loss 0.6856 sec 0.835 seq_len 487
+step    3 stage 6 loss 0.5235 sec 0.864 seq_len 517
+step    4 stage 6 loss 0.2313 sec 0.918 seq_len 570
+step    5 stage 6 loss 0.2089 sec 0.821 seq_len 492
+step    6 stage 6 loss 0.1785 sec 0.859 seq_len 523
+step    7 stage 6 loss 0.1779 sec 0.839 seq_len 508
+step    8 stage 6 loss 0.1580 sec 0.838 seq_len 487
+step    9 stage 6 loss 0.1323 sec 0.888 seq_len 563
+step   10 stage 6 loss 0.1364 sec 0.852 seq_len 502
+step   11 stage 6 loss 0.1489 sec 0.895 seq_len 579
+step   12 stage 6 loss 0.1377 sec 0.854 seq_len 527
+step   13 stage 6 loss 0.1214 sec 0.847 seq_len 517
+step   14 stage 6 loss 0.1154 sec 0.868 seq_len 531
+step   15 stage 6 loss 0.1301 sec 0.822 seq_len 492
+step   16 stage 6 loss 0.1230 sec 0.876 seq_len 581
+step   17 stage 6 loss 0.1271 sec 0.855 seq_len 497
+step   18 stage 6 loss 0.1319 sec 0.923 seq_len 577
+step   19 stage 6 loss 0.1031 sec 0.857 seq_len 511
+step   20 stage 6 loss 0.1146 sec 0.854 seq_len 516
+step   21 stage 6 loss 0.1158 sec 0.865 seq_len 504
+step   22 stage 6 loss 0.1182 sec 0.855 seq_len 505
+step   23 stage 6 loss 0.1088 sec 0.830 seq_len 508
+step   24 stage 6 loss 0.1117 sec 0.825 seq_len 501
+step   25 stage 6 loss 0.0987 sec 0.802 seq_len 472
+step   26 stage 6 loss 0.1225 sec 0.856 seq_len 514
+step   27 stage 6 loss 0.1359 sec 0.848 seq_len 498
+step   28 stage 6 loss 0.1216 sec 0.850 seq_len 519
+step   29 stage 6 loss 0.1162 sec 0.924 seq_len 541
+step   30 stage 6 loss 0.1011 sec 0.846 seq_len 486
+step   31 stage 6 loss 0.1008 sec 0.916 seq_len 560
+step   32 stage 6 loss 0.1196 sec 0.884 seq_len 547
+step   33 stage 6 loss 0.1221 sec 1.248 seq_len 604
+step   34 stage 6 loss 0.0986 sec 0.866 seq_len 510
+step   35 stage 6 loss 0.1106 sec 0.836 seq_len 508
+step   36 stage 6 loss 0.1054 sec 0.867 seq_len 530
+step   37 stage 6 loss 0.0875 sec 0.893 seq_len 558
+step   38 stage 6 loss 0.0981 sec 0.873 seq_len 539
+step   39 stage 6 loss 0.1081 sec 0.848 seq_len 527
+step   40 stage 6 loss 0.1059 sec 0.881 seq_len 540
+step   41 stage 6 loss 0.0919 sec 0.854 seq_len 499
+step   42 stage 6 loss 0.0942 sec 0.884 seq_len 531
+step   43 stage 6 loss 0.1133 sec 0.871 seq_len 525
+step   44 stage 6 loss 0.0884 sec 0.830 seq_len 497
+step   45 stage 6 loss 0.1124 sec 0.851 seq_len 533
+step   46 stage 6 loss 0.0800 sec 0.857 seq_len 510
+step   47 stage 6 loss 0.1047 sec 0.901 seq_len 531
+step   48 stage 6 loss 0.0859 sec 0.891 seq_len 549
+step   49 stage 6 loss 0.0975 sec 0.881 seq_len 527
+{
+ "gpu": "NVIDIA A100-PCIE-40GB",
+ "gpu_mem_gib": 39.51995849609375,
+ "job": "38074791",
+ "torch": "2.5.1+cu121",
+ "transformers": "4.57.6",
+ "args": {
+  "data": "alpine/data/prosqa_train.json",
+  "out": "alpine/logs/full_nothought.json",
+  "seed": 990,
+  "steps": 50,
+  "batch_size": 128,
+  "micro_batch": 32,
+  "precision": "bf16",
+  "mode": "nothought",
+  "init": "pretrained",
+  "stage": "6",
+  "warmup": 5,
+  "ckpt": "",
+  "ckpt_every": 0,
+  "swap_pairs": 0,
+  "swap_chunk": 100,
+  "n_latent_eval": 6
+ },
+ "resumed_from_step": null,
+ "stopped_by_signal": false,
+ "last_step": 50,
+ "events": [],
+ "steps_per_epoch": 139,
+ "sec_per_step_mean": 0.8707438046642993,
+ "sec_per_step_median": 0.8566712050233036,
+ "sec_per_step_max": 1.2477811530116014,
+ "peak_allocated_gib": 18.089239597320557,
+ "peak_reserved_gib": 38.814453125
+}
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+gpu=NVIDIA A100-PCIE-40GB mem=39.5GiB torch=2.5.1+cu121 transformers=4.57.6 job=38074791 args={"data": "alpine/data/prosqa_train.json", "out": "alpine/logs/full_random_init.json", "seed": 990, "steps": 50, "batch_size": 128, "micro_batch": 32, "precision": "bf16", "mode": "coconut", "init": "random", "stage": "6", "warmup": 5, "ckpt": "", "ckpt_every": 0, "swap_pairs": 0, "swap_chunk": 100, "n_latent_eval": 6}
+step    0 stage 6 loss 10.8465 sec 1.609 seq_len 560
+step    1 stage 6 loss 7.9135 sec 1.363 seq_len 522
+step    2 stage 6 loss 6.9291 sec 1.339 seq_len 495
+step    3 stage 6 loss 6.2562 sec 1.367 seq_len 525
+step    4 stage 6 loss 10.7355 sec 1.430 seq_len 578
+step    5 stage 6 loss 5.5579 sec 1.320 seq_len 500
+step    6 stage 6 loss 5.4851 sec 1.368 seq_len 531
+step    7 stage 6 loss 5.1394 sec 1.338 seq_len 516
+step    8 stage 6 loss 4.8435 sec 1.333 seq_len 495
+step    9 stage 6 loss 4.5575 sec 1.395 seq_len 571
+step   10 stage 6 loss 4.3478 sec 1.355 seq_len 510
+step   11 stage 6 loss 4.2498 sec 1.797 seq_len 587
+step   12 stage 6 loss 4.1921 sec 1.356 seq_len 535
+step   13 stage 6 loss 4.1090 sec 1.348 seq_len 525
+step   14 stage 6 loss 3.9941 sec 1.372 seq_len 539
+step   15 stage 6 loss 3.8495 sec 1.316 seq_len 500
+step   16 stage 6 loss 3.7294 sec 1.383 seq_len 589
+step   17 stage 6 loss 3.6583 sec 1.351 seq_len 505
+step   18 stage 6 loss 3.4972 sec 1.441 seq_len 585
+step   19 stage 6 loss 3.3889 sec 1.356 seq_len 519
+step   20 stage 6 loss 3.3156 sec 1.354 seq_len 524
+step   21 stage 6 loss 3.3035 sec 1.363 seq_len 512
+step   22 stage 6 loss 3.0905 sec 1.353 seq_len 513
+step   23 stage 6 loss 2.9320 sec 1.325 seq_len 516
+step   24 stage 6 loss 2.8039 sec 1.316 seq_len 509
+step   25 stage 6 loss 2.7428 sec 1.293 seq_len 480
+step   26 stage 6 loss 2.6634 sec 1.352 seq_len 522
+step   27 stage 6 loss 2.5661 sec 1.347 seq_len 506
+step   28 stage 6 loss 2.4126 sec 1.350 seq_len 527
+step   29 stage 6 loss 2.3488 sec 1.440 seq_len 549
+step   30 stage 6 loss 2.2748 sec 1.341 seq_len 494
+step   31 stage 6 loss 2.2203 sec 1.439 seq_len 568
+step   32 stage 6 loss 2.2070 sec 1.387 seq_len 555
+step   33 stage 6 loss 2.1125 sec 1.630 seq_len 612
+step   34 stage 6 loss 2.0647 sec 1.359 seq_len 518
+step   35 stage 6 loss 1.9862 sec 1.333 seq_len 516
+step   36 stage 6 loss 1.9091 sec 1.370 seq_len 538
+step   37 stage 6 loss 1.8634 sec 1.399 seq_len 566
+step   38 stage 6 loss 1.8609 sec 1.375 seq_len 547
+step   39 stage 6 loss 1.7943 sec 1.344 seq_len 535
+step   40 stage 6 loss 1.7349 sec 1.395 seq_len 548
+step   41 stage 6 loss 1.7303 sec 1.352 seq_len 507
+step   42 stage 6 loss 1.7168 sec 1.386 seq_len 539
+step   43 stage 6 loss 1.6009 sec 1.372 seq_len 533
+step   44 stage 6 loss 1.5501 sec 1.323 seq_len 505
+step   45 stage 6 loss 1.5802 sec 1.348 seq_len 541
+step   46 stage 6 loss 1.5470 sec 1.356 seq_len 518
+step   47 stage 6 loss 1.4680 sec 1.416 seq_len 539
+step   48 stage 6 loss 1.4592 sec 1.394 seq_len 557
+step   49 stage 6 loss 1.4231 sec 1.389 seq_len 535
+{
+ "gpu": "NVIDIA A100-PCIE-40GB",
+ "gpu_mem_gib": 39.51995849609375,
+ "job": "38074791",
+ "torch": "2.5.1+cu121",
+ "transformers": "4.57.6",
+ "args": {
+  "data": "alpine/data/prosqa_train.json",
+  "out": "alpine/logs/full_random_init.json",
+  "seed": 990,
+  "steps": 50,
+  "batch_size": 128,
+  "micro_batch": 32,
+  "precision": "bf16",
+  "mode": "coconut",
+  "init": "random",
+  "stage": "6",
+  "warmup": 5,
+  "ckpt": "",
+  "ckpt_every": 0,
+  "swap_pairs": 0,
+  "swap_chunk": 100,
+  "n_latent_eval": 6
+ },
+ "resumed_from_step": null,
+ "stopped_by_signal": false,
+ "last_step": 50,
+ "events": [],
+ "steps_per_epoch": 139,
+ "sec_per_step_mean": 1.3784535788012564,
+ "sec_per_step_median": 1.3559890470351093,
+ "sec_per_step_max": 1.796874932013452,
+ "peak_allocated_gib": 22.41593360900879,
+ "peak_reserved_gib": 38.9296875
+}
+=== done 2026-12-20T15:32:38-07:00
