@@ -1,0 +1,42 @@
+job=38068910 node=c3gpu-c2-u13 commit=3262710
+NVIDIA A100-PCIE-40GB, 620.70.06
+NVIDIA A100-PCIE-40GB, 620.70.06
+NVIDIA A100-PCIE-40GB, 620.70.06
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+gpu=NVIDIA A100-PCIE-40GB MIG 3g.20gb mem=19.6GiB torch=2.5.1+cu121 transformers=4.57.6 train_rows=17886
+Traceback (most recent call last):
+  File "/home/aush8009/latent-faithfulness/alpine/smoke_coconut.py", line 125, in <module>
+    main()
+  File "/home/aush8009/latent-faithfulness/alpine/smoke_coconut.py", line 95, in main
+    loss = coconut_loss(model, *batch, args.n_latent)
+  File "/home/aush8009/latent-faithfulness/alpine/smoke_coconut.py", line 46, in coconut_loss
+    out = body(inputs_embeds=thought, attention_mask=mask[:, :end + 1],
+  File "/projects/aush8009/envs/coconut/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/projects/aush8009/envs/coconut/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/projects/aush8009/envs/coconut/lib/python3.10/site-packages/transformers/models/gpt2/modeling_gpt2.py", line 925, in forward
+    outputs = block(
+  File "/projects/aush8009/envs/coconut/lib/python3.10/site-packages/transformers/modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+  File "/projects/aush8009/envs/coconut/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/projects/aush8009/envs/coconut/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/projects/aush8009/envs/coconut/lib/python3.10/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+  File "/projects/aush8009/envs/coconut/lib/python3.10/site-packages/transformers/models/gpt2/modeling_gpt2.py", line 413, in forward
+    attn_output, self_attn_weights = self.attn(
+  File "/projects/aush8009/envs/coconut/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/projects/aush8009/envs/coconut/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/projects/aush8009/envs/coconut/lib/python3.10/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+  File "/projects/aush8009/envs/coconut/lib/python3.10/site-packages/transformers/models/gpt2/modeling_gpt2.py", line 326, in forward
+    key_states, value_states = curr_past_key_value.update(
+  File "/projects/aush8009/envs/coconut/lib/python3.10/site-packages/transformers/cache_utils.py", line 776, in update
+    keys, values = self.layers[layer_idx].update(key_states, value_states, cache_kwargs)
+  File "/projects/aush8009/envs/coconut/lib/python3.10/site-packages/transformers/cache_utils.py", line 119, in update
+    self.keys = torch.cat([self.keys, key_states], dim=-2)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 50.00 MiB. GPU 0 has a total capacity of 19.62 GiB of which 11.44 MiB is free. Including non-PyTorch memory, this process has 19.52 GiB memory in use. Of the allocated memory 19.13 GiB is allocated by PyTorch, and 179.14 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
