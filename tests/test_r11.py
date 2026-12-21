@@ -117,7 +117,8 @@ def test_schedule():
     assert all(R.n_latent("final", e) == 6 for e in range(50))
     assert all(R.n_latent("nothought", e) == 0 for e in range(50))
     assert R.SEEDS == list(range(1100, 1110))
-    assert set(R.ARMS) == {"PC", "SC", "PN", "SN", "PB", "SB", "PD"}
+    assert set(R.ARMS) == {"PC", "SC", "PN", "SN", "PB", "SB", "PW"}
+    assert (R.EPOCHS, R.EXTRA_EPOCHS, R.TOTAL_EPOCHS) == (50, 10, 60)
 
 
 def test_epoch_order_shared_and_deterministic():
@@ -310,12 +311,59 @@ def test_swap_of_own_thought_scores_base(rows, tok):
     assert len(pairs) == 6
 
 
+def test_entity_groups():
+    """Person A -> x -> y (answer); x -> w; A -> v. Hop 1: correct next x, wrong neighbour v;
+    hop 2: correct next y, wrong neighbour w."""
+    from tokenizers import Tokenizer, models, pre_tokenizers
+    from transformers import PreTrainedTokenizerFast
+    vocab = {w: i for i, w in enumerate(["<eos>", "ĠA", "Ġx", "Ġy", "Ġw", "Ġv", "Ġq"])}
+    tk = Tokenizer(models.WordLevel(vocab, unk_token="<eos>"))
+    tk.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=False)
+    fmt = type("F", (), {"enc": lambda self, s: tk.encode(s).ids})()
+    row = {"idx_to_symbol": ["A", "x", "y", "w", "v", "q"], "edges": [[0, 1], [1, 2], [1, 3], [0, 4]],
+           "root": 0, "target": 2, "neg_target": 5,
+           "steps": ["A is a x.", "Every x is a y."]}
+    nodes, ids, masks = R.entity_nodes(fmt, row)
+    name = lambda m: {row["idx_to_symbol"][n] for n, b in zip(nodes, m) if b}  # noqa: E731
+    fr, re_, pa, ta, wr = masks[1]
+    assert name(fr) == {"x", "v"} and name(re_) == {"x", "v"} and name(pa) == {"x"} and name(ta) == {"y"}
+    assert name(wr) == {"v"}
+    fr, re_, pa, ta, wr = masks[2]
+    assert name(fr) == {"y", "w"} and name(re_) == {"x", "v", "y", "w"} and name(pa) == {"y"}
+    assert name(wr) == {"w"}
+    assert not any(masks[3][2]) and not any(masks[3][4])
+
+
 def test_readout_shares(rows, tok):
     model, fmt = tiny_model(tok), R.Fmt(tok)
     out = R.readout(model, fmt, rows[:6])
     for j, a in out.items():
         assert 0 <= a["frontier"] <= a["reached"] + 1e-9 <= 1 + 1e-6
         assert a["n"] > 0
+
+
+def test_layer_readout_last_layer_equals_readout(rows, tok):
+    model, fmt = tiny_model(tok), R.Fmt(tok)
+    a = R.readout(model, fmt, rows[:5])
+    b = R.readout_layers(model, fmt, rows[:5], chunk=2)
+    L = str(len(model.transformer.h))
+    for j in a:
+        assert set(b[j]) == {str(l) for l in range(int(L) + 1)}
+        for key in R.KEYS:
+            assert b[j][L][key] == pytest.approx(a[j][key], abs=1e-5)
+
+
+def test_erase_all_formats(rows, tok):
+    model, fmt = tiny_model(tok, seed=2), R.Fmt(tok)
+    e = R.erase_all(model, fmt, rows[:4])
+    qo = R.generate(model, fmt, rows[:4], 0, False)
+    mo = R.generate(model, fmt, rows[:4], 0, True)
+    assert e["gen_question_only"] == sum(a == r["answer"] for a, r in zip(qo, rows[:4])) / 4
+    assert e["gen_markers_only"] == sum(a == r["answer"] for a, r in zip(mo, rows[:4])) / 4
+    assert e["choice_question_only"] == sum(R.accuracy_choice(model, fmt, rows[:4], 0, False)) / 4
+    assert e["choice_markers_only"] == sum(R.accuracy_choice(model, fmt, rows[:4], 0, True)) / 4
+    assert fmt.example(rows[0], 0, False)[0] == fmt.question(rows[0])[:-1]
+    assert fmt.example(rows[0], 0, True)[0][-1] == fmt.start
 
 
 def test_distances():
@@ -337,7 +385,7 @@ def test_measure_keys(rows, tok):
 
 def run_tiny(tmp, arm, rows, tok, seed=1100, epochs=2, log=print, dry=False):
     return R.train(arm, seed, str(tmp), (rows[:16], rows[16:20], rows[20:24]), tok, config=tiny_config(tok),
-                   micro=2, precision="fp32", device="cpu", epochs=epochs, batch=8, shard=4,
+                   micro=2, precision="fp32", device="cpu", epochs=epochs, coconut_epochs=1, batch=8, shard=4,
                    steps_per_epoch=2, chunk=4, dry=dry, log=log)
 
 
@@ -375,13 +423,35 @@ def test_optimizer_reset_every_epoch(rows, tok, tmp_path, monkeypatch):
     assert len(made) == 3 and all(m == {"lr": 1e-4, "weight_decay": 0.01} for m in made)
 
 
-def test_pd_starts_from_pb(rows, tok, tmp_path):
+def test_lr_schedule():
+    per, ce, ep = 139, 50, 60
+    assert R.lr_at(0, 0, per, ce, ep) == R.LR and R.lr_at(49, 138, per, ce, ep) == R.LR
+    assert R.lr_at(50, 0, per, ce, ep) == R.LR
+    T = 10 * per
+    assert R.lr_at(59, 138, per, ce, ep) == pytest.approx(R.LR / T)
+    lrs = [R.lr_at(e, b, per, ce, ep) for e in range(50, 60) for b in range(per)]
+    assert all(a > b for a, b in zip(lrs, lrs[1:])) and len(lrs) == T
+
+
+def test_lr_is_applied(rows, tok, tmp_path, monkeypatch):
+    seen = []
+    real_step = torch.optim.AdamW.step
+
+    def step(self, *a, **kw):
+        seen.append(self.param_groups[0]["lr"])
+        return real_step(self, *a, **kw)
+    monkeypatch.setattr(torch.optim.AdamW, "step", step)
+    run_tiny(tmp_path, "SB", rows, tok, epochs=3)  # 1 Coconut epoch, then 2 extra epochs of 2 steps
+    assert seen == pytest.approx([1e-4, 1e-4, 1e-4, 0.75e-4, 0.5e-4, 0.25e-4])
+
+
+def test_pw_starts_from_pb(rows, tok, tmp_path):
     run_tiny(tmp_path, "PB", rows, tok)
     pb = torch.load(tmp_path / "models" / "PB" / "PB_s1100.final.pt")
     m = R.build_model("PB", 1100, tok, config=tiny_config(tok),
                       start_state=str(tmp_path / "models" / "PB" / "PB_s1100.final.pt"))
     assert all(torch.equal(v, m.state_dict()[k]) for k, v in pb.items())
-    rec = run_tiny(tmp_path, "PD", rows, tok)
+    rec = run_tiny(tmp_path, "PW", rows, tok)
     assert rec["start_state"].endswith(os.path.join("PB", "PB_s1100.final.pt"))
 
 
@@ -397,10 +467,17 @@ def test_record_and_dry_run(rows, tok, tmp_path):
     rec = run_tiny(tmp_path, "SN", rows, tok)
     on_disk = json.load(open(tmp_path / "SN" / "SN_s1100.json"))
     assert on_disk["arm"] == "SN" and on_disk["schedule"] == "final" and len(on_disk["train"]["losses"]) == 4
+    at = on_disk["train"]["at_coconut_end"]
+    assert at["epoch"] == 1 and "acc_choice" in at
+    assert set(at["erase_all"]) == {"gen_question_only", "gen_markers_only", "choice_question_only",
+                                     "choice_markers_only"}
+    assert on_disk["n_heldout"] == 8 and "erase_all" in on_disk and "readout_layers" in on_disk
     assert [v["epoch"] for v in on_disk["train"]["valid"]] == [2]
     assert "swap" in rec
     dry = run_tiny(tmp_path / "dry", "SN", rows, tok, seed=990, dry=True)
     assert dry["dry_run"] and "swap" not in dry and "readout" not in dry and "ablations" not in dry
+    assert "erase_all" not in dry and "erase_all" not in dry["train"]["at_coconut_end"]
+    assert "readout_layers" not in dry
     assert "acc_gen" in dry and dry["identity_patch_ok"] is True
 
 
@@ -421,3 +498,26 @@ def test_real_data_checksums_formats_and_partners():
         for r in s:
             assert 3 <= len(r["steps"]) <= 6
             R.partner(r, random.Random(0))  # every problem has a partner
+
+
+def no_candidate_separates(a, b):
+    """The causal readout needs a node the donor reaches whose own reachability picks the base's
+    answer. Every node the donor reaches leads only to the donor's answer, so none can."""
+    reach_b = R.distances(b, b["root"])
+    for n in reach_b:
+        r = R.distances(a, n)
+        if a["target"] in r:  # the base's answer, reachable from a donor node
+            return False
+    return True
+
+
+def test_causal_readout_has_no_separating_pairs_synthetic(rows):
+    pairs = R.swap_pairs(rows)
+    assert all(no_candidate_separates(a, b) for a, b in pairs)
+
+
+@pytest.mark.skipif(not DATA, reason="R11_DATA_DIR not set")
+def test_causal_readout_has_no_separating_pairs_real():
+    held = R.heldout(R.load_split(DATA, "valid"), R.load_split(DATA, "test"))
+    pairs = R.swap_pairs(held)
+    assert len(pairs) == 1600 and all(no_candidate_separates(a, b) for a, b in pairs)

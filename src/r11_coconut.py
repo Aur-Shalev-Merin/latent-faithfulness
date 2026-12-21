@@ -8,7 +8,8 @@ and the rest stay written,
     question\\n <start> [thought]*k <end> steps[k:] ### answer <eos>
 
 (every ProsQA example has 3 to 6 steps; from stage 6 on nothing is written). 50 epochs, 5 per stage, at
-most 6 thoughts, AdamW (lr 1e-4, weight decay 0.01) re-created at the start of every epoch (Coconut's
+most 6 thoughts, then 10 extra epochs at the final format with the learning rate decayed linearly to 0
+(round 4's rule for fully trained models, applied to every arm). AdamW (lr 1e-4, weight decay 0.01) re-created at the start of every epoch (Coconut's
 reset_optimizer, which runs inside its epoch loop), effective batch 128 with the loss averaged as on 4
 GPUs x 32 (the token mean of each block of 32, averaged over the 4 blocks), whatever the micro-batch.
 A thought is the final hidden state (after the last layer norm) at the previous position, fed back as
@@ -21,9 +22,10 @@ Arms (seeds 1100-1109 in every arm):
   SN  random initialisation, no curriculum
   PB  pretrained, no thoughts (question\\n ### answer, as Coconut's no-CoT baseline)
   SB  random initialisation, no thoughts
-  PD  Coconut's curriculum, started from the final PB model of the same seed
+  PW  Coconut's curriculum, started from the fully trained PB model of the same seed
 
-Use is measured with a swap test built for ProsQA. Every test problem asks "Is R a X or Y?" about a
+Every measure uses the 800 held-out problems (validation and test; no run trains on them). Use is
+measured with a swap test built for ProsQA. Every held-out problem asks "Is R a X or Y?" about a
 person R who reaches exactly one of X and Y. Its partner B is the same text with R replaced, in the
 question only, by another person of the same graph who reaches the other option and not the first
 (every problem in all three splits has one). Thought j of the donor's run replaces thought j of the
@@ -57,12 +59,14 @@ DATA_SHA256 = {
     "test": "82ddc0afe6ee30eb31bb16fa208e293e55278a20fa987098d48519cae7e12680",
 }
 START, END = "<|start-latent|>", "<|end-latent|>"
-EPOCHS, EPOCHS_PER_STAGE, MAX_STAGE = 50, 5, 6
+EPOCHS, EPOCHS_PER_STAGE, MAX_STAGE = 50, 5, 6   # Coconut's schedule
+EXTRA_EPOCHS = 10                                 # then the learning rate decays linearly to 0
+TOTAL_EPOCHS = EPOCHS + EXTRA_EPOCHS
 BATCH, SHARD = 128, 32
 LR, WD = 1e-4, 0.01
 MAX_NEW = 128           # Coconut's generation length for ProsQA
 EVAL_EVERY = 5          # epochs between validation checks (monitoring only)
-PAIR_SEED = 11          # fixes the partner of every test problem, the same in every run
+PAIR_SEED = 11          # fixes the partner of every held-out problem, the same in every run
 SEEDS = list(range(1100, 1110))
 ARMS = {
     "PC": {"init": "pretrained", "schedule": "coconut"},
@@ -71,7 +75,7 @@ ARMS = {
     "SN": {"init": "random", "schedule": "final"},
     "PB": {"init": "pretrained", "schedule": "nothought"},
     "SB": {"init": "random", "schedule": "nothought"},
-    "PD": {"init": "PB", "schedule": "coconut"},
+    "PW": {"init": "PB", "schedule": "coconut"},
 }
 QUESTION_RE = re.compile(r"Is (\S+) a (\S+) or (\S+)\?$")
 
@@ -169,6 +173,10 @@ def partner(row, rng):
     return b
 
 
+def heldout(valid_rows, test_rows):
+    return list(valid_rows) + list(test_rows)
+
+
 def swap_pairs(test_rows):
     """Ordered (base, donor) pairs: each problem with its partner, in both directions."""
     pairs = []
@@ -262,7 +270,7 @@ def build_model(init, seed, tok, model_dir=None, config=None, start_state=None):
     if model.get_input_embeddings().weight.shape[0] != len(tok):
         model.resize_token_embeddings(len(tok))
     if init == "PB":
-        assert start_state, "PD needs the PB model of the same seed"
+        assert start_state, "PW needs the PB model of the same seed"
         model.load_state_dict(torch.load(start_state, map_location="cpu"))
     return model
 
@@ -456,69 +464,147 @@ def ablations(model, fmt, rows, k=MAX_STAGE, chunk=50):
     return out
 
 
+def entity_nodes(fmt, row):
+    """Concept nodes scored by the first token of ' name', without nodes whose first token another
+    concept node of the same problem shares; their token ids; and, for each hop j, masks of the
+    frontier (exactly j hops from the person), the nodes reached within j hops, the gold path's j-th
+    node ('correct next' in Rizvi-Martel et al.), the answer ('target'), and the other children of the
+    path's (j-1)-th node ('wrong neighbours')."""
+    sym = row["idx_to_symbol"]
+    concepts = [n for n, s in enumerate(sym) if not s[0].isupper()]
+    first = {n: fmt.enc(" " + sym[n])[0] for n in concepts}
+    counts = {}
+    for t in first.values():
+        counts[t] = counts.get(t, 0) + 1
+    nodes = [n for n in concepts if counts[first[n]] == 1]
+    dist = distances(row, row["root"])
+    path = [s.rstrip(".").split(" is a ")[-1] for s in row["steps"]]
+    ix = {s: i for i, s in enumerate(sym)}
+    chain = [row["root"]] + [ix[x] for x in path]  # the gold path, person first
+    adj = adjacency(row)
+    masks = {}
+    for j in range(1, MAX_STAGE + 1):
+        nxt = chain[j] if j < len(chain) else None
+        wrong = set(adj[chain[j - 1]]) - {nxt} if j < len(chain) else set()
+        masks[j] = (torch.tensor([dist.get(n, -1) == j for n in nodes], dtype=torch.bool),
+                    torch.tensor([0 < dist.get(n, -1) <= j for n in nodes], dtype=torch.bool),
+                    torch.tensor([n == nxt for n in nodes], dtype=torch.bool),
+                    torch.tensor([n == row["target"] for n in nodes], dtype=torch.bool),
+                    torch.tensor([n in wrong for n in nodes], dtype=torch.bool))
+    return nodes, [first[n] for n in nodes], masks
+
+
+GROUPS = ("frontier", "reached", "path", "target", "wrong")
+KEYS = GROUPS + tuple("even_" + g for g in GROUPS)
+
+
+def _add_shares(a, logits_nodes, masks):
+    p = logits_nodes.float().softmax(-1).cpu()
+    for g, m in zip(GROUPS, masks):
+        a[g] += p[m].sum().item()
+        a["even_" + g] += m.float().mean().item()
+    a["n"] += 1
+
+
+def _finish(a):
+    for key in KEYS:
+        a[key] /= max(a["n"], 1)
+    return a
+
+
 @torch.no_grad()
 def readout(model, fmt, rows, k=MAX_STAGE, chunk=50):
-    """What the LM head reads from thought j, over the problem's concept nodes. A node is scored by
-    the first token of ' name'; nodes sharing a first token with another concept node of the same
-    problem are left out. Per thought: mean share of that restricted distribution on nodes at
-    distance exactly j from the root (the frontier), at most j (reached), and on the j-th node of the
-    gold path; and the shares expected if the mass were spread evenly over the scored nodes."""
+    """What the LM head reads from thought j (a final hidden state), over the problem's concept nodes
+    (entity_nodes). Per thought: mean share of that restricted distribution on the frontier, on nodes
+    within j hops and on the gold path's j-th node; and the shares an even spread would give."""
     th = clean_thoughts(model, fmt, rows, k, chunk)
-    acc = {str(j): {"frontier": 0.0, "reached": 0.0, "path": 0.0, "even_frontier": 0.0,
-                    "even_reached": 0.0, "even_path": 0.0, "n": 0} for j in range(1, k + 1)}
+    acc = {str(j): dict({key: 0.0 for key in KEYS}, n=0) for j in range(1, k + 1)}
     for i, r in enumerate(rows):
-        sym = r["idx_to_symbol"]
-        concepts = [n for n, s in enumerate(sym) if not s[0].isupper()]
-        first = {n: fmt.enc(" " + sym[n])[0] for n in concepts}
-        counts = {}
-        for t in first.values():
-            counts[t] = counts.get(t, 0) + 1
-        nodes = [n for n in concepts if counts[first[n]] == 1]
+        nodes, ids, masks = entity_nodes(fmt, r)
         if not nodes:
             continue
-        dist = distances(r, r["root"])
-        path = [s.rstrip(".").split(" is a ")[-1] for s in r["steps"]]
-        ids = torch.tensor([first[n] for n in nodes], device=th.device)
-        logits = model.lm_head(th[i]).float()[:, ids]  # (k, nodes)
+        logits = model.lm_head(th[i])[:, ids]  # (k, nodes)
         for j in range(1, k + 1):
-            p = logits[j - 1].softmax(-1).cpu()
-            fr = torch.tensor([dist.get(n, -1) == j for n in nodes])
-            re_ = torch.tensor([0 < dist.get(n, -1) <= j for n in nodes])
-            pa = torch.tensor([j <= len(path) and sym[n] == path[j - 1] for n in nodes])
-            a = acc[str(j)]
-            a["frontier"] += p[fr].sum().item(); a["reached"] += p[re_].sum().item()
-            a["path"] += p[pa].sum().item()
-            a["even_frontier"] += fr.float().mean().item(); a["even_reached"] += re_.float().mean().item()
-            a["even_path"] += pa.float().mean().item()
-            a["n"] += 1
-    for a in acc.values():
-        for key in ("frontier", "reached", "path", "even_frontier", "even_reached", "even_path"):
-            a[key] /= max(a["n"], 1)
-    return acc
+            _add_shares(acc[str(j)], logits[j - 1], masks[j])
+    return {j: _finish(a) for j, a in acc.items()}
 
 
-def measure(model, fmt, schedule, test_rows, chunk=50):
-    """Every measure of the final model, in fp32 with dropout off."""
+@torch.no_grad()
+def readout_layers(model, fmt, rows, k=MAX_STAGE, chunk=25):
+    """Logit lens by layer over entities: at the position whose output becomes thought j, the hidden
+    state after each layer (0 = embeddings), passed through the final layer norm (which the last layer
+    already has) and the LM head, scored as in readout(). The last layer equals readout()."""
+    device = next(model.parameters()).device
+    body = model.transformer
+    L = len(body.h)
+    acc = {str(j): {str(l): dict({key: 0.0 for key in KEYS}, n=0) for l in range(L + 1)}
+           for j in range(1, k + 1)}
+    for sl in chunks(len(rows), chunk):
+        sub = rows[sl]
+        ex = [fmt.example(dict(r, steps=[]), k, True) for r in sub]
+        q, qm = left_pad([p for p, _ in ex], fmt.eos, device)
+        mask = torch.cat([qm, qm.new_ones(qm.shape[0], k)], 1)
+        pos = (mask.cumsum(1) - 1).clamp(min=0)
+        n = q.shape[1]
+        out = body(inputs_embeds=body.wte(q), attention_mask=mask[:, :n], position_ids=pos[:, :n],
+                   use_cache=True, output_hidden_states=True)
+        info = [entity_nodes(fmt, r) for r in sub]
+        for j in range(1, k + 1):
+            hs = [body.ln_f(h[:, -1]) for h in out.hidden_states[:-1]] + [out.hidden_states[-1][:, -1]]
+            for l, h in enumerate(hs):
+                logits = model.lm_head(h)
+                for i, (nodes, ids, masks) in enumerate(info):
+                    if nodes:
+                        _add_shares(acc[str(j)][str(l)], logits[i, ids], masks[j])
+            t = out.last_hidden_state[:, -1:, :]
+            out = body(inputs_embeds=t, attention_mask=mask[:, :n + 1], position_ids=pos[:, n:n + 1],
+                       past_key_values=out.past_key_values, use_cache=True, output_hidden_states=True)
+            n += 1
+    return {j: {l: _finish(a) for l, a in v.items()} for j, v in acc.items()}
+
+
+@torch.no_grad()
+def erase_all(model, fmt, rows, chunk=50):
+    """Accuracy of a thought model with every thought removed, in two input formats: fed only the
+    question ('question_only': no markers, the no-thought format) and with the markers but no thoughts
+    ('markers_only': question <start> <end>, Coconut's input with its latent tokens deleted). Scored
+    by greedy generation ('gen_*') and by the forced choice between the two options ('choice_*', the
+    scoring of Rizvi-Martel et al.)."""
+    out = {}
+    for key, thoughts in (("question_only", False), ("markers_only", True)):
+        ans = generate(model, fmt, rows, 0, thoughts, chunk=chunk * 2)
+        out["gen_" + key] = sum(a == r["answer"] for a, r in zip(ans, rows)) / len(rows)
+        out["choice_" + key] = sum(accuracy_choice(model, fmt, rows, 0, thoughts, chunk=chunk)) / len(rows)
+    return out
+
+
+def measure(model, fmt, schedule, rows, chunk=50, dry=False):
+    """Every measure of the final model on the held-out problems, in fp32 with dropout off. dry: an
+    off-grid dry run, which computes accuracy and the identity check only."""
     model.eval()
     thoughts = schedule != "nothought"
     k = MAX_STAGE if thoughts else 0
     rec = {}
     t0 = time.time()
-    ans = generate(model, fmt, test_rows, k, thoughts, chunk=chunk * 2)
-    correct = [a == r["answer"] for a, r in zip(ans, test_rows)]
-    rec["acc_gen"] = sum(correct) / len(test_rows)
+    ans = generate(model, fmt, rows, k, thoughts, chunk=chunk * 2)
+    correct = [a == r["answer"] for a, r in zip(ans, rows)]
+    rec["n_heldout"] = len(rows)
+    rec["acc_gen"] = sum(correct) / len(rows)
     rec["correct_gen"] = correct
-    ok = accuracy_choice(model, fmt, test_rows, k, thoughts, chunk=chunk)
-    rec["acc_choice"] = sum(ok) / len(test_rows)
+    ok = accuracy_choice(model, fmt, rows, k, thoughts, chunk=chunk)
+    rec["acc_choice"] = sum(ok) / len(rows)
     rec["correct_choice"] = ok
-    pairs = swap_pairs(test_rows)
+    pairs = swap_pairs(rows)
     partners = [b for a, b in pairs[0::2]]
     rec["acc_choice_partners"] = sum(accuracy_choice(model, fmt, partners, k, thoughts, chunk=chunk)) / len(partners)
     if thoughts:
-        rec["identity_patch_ok"] = identity_patch(model, fmt, test_rows[:chunk])
-        rec["swap"] = swap_test(model, fmt, pairs, k, chunk)
-        rec["ablations"] = ablations(model, fmt, test_rows, k, chunk)
-        rec["readout"] = readout(model, fmt, test_rows, k, chunk)
+        rec["identity_patch_ok"] = identity_patch(model, fmt, rows[:chunk])
+        if not dry:
+            rec["erase_all"] = erase_all(model, fmt, rows, chunk)
+            rec["swap"] = swap_test(model, fmt, pairs, k, chunk)
+            rec["ablations"] = ablations(model, fmt, rows, k, chunk)
+            rec["readout"] = readout(model, fmt, rows, k, chunk)
+            rec["readout_layers"] = readout_layers(model, fmt, rows, k)
     rec["measure_sec"] = time.time() - t0
     return rec
 
@@ -576,18 +662,27 @@ def set_rng_state(st):
         torch.cuda.set_rng_state_all([s.cpu() for s in st["cuda"]])
 
 
-DRY_KEEP = ("acc_gen", "acc_choice", "acc_choice_partners", "identity_patch_ok", "measure_sec")
+def lr_at(epoch, step, per_epoch, coconut_epochs, epochs):
+    """Constant during Coconut's epochs; then linear decay over the extra epochs, reaching 0 after the
+    last step (the multiplier of extra step t of T is (T - t) / T)."""
+    if epoch < coconut_epochs:
+        return LR
+    T = (epochs - coconut_epochs) * per_epoch
+    t = (epoch - coconut_epochs) * per_epoch + step
+    return LR * (T - t) / T
 
 
-def train(arm, seed, root, data, tok, model_dir=None, config=None, model_root=None, micro=16,
-          precision="bf16", device="cuda", epochs=EPOCHS, batch=BATCH, shard=SHARD, steps_per_epoch=None,
-          chunk=50, dry=False, log=print):
+def train(arm, seed, root, data, tok, model_dir=None, config=None, model_root=None, micro=32,
+          precision="bf16", device="cuda", epochs=TOTAL_EPOCHS, coconut_epochs=EPOCHS, batch=BATCH,
+          shard=SHARD, steps_per_epoch=None, chunk=50, dry=False, log=print):
     """Trains one run (resuming from its checkpoint at an epoch boundary if there is one), measures
-    the final model and writes the record. `data` = (train, valid, test) rows. dry: an off-grid dry
-    run; every measure is computed (for timing) but only accuracy, the identity patch and timing are
-    kept in the record and the log, never a use measure."""
+    the final model and writes the record. `data` = (train, valid, test) rows. After Coconut's epochs
+    the held-out accuracy is recorded (for thought models also with every thought removed), then
+    training continues for the extra epochs. dry: an off-grid dry run; it records accuracy, the
+    identity check and timing only, never a use measure."""
     cfg = ARMS[arm]
     train_rows, valid_rows, test_rows = data
+    held = heldout(valid_rows, test_rows)
     model_root = model_root or os.path.join(root, "models")
     os.makedirs(os.path.join(root, arm), exist_ok=True)
     os.makedirs(os.path.join(model_root, arm), exist_ok=True)
@@ -607,7 +702,8 @@ def train(arm, seed, root, data, tok, model_dir=None, config=None, model_root=No
     else:
         amp = lambda: torch.autocast(device_type=device.split(":")[0], enabled=False)  # noqa: E731
     per_epoch = steps_per_epoch or len(train_rows) // batch
-    state = {"epoch": 0, "losses": [], "valid": [], "events": [], "resumed_at_epoch": [], "sec_train": 0.0}
+    state = {"epoch": 0, "losses": [], "valid": [], "events": [], "resumed_at_epoch": [], "sec_train": 0.0,
+             "at_coconut_end": None}
     torch.manual_seed(seed)
     if os.path.exists(ckpt):
         ck = torch.load(ckpt, map_location="cpu", weights_only=False)
@@ -637,6 +733,8 @@ def train(arm, seed, root, data, tok, model_dir=None, config=None, model_root=No
                     state["events"].append({"epoch": epoch, "step": b, "event": f"out of memory; micro-batch {micro}"})
                     log(state["events"][-1])
             assert v == v, f"NaN loss at epoch {epoch} step {b}"
+            for g in opt.param_groups:
+                g["lr"] = lr_at(epoch, b, per_epoch, coconut_epochs, epochs)
             opt.step()
             state["losses"].append(round(v, 5))
         state["sec_train"] += time.time() - t0
@@ -645,6 +743,18 @@ def train(arm, seed, root, data, tok, model_dir=None, config=None, model_root=No
             ans = generate(model, fmt, valid_rows, k, thoughts, chunk=chunk * 2)
             acc = sum(a == r["answer"] for a, r in zip(ans, valid_rows)) / len(valid_rows)
             state["valid"].append({"epoch": epoch + 1, "k": k, "acc_gen": acc})
+            model.train()
+        if epoch + 1 == coconut_epochs:
+            model.eval()
+            with torch.autocast(device_type=device.split(":")[0], enabled=False):
+                kk = MAX_STAGE if thoughts else 0
+                ans = generate(model, fmt, held, kk, thoughts, chunk=chunk * 2)
+                at = {"epoch": epoch + 1,
+                      "acc_gen": sum(a == r["answer"] for a, r in zip(ans, held)) / len(held),
+                      "acc_choice": sum(accuracy_choice(model, fmt, held, kk, thoughts, chunk=chunk)) / len(held)}
+                if thoughts and not dry:
+                    at["erase_all"] = erase_all(model, fmt, held, chunk)
+            state["at_coconut_end"] = at
             model.train()
         state["epoch"] = epoch + 1
         tmp = ckpt + ".tmp"
@@ -655,16 +765,14 @@ def train(arm, seed, root, data, tok, model_dir=None, config=None, model_root=No
                                              if state["valid"] and state["valid"][-1]["epoch"] == epoch + 1 else ""))
     torch.save(model.state_dict(), final)
     rec = {"arm": arm, "seed": seed, "init": cfg["init"], "schedule": cfg["schedule"], "epochs": epochs,
-           "steps_per_epoch": per_epoch, "micro_batch_final": micro, "precision_train": precision,
+           "coconut_epochs": coconut_epochs, "steps_per_epoch": per_epoch, "micro_batch_final": micro, "precision_train": precision,
            "start_state": start_state, "commit": git_commit(), "torch": torch.__version__,
            "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
            "job": os.environ.get("SLURM_JOB_ID"), "train": state}
     with torch.autocast(device_type=device.split(":")[0], enabled=False):
-        m = measure(model, fmt, cfg["schedule"], test_rows, chunk)
+        rec.update(measure(model, fmt, cfg["schedule"], held, chunk, dry=dry))
     if dry:
-        m = {key: v for key, v in m.items() if key in DRY_KEEP}
         rec["dry_run"] = True
-    rec.update(m)
     try:
         import transformers
         rec["transformers"] = transformers.__version__
