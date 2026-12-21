@@ -49,7 +49,7 @@ driving it from their phone.
 
 ## Next planned work
 
-The next step is a follow-up with a pretrained model: GPT-2 trained with Coconut on ProsQA, to test
-whether the round 5/7/10 starting-point effect holds in a language model. It is not designed yet.
-Write a draft `PREREG_R11.md` and get the author's approval before running any grid seed. Smoke tests
-and timing runs on off-grid seeds are fine, and must be disclosed.
+Round 11: GPT-2 trained with Coconut on ProsQA, on Alpine. `PREREG_R11.md` is a draft awaiting the
+author's approval; run no grid seed (1100–1109) before it is approved. After approval: one dry run each
+of PC and PB on seed 992 with `--dry` (Section 7 of the prereg), then `python src/grid_r11.py --wave 1
+--submit`, and wave 2 only after the S11 gate.
