@@ -1,6 +1,7 @@
-........................................................................ [ 34%]
-........................................................................ [ 68%]
-.................................................................        [100%]
+........................................................................ [ 33%]
+........................................................................ [ 66%]
+........................................................................ [ 99%]
+..                                                                       [100%]
 =============================== warnings summary ===============================
 tests/test_analyze_r1.py::test_predicted_step_replicates
 tests/test_analyze_r1.py::test_reversed_is_falsified
@@ -19,10 +20,10 @@ tests/test_analyze_r2.py::test_reversed_world_falsified
   /usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1396: RuntimeWarning: All-NaN slice encountered
     return _nanquantile_unchecked(
 
-tests/test_r11.py: 27 warnings
+tests/test_r11.py: 31 warnings
   /usr/local/lib/python3.13/site-packages/transformers/utils/output_capturing.py:362: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2Model.forward`. Use `cache` instead.
     outputs = func(self, *args, **kwargs)
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-209 passed, 35 warnings in 536.04s (0:08:56)
+218 passed, 39 warnings in 620.48s (0:10:20)
 exit 0
