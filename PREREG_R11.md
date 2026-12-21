@@ -1,6 +1,7 @@
 # PREREG_R11: in GPT-2 trained with Coconut on ProsQA, what decides whether the thoughts are used?
 
-**Status: DRAFT, revision 3, for the author's review. Not approved. No R11 grid run has been executed.
+**Status: APPROVED by the author (revision 3), and committed and pushed before any R11 run, dry runs
+included. No R11 run of any kind had been executed at approval.
 The first draft (commit 645c946) was revised after outside feedback, which the author forwarded: the prior
 work below (checked against the paper itself, which the author supplied), need measured on fully trained
 no-thought models, predictions for every arm, a convergence gate for the random start, and rules for the

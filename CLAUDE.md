@@ -49,7 +49,6 @@ driving it from their phone.
 
 ## Next planned work
 
-Round 11: GPT-2 trained with Coconut on ProsQA, on Alpine. `PREREG_R11.md` (revision 3) is a draft
-awaiting the author's approval; run no grid seed (1100–1109) before it is approved. After approval, in
-order (Section 6 of the prereg; `src/grid_r11.py` enforces the gates): the four dry runs
+Round 11: GPT-2 trained with Coconut on ProsQA, on Alpine. `PREREG_R11.md` (revision 3) is approved
+and pushed. In order (Section 6 of the prereg; `src/grid_r11.py` enforces the gates): the four dry runs
 (`--wave dry`: PC and PB on seed 992, SC on 993 and 994), then wave 1, then wave 2 after the S11 gate.
