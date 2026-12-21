@@ -1,0 +1,8 @@
+sbatch --parsable -M alpine --export=NONE -p aa100 --qos=gpu-normal --gres=gpu:a100-40gb:1 -t 08:00:00 -J r11dry-PC-992 -o results_r11/logs/%x_%j.log slurm/r11_run.sbatch PC 992 --dry
+38092208;alpine
+sbatch --parsable -M alpine --export=NONE -p aa100 --qos=gpu-normal --gres=gpu:a100-40gb:1 -t 08:00:00 -J r11dry-PB-992 -o results_r11/logs/%x_%j.log slurm/r11_run.sbatch PB 992 --dry
+38092209;alpine
+sbatch --parsable -M alpine --export=NONE -p aa100 --qos=gpu-normal --gres=gpu:a100-40gb:1 -t 08:00:00 -J r11dry-SC-993 -o results_r11/logs/%x_%j.log slurm/r11_run.sbatch SC 993 --dry
+38092210;alpine
+sbatch --parsable -M alpine --export=NONE -p aa100 --qos=gpu-normal --gres=gpu:a100-40gb:1 -t 08:00:00 -J r11dry-SC-994 -o results_r11/logs/%x_%j.log slurm/r11_run.sbatch SC 994 --dry
+38092211;alpine

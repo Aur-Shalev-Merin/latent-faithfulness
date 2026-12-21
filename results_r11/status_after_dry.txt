@@ -1,0 +1,8 @@
+PC 0/10 finished
+SC 0/10 finished
+PN 0/10 finished
+SN 0/10 finished
+PB 0/10 finished
+SB 0/10 finished
+PW 0/10 finished
+dry gate: {'PC_s992_acc_gen': 0.96625, 'PB_s992_acc_gen': 0.775, 'SC_pilot_acc_gen': [0.52625, 0.54125], 'identity_ok': True, 'complete': True, 'grid_allowed': True, 's_arms': False}
