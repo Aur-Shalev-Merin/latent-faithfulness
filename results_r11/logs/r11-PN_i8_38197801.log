@@ -36,3 +36,30 @@ The new embeddings will be initialized from a multivariate normal distribution t
 [11:07:58] PN_s1108 epoch 33/60 k=6 loss=0.0066 sec=196
 [11:11:14] PN_s1108 epoch 34/60 k=6 loss=0.0063 sec=195
 [11:14:33] PN_s1108 epoch 35/60 k=6 loss=0.0059 sec=199 valid=0.797
+[11:17:47] PN_s1108 epoch 36/60 k=6 loss=0.0059 sec=195
+[11:21:03] PN_s1108 epoch 37/60 k=6 loss=0.0053 sec=195
+[11:24:18] PN_s1108 epoch 38/60 k=6 loss=0.0057 sec=196
+[11:27:33] PN_s1108 epoch 39/60 k=6 loss=0.0053 sec=194
+[11:30:52] PN_s1108 epoch 40/60 k=6 loss=0.0051 sec=199 valid=0.793
+[11:34:07] PN_s1108 epoch 41/60 k=6 loss=0.0048 sec=195
+[11:37:22] PN_s1108 epoch 42/60 k=6 loss=0.0049 sec=195
+[11:40:37] PN_s1108 epoch 43/60 k=6 loss=0.0045 sec=195
+[11:43:53] PN_s1108 epoch 44/60 k=6 loss=0.0044 sec=195
+[11:47:11] PN_s1108 epoch 45/60 k=6 loss=0.0042 sec=199 valid=0.803
+[11:50:27] PN_s1108 epoch 46/60 k=6 loss=0.0045 sec=195
+[11:53:42] PN_s1108 epoch 47/60 k=6 loss=0.0040 sec=195
+[11:56:56] PN_s1108 epoch 48/60 k=6 loss=0.0040 sec=195
+[12:00:13] PN_s1108 epoch 49/60 k=6 loss=0.0033 sec=197
+[12:04:38] PN_s1108 epoch 50/60 k=6 loss=0.0040 sec=264 valid=0.773
+[12:07:53] PN_s1108 epoch 51/60 k=6 loss=0.0035 sec=195
+[12:11:08] PN_s1108 epoch 52/60 k=6 loss=0.0026 sec=195
+[12:14:22] PN_s1108 epoch 53/60 k=6 loss=0.0026 sec=194
+[12:17:37] PN_s1108 epoch 54/60 k=6 loss=0.0019 sec=195
+[12:20:55] PN_s1108 epoch 55/60 k=6 loss=0.0018 sec=198 valid=0.797
+[12:24:11] PN_s1108 epoch 56/60 k=6 loss=0.0013 sec=196
+[12:27:27] PN_s1108 epoch 57/60 k=6 loss=0.0014 sec=196
+[12:30:43] PN_s1108 epoch 58/60 k=6 loss=0.0007 sec=197
+[12:33:59] PN_s1108 epoch 59/60 k=6 loss=0.0005 sec=195
+[12:37:17] PN_s1108 epoch 60/60 k=6 loss=0.0005 sec=198 valid=0.800
+[12:46:33] PN_s1108 done: acc_gen=0.790
+=== exit 0 2026-12-22T12:46:34-07:00
