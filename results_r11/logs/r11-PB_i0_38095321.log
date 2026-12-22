@@ -1,0 +1,65 @@
+=== arm=PB seed=1100 root=results_r11 job=38095321 node=c3gpu-c2-u11 commit=955c527 2026-12-21T06:13:07-07:00
+NVIDIA A100-PCIE-40GB, 620.70.06
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+[06:16:00] PB_s1100 epoch 1/60 k=0 loss=0.1475 sec=131
+[06:18:04] PB_s1100 epoch 2/60 k=0 loss=0.0879 sec=124
+[06:20:08] PB_s1100 epoch 3/60 k=0 loss=0.0680 sec=124
+[06:22:12] PB_s1100 epoch 4/60 k=0 loss=0.0609 sec=124
+[06:24:19] PB_s1100 epoch 5/60 k=0 loss=0.0558 sec=127 valid=0.773
+[06:26:24] PB_s1100 epoch 6/60 k=0 loss=0.0519 sec=125
+[06:28:29] PB_s1100 epoch 7/60 k=0 loss=0.0485 sec=124
+[06:30:33] PB_s1100 epoch 8/60 k=0 loss=0.0466 sec=124
+[06:32:37] PB_s1100 epoch 9/60 k=0 loss=0.0434 sec=124
+[06:34:44] PB_s1100 epoch 10/60 k=0 loss=0.0413 sec=127 valid=0.823
+[06:36:49] PB_s1100 epoch 11/60 k=0 loss=0.0386 sec=125
+[06:38:53] PB_s1100 epoch 12/60 k=0 loss=0.0347 sec=124
+[06:40:57] PB_s1100 epoch 13/60 k=0 loss=0.0334 sec=124
+[06:43:02] PB_s1100 epoch 14/60 k=0 loss=0.0305 sec=125
+[06:45:09] PB_s1100 epoch 15/60 k=0 loss=0.0280 sec=127 valid=0.787
+[06:47:13] PB_s1100 epoch 16/60 k=0 loss=0.0259 sec=124
+[06:49:17] PB_s1100 epoch 17/60 k=0 loss=0.0224 sec=124
+[06:51:21] PB_s1100 epoch 18/60 k=0 loss=0.0201 sec=124
+[06:53:25] PB_s1100 epoch 19/60 k=0 loss=0.0176 sec=124
+[06:55:32] PB_s1100 epoch 20/60 k=0 loss=0.0161 sec=127 valid=0.790
+[06:57:36] PB_s1100 epoch 21/60 k=0 loss=0.0149 sec=124
+[06:59:40] PB_s1100 epoch 22/60 k=0 loss=0.0140 sec=124
+[07:01:43] PB_s1100 epoch 23/60 k=0 loss=0.0125 sec=124
+[07:03:47] PB_s1100 epoch 24/60 k=0 loss=0.0111 sec=124
+[07:05:54] PB_s1100 epoch 25/60 k=0 loss=0.0109 sec=127 valid=0.777
+[07:07:58] PB_s1100 epoch 26/60 k=0 loss=0.0095 sec=124
+[07:10:02] PB_s1100 epoch 27/60 k=0 loss=0.0093 sec=124
+[07:12:06] PB_s1100 epoch 28/60 k=0 loss=0.0091 sec=124
+[07:14:10] PB_s1100 epoch 29/60 k=0 loss=0.0087 sec=124
+[07:16:18] PB_s1100 epoch 30/60 k=0 loss=0.0076 sec=127 valid=0.777
+[07:18:22] PB_s1100 epoch 31/60 k=0 loss=0.0077 sec=125
+[07:20:26] PB_s1100 epoch 32/60 k=0 loss=0.0067 sec=124
+[07:22:30] PB_s1100 epoch 33/60 k=0 loss=0.0069 sec=124
+[07:24:34] PB_s1100 epoch 34/60 k=0 loss=0.0059 sec=124
+[07:26:41] PB_s1100 epoch 35/60 k=0 loss=0.0063 sec=127 valid=0.787
+[07:28:45] PB_s1100 epoch 36/60 k=0 loss=0.0062 sec=124
+[07:30:50] PB_s1100 epoch 37/60 k=0 loss=0.0055 sec=125
+[07:32:54] PB_s1100 epoch 38/60 k=0 loss=0.0052 sec=125
+[07:34:58] PB_s1100 epoch 39/60 k=0 loss=0.0055 sec=124
+[07:37:05] PB_s1100 epoch 40/60 k=0 loss=0.0047 sec=127 valid=0.793
+[07:39:09] PB_s1100 epoch 41/60 k=0 loss=0.0045 sec=124
+[07:41:13] PB_s1100 epoch 42/60 k=0 loss=0.0045 sec=124
+[07:43:17] PB_s1100 epoch 43/60 k=0 loss=0.0047 sec=124
+[07:45:22] PB_s1100 epoch 44/60 k=0 loss=0.0042 sec=125
+[07:47:29] PB_s1100 epoch 45/60 k=0 loss=0.0046 sec=127 valid=0.807
+[07:49:33] PB_s1100 epoch 46/60 k=0 loss=0.0044 sec=124
+[07:51:37] PB_s1100 epoch 47/60 k=0 loss=0.0040 sec=124
+[07:53:41] PB_s1100 epoch 48/60 k=0 loss=0.0040 sec=124
+[07:55:44] PB_s1100 epoch 49/60 k=0 loss=0.0037 sec=124
+[07:58:11] PB_s1100 epoch 50/60 k=0 loss=0.0034 sec=147 valid=0.787
+[08:00:17] PB_s1100 epoch 51/60 k=0 loss=0.0031 sec=126
+[08:02:20] PB_s1100 epoch 52/60 k=0 loss=0.0028 sec=124
+[08:04:25] PB_s1100 epoch 53/60 k=0 loss=0.0028 sec=124
+[08:06:28] PB_s1100 epoch 54/60 k=0 loss=0.0020 sec=124
+[08:08:35] PB_s1100 epoch 55/60 k=0 loss=0.0016 sec=127 valid=0.783
+[08:10:39] PB_s1100 epoch 56/60 k=0 loss=0.0012 sec=124
+[08:12:43] PB_s1100 epoch 57/60 k=0 loss=0.0009 sec=124
+[08:14:46] PB_s1100 epoch 58/60 k=0 loss=0.0007 sec=124
+[08:16:50] PB_s1100 epoch 59/60 k=0 loss=0.0006 sec=124
+[08:18:56] PB_s1100 epoch 60/60 k=0 loss=0.0004 sec=127 valid=0.783
+[08:19:32] PB_s1100 done: acc_gen=0.789
+=== exit 0 2026-12-21T08:19:38-07:00
