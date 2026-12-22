@@ -73,3 +73,17 @@ Planned here before any grid result was seen. They will be labelled as added aft
   aggregate accuracy after removal. The epoch-50 weights are not kept, so this uses the final models only.
 - **C. The swap test and entity readout on the problems lost** when the thoughts are removed, for comparison
   with their Figure 30, wherever a run loses at least 10.
+
+## 5. Interim look, 2026-12-22 (added 18:30 UTC)
+
+- At the author's request, all measures were opened with 38 of 40 grid runs finished (commit `64dd890` on
+  `r11-results`). The last two runs (PN, seeds 1108 and 1109) were already running with the frozen code. Nothing
+  about them, the rules or the analysis changes.
+- What was seen beyond the preregistered verdicts, and is therefore **post hoc**:
+  - PB, PN and PW answer the partner question (same text, another person asked about) with the same option as
+    the original question almost always. PC answers about half of the partner questions correctly.
+  - A rule computed from the graph that never reads the asked name (choose the option farthest from any person,
+    ties split) is right on 93.8% of the 800 held-out problems.
+  - PC scores as well with its thoughts removed as with them (analysis A of Section 4).
+- Any further analysis of this name-blind shortcut was designed after seeing these numbers and will be
+  labelled so.
