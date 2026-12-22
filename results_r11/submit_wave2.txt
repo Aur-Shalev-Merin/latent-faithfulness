@@ -1,0 +1,6 @@
+dry gate: {'PC_s992_acc_gen': 0.96625, 'PB_s992_acc_gen': 0.775, 'SC_pilot_acc_gen': [0.52625, 0.54125], 'identity_ok': True, 'complete': True, 'grid_allowed': True, 's_arms': False}
+S11 gate: replicated (10/10 PC runs at accuracy >= 0.90 after 50 epochs)
+sbatch --parsable -M alpine --export=NONE -p aa100 --qos=gpu-normal --gres=gpu:a100-40gb:1 -t 08:00:00 --array=0-9 -J r11-PW -o results_r11/logs/%x_i%a_%j.log slurm/r11_run.sbatch PW
+38142266;alpine
+sbatch --parsable -M alpine --export=NONE -p aa100 --qos=gpu-normal --gres=gpu:a100-40gb:1 -t 08:00:00 --array=0-9 -J r11-PN -o results_r11/logs/%x_i%a_%j.log slurm/r11_run.sbatch PN
+38142267;alpine

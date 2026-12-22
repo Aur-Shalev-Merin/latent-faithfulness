@@ -1,0 +1,67 @@
+=== arm=PW seed=1108 root=results_r11 job=38176568 node=c3gpu-c2-u3 commit=955c527 2026-12-22T03:02:04-07:00
+NVIDIA A100-PCIE-40GB, 620.70.06
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+/home/aush8009/latent-faithfulness/src/r11_coconut.py:274: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  model.load_state_dict(torch.load(start_state, map_location="cpu"))
+[03:04:55] PW_s1108 epoch 1/60 k=0 loss=0.4467 sec=146
+[03:07:22] PW_s1108 epoch 2/60 k=0 loss=0.0795 sec=147
+[03:09:49] PW_s1108 epoch 3/60 k=0 loss=0.0590 sec=147
+[03:12:15] PW_s1108 epoch 4/60 k=0 loss=0.0510 sec=146
+[03:14:56] PW_s1108 epoch 5/60 k=0 loss=0.0445 sec=161 valid=0.630
+[03:17:32] PW_s1108 epoch 6/60 k=1 loss=0.0653 sec=157
+[03:20:10] PW_s1108 epoch 7/60 k=1 loss=0.0451 sec=158
+[03:22:47] PW_s1108 epoch 8/60 k=1 loss=0.0396 sec=157
+[03:25:28] PW_s1108 epoch 9/60 k=1 loss=0.0358 sec=161
+[03:28:13] PW_s1108 epoch 10/60 k=1 loss=0.0321 sec=165 valid=0.707
+[03:30:56] PW_s1108 epoch 11/60 k=2 loss=0.0684 sec=163
+[03:33:39] PW_s1108 epoch 12/60 k=2 loss=0.0485 sec=163
+[03:36:20] PW_s1108 epoch 13/60 k=2 loss=0.0406 sec=161
+[03:39:03] PW_s1108 epoch 14/60 k=2 loss=0.0345 sec=162
+[03:41:53] PW_s1108 epoch 15/60 k=2 loss=0.0290 sec=171 valid=0.787
+[03:44:43] PW_s1108 epoch 16/60 k=3 loss=0.1074 sec=170
+[03:47:32] PW_s1108 epoch 17/60 k=3 loss=0.0818 sec=169
+[03:50:27] PW_s1108 epoch 18/60 k=3 loss=0.0696 sec=175
+[03:53:16] PW_s1108 epoch 19/60 k=3 loss=0.0591 sec=169
+[03:56:11] PW_s1108 epoch 20/60 k=3 loss=0.0502 sec=175 valid=0.863
+[03:59:08] PW_s1108 epoch 21/60 k=4 loss=0.0619 sec=177
+[04:02:03] PW_s1108 epoch 22/60 k=4 loss=0.0494 sec=176
+[04:04:59] PW_s1108 epoch 23/60 k=4 loss=0.0418 sec=175
+[04:07:55] PW_s1108 epoch 24/60 k=4 loss=0.0348 sec=177
+[04:10:56] PW_s1108 epoch 25/60 k=4 loss=0.0305 sec=180 valid=0.803
+[04:14:00] PW_s1108 epoch 26/60 k=5 loss=0.0199 sec=184
+[04:17:03] PW_s1108 epoch 27/60 k=5 loss=0.0141 sec=183
+[04:20:08] PW_s1108 epoch 28/60 k=5 loss=0.0115 sec=185
+[04:23:12] PW_s1108 epoch 29/60 k=5 loss=0.0099 sec=184
+[04:26:18] PW_s1108 epoch 30/60 k=5 loss=0.0082 sec=186 valid=0.797
+[04:29:32] PW_s1108 epoch 31/60 k=6 loss=0.0043 sec=194
+[04:32:44] PW_s1108 epoch 32/60 k=6 loss=0.0033 sec=193
+[04:35:58] PW_s1108 epoch 33/60 k=6 loss=0.0033 sec=193
+[04:39:10] PW_s1108 epoch 34/60 k=6 loss=0.0027 sec=192
+[04:42:27] PW_s1108 epoch 35/60 k=6 loss=0.0027 sec=197 valid=0.853
+[04:45:40] PW_s1108 epoch 36/60 k=6 loss=0.0024 sec=193
+[04:48:53] PW_s1108 epoch 37/60 k=6 loss=0.0025 sec=193
+[04:52:06] PW_s1108 epoch 38/60 k=6 loss=0.0024 sec=193
+[04:55:24] PW_s1108 epoch 39/60 k=6 loss=0.0026 sec=198
+[04:58:40] PW_s1108 epoch 40/60 k=6 loss=0.0020 sec=196 valid=0.847
+[05:01:53] PW_s1108 epoch 41/60 k=6 loss=0.0024 sec=193
+[05:05:07] PW_s1108 epoch 42/60 k=6 loss=0.0022 sec=194
+[05:08:20] PW_s1108 epoch 43/60 k=6 loss=0.0020 sec=193
+[05:11:34] PW_s1108 epoch 44/60 k=6 loss=0.0019 sec=194
+[05:14:52] PW_s1108 epoch 45/60 k=6 loss=0.0022 sec=198 valid=0.853
+[05:18:06] PW_s1108 epoch 46/60 k=6 loss=0.0018 sec=194
+[05:21:20] PW_s1108 epoch 47/60 k=6 loss=0.0021 sec=194
+[05:24:34] PW_s1108 epoch 48/60 k=6 loss=0.0018 sec=194
+[05:27:49] PW_s1108 epoch 49/60 k=6 loss=0.0016 sec=195
+[05:32:08] PW_s1108 epoch 50/60 k=6 loss=0.0016 sec=259 valid=0.840
+[05:35:24] PW_s1108 epoch 51/60 k=6 loss=0.0014 sec=195
+[05:38:37] PW_s1108 epoch 52/60 k=6 loss=0.0013 sec=194
+[05:41:50] PW_s1108 epoch 53/60 k=6 loss=0.0011 sec=193
+[05:45:05] PW_s1108 epoch 54/60 k=6 loss=0.0012 sec=195
+[05:48:21] PW_s1108 epoch 55/60 k=6 loss=0.0008 sec=196 valid=0.817
+[05:51:34] PW_s1108 epoch 56/60 k=6 loss=0.0007 sec=193
+[05:54:48] PW_s1108 epoch 57/60 k=6 loss=0.0004 sec=193
+[05:58:01] PW_s1108 epoch 58/60 k=6 loss=0.0004 sec=193
+[06:01:14] PW_s1108 epoch 59/60 k=6 loss=0.0002 sec=193
+[06:04:30] PW_s1108 epoch 60/60 k=6 loss=0.0002 sec=196 valid=0.883
+[06:13:42] PW_s1108 done: acc_gen=0.856
+=== exit 0 2026-12-22T06:13:43-07:00
