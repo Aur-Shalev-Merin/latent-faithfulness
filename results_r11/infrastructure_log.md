@@ -17,5 +17,5 @@ command is logged here.
   deleted by the code when a run finishes.
 
 - 2026-12-22: these records and logs were copied to `main` from `r11-results` (commit `24ec54b`). The cluster
-  username in file paths (the PW records' `start_state` and the PW logs) was replaced by `$USER`. Nothing else
+  username in file paths (the PW records' `start_state` and the PW logs) was replaced by `$USER` or `$HOME`. Nothing else
   was changed.
