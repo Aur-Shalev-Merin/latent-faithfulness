@@ -87,3 +87,30 @@ Planned here before any grid result was seen. They will be labelled as added aft
   - PC scores as well with its thoughts removed as with them (analysis A of Section 4).
 - Any further analysis of this name-blind shortcut was designed after seeing these numbers and will be
   labelled so.
+
+## 6. Added analysis: does each model read who is asked about? (written 2026-12-22, before it was run)
+
+**Not preregistered.** Designed after the interim look of Section 5, which showed each run's total accuracy on
+twin questions. No per-problem twin result had been seen. Descriptive; no verdict of `PREREG_R11.md` depends on it.
+
+- **Name-blind rule:** choose the option farther from the people of the graph (for each option, the largest
+  shortest-path distance from any person who reaches it). Checked on the data alone, it is right on 703 of
+  the 800 held-out problems, tied on 95 and wrong on 2.
+- **Twins:** each problem's text with another person asked about, and the opposite answer. The rule is wrong on
+  703 of the 800 twins. In training, the answer is always 3 to 6 hops from the person asked about. In 571 twins
+  it is only 1 or 2 hops away, so a model can fail those because they are unfamiliar. They are kept apart.
+- **Models:** the 40 saved final models, with thoughts, and with them removed in both input formats. Forced
+  choice, as in the round. No training. Code: `src/posthoc_r11.py`, `slurm/r11_posthoc.sbatch`; 8 tests in
+  `tests/test_posthoc_r11.py`.
+- **Main number:** PC's mean accuracy over its 10 runs, with thoughts, on the **133 twins that the rule gets
+  wrong and whose answer is 3 or more hops away**. A model that follows the rule scores 0 there.
+  - at least 0.90: PC **mostly reads the name**;
+  - at most 0.50: PC relies **mostly on the shortcut**;
+  - between: **mixed**.
+- **Second number:** among the 94 pairs in which the rule is tied and both answers are 3 or more hops away, how
+  often both twins are answered correctly. A model that ignores the name scores 0, whatever rule it uses.
+- **Also reported,** for every arm: accuracy in each group; how often both twins get the same option; and
+  analyses B and C of Section 4 (which answers change when the thoughts are removed).
+- **Limits.** The rule is one name-blind strategy. A small network given only name-blind graph features reached
+  0.946 on the held-out problems, against 0.938 for the rule. Models may use others, which is why the second
+  number does not depend on the rule.
