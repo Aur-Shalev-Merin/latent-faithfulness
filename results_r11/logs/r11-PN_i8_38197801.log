@@ -1,0 +1,38 @@
+=== arm=PN seed=1108 root=results_r11 job=38197801 node=c3gpu-c2-u7 commit=955c527 2026-12-22T09:19:38-07:00
+NVIDIA A100-PCIE-40GB, 620.70.06
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+[09:23:08] PN_s1108 epoch 1/60 k=6 loss=0.2458 sec=196
+[09:26:25] PN_s1108 epoch 2/60 k=6 loss=0.0921 sec=196
+[09:29:40] PN_s1108 epoch 3/60 k=6 loss=0.0744 sec=196
+[09:32:56] PN_s1108 epoch 4/60 k=6 loss=0.0610 sec=196
+[09:36:15] PN_s1108 epoch 5/60 k=6 loss=0.0562 sec=199 valid=0.763
+[09:39:30] PN_s1108 epoch 6/60 k=6 loss=0.0514 sec=196
+[09:42:46] PN_s1108 epoch 7/60 k=6 loss=0.0498 sec=196
+[09:46:02] PN_s1108 epoch 8/60 k=6 loss=0.0463 sec=196
+[09:49:18] PN_s1108 epoch 9/60 k=6 loss=0.0440 sec=196
+[09:52:37] PN_s1108 epoch 10/60 k=6 loss=0.0414 sec=200 valid=0.813
+[09:55:54] PN_s1108 epoch 11/60 k=6 loss=0.0381 sec=197
+[09:59:11] PN_s1108 epoch 12/60 k=6 loss=0.0356 sec=197
+[10:02:27] PN_s1108 epoch 13/60 k=6 loss=0.0330 sec=196
+[10:05:43] PN_s1108 epoch 14/60 k=6 loss=0.0305 sec=196
+[10:09:03] PN_s1108 epoch 15/60 k=6 loss=0.0282 sec=200 valid=0.803
+[10:12:18] PN_s1108 epoch 16/60 k=6 loss=0.0257 sec=195
+[10:15:33] PN_s1108 epoch 17/60 k=6 loss=0.0232 sec=195
+[10:18:48] PN_s1108 epoch 18/60 k=6 loss=0.0212 sec=195
+[10:22:03] PN_s1108 epoch 19/60 k=6 loss=0.0191 sec=195
+[10:25:24] PN_s1108 epoch 20/60 k=6 loss=0.0170 sec=202 valid=0.807
+[10:28:41] PN_s1108 epoch 21/60 k=6 loss=0.0148 sec=197
+[10:31:57] PN_s1108 epoch 22/60 k=6 loss=0.0149 sec=196
+[10:35:17] PN_s1108 epoch 23/60 k=6 loss=0.0124 sec=199
+[10:38:32] PN_s1108 epoch 24/60 k=6 loss=0.0120 sec=195
+[10:41:50] PN_s1108 epoch 25/60 k=6 loss=0.0112 sec=198 valid=0.803
+[10:45:06] PN_s1108 epoch 26/60 k=6 loss=0.0108 sec=196
+[10:48:21] PN_s1108 epoch 27/60 k=6 loss=0.0101 sec=195
+[10:51:37] PN_s1108 epoch 28/60 k=6 loss=0.0086 sec=196
+[10:54:52] PN_s1108 epoch 29/60 k=6 loss=0.0083 sec=195
+[10:58:11] PN_s1108 epoch 30/60 k=6 loss=0.0078 sec=199 valid=0.807
+[11:01:26] PN_s1108 epoch 31/60 k=6 loss=0.0073 sec=195
+[11:04:43] PN_s1108 epoch 32/60 k=6 loss=0.0074 sec=196
+[11:07:58] PN_s1108 epoch 33/60 k=6 loss=0.0066 sec=196
+[11:11:14] PN_s1108 epoch 34/60 k=6 loss=0.0063 sec=195
+[11:14:33] PN_s1108 epoch 35/60 k=6 loss=0.0059 sec=199 valid=0.797
