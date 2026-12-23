@@ -2,7 +2,7 @@
 added round 11 analysis, results_r11/posthoc_r11.json).
 
 python paper/make_figures.py   ->  paper/figures/fig_start.pdf, fig0_setup.pdf, fig1_cells.pdf, fig2_switch.pdf,
-                                   fig3_r5.pdf, fig_gpt2.pdf
+                                   fig3_r5.pdf, fig_gpt2.pdf, fig_history.pdf
 Nothing here computes a new statistic: shares and zones come from src/analyze_r4.py and
 src/analyze_r5.py; fig 3 only tallies the per-run records that those scripts read.
 """
@@ -311,6 +311,40 @@ def fig_r5():
     plt.close(fig)
 
 
+def fig_history():
+    """Workshop version of fig_start: seven histories of the same 36 seeds."""
+    c = start_counts()
+    COCO, LIGHT, GREY = "#d9963c", "#a9cbf2", "#c9ced6"
+    rows = [(0, "all hops from the first step", c["nocur"], GREY, False),
+            (1, "written steps turned into thoughts (Coconut)", c["coconut"], COCO, False),
+            (2, "hops added one at a time", c["scratch"], "#6fa6e6", False),
+            (4.1, "started from a model that answers directly", c["warm"], LIGHT, False),
+            (5.1, "the same, after training both routes", c["mixed_direct"], LIGHT, True),
+            (6.1, "forced through the thoughts, then released", c["forced"], BLUE, False),
+            (7.1, "the same, after training both routes", c["mixed_thought"], BLUE, True)]
+    fig, ax = plt.subplots(figsize=(5.5, 2.35))
+    for y, _, v, col, hatch in rows:
+        ax.barh(y, sum(v), 0.66, color=col, edgecolor="white" if hatch else "none", hatch="////" if hatch else None, linewidth=0)
+        ax.text(sum(v) + 0.5, y, str(sum(v)), va="center", ha="left", fontsize=8, color=A.INK2, fontweight="bold")
+    ax.set_yticks([r[0] for r in rows])
+    ax.set_yticklabels([r[1] for r in rows], fontsize=7.5)
+    for y, t in ((-0.85, "How is it taught?"), (3.25, "Which route comes first?")):
+        ax.text(-0.02, y, t, ha="right", va="center", fontsize=7.5, fontweight="bold", color=A.INK2, transform=ax.get_yaxis_transform())
+    ax.set_ylim(7.7, -1.3)
+    ax.set_xlim(0, 39)
+    ax.set_xticks([0, 9, 18, 27, 36])
+    ax.set_xlabel("models, out of the same 36 seeds, whose answer depends on a thought")
+    ax.tick_params(axis="y", length=0)
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    ax.grid(axis="x", color=A.GRID, lw=0.5)
+    ax.set_axisbelow(True)
+    fig.tight_layout()
+    fig.savefig(os.path.join(OUT, "fig_history.pdf"))
+    fig.savefig(os.path.join(OUT, "fig_history.png"), dpi=200)
+    plt.close(fig)
+
+
 def fig_gpt2():
     """Round 11, one dot per run. (a) accuracy with thoughts, without them, and when another person is asked
     about; (b) the two groups of questions on which reading the name shows (not preregistered)."""
@@ -373,4 +407,5 @@ if __name__ == "__main__":
     fig_switch(df)
     fig_r5()
     fig_gpt2()
+    fig_history()
     print("wrote", sorted(os.listdir(OUT)))
