@@ -1,9 +1,8 @@
 # PREREG_R12: can training history alone make GPT-2 use its thoughts?
 
-**Status: DRAFT, revision 1, for the author's review. Not approved. Nothing has been trained. The task
-generator exists and is tested (`src/r12_data.py`). The training, measurement and analysis code will be
-written once the design is agreed, tested, and committed with the final version before any run. The AI
-assistant wrote this design and text at the author's request.**
+**Status: DRAFT, revision 2, for the author's approval. The author agreed to the design of revision 1. The
+training, measurement and analysis code is now written and tested. Nothing has been trained, pilots included.
+The AI assistant wrote the design, the code and this text at the author's request.**
 
 In rounds 6 and 7, small models that first learned to answer *through* their thoughts kept using them after
 the direct route was opened (36 of 36 and 35 of 36 seeds). Models that first learned the direct route did not
@@ -26,7 +25,11 @@ Seeds 1200–1209 in every arm, paired by seed. 30 runs.
 
 - **It turns an observation into a cause.** Published work, and round 11, show that fine-tuned language
   models often ignore their latent thoughts. We have not found a study that makes one use them by changing
-  only its training history. The literature search was short, and will be repeated before the final version.
+  only its training history. The search was repeated for this revision, with the same result. It relied on
+  search summaries, not full papers, so it cannot rule such a study out.
+  - The closest work found: Coconut's own runs without its curriculum (Hao et al., 2024); a control that mixes the
+    curriculum's stages (arXiv:2606.12689); use measured along training (arXiv:2607.06648); and a project that
+    credits the curriculum, not the thoughts, for Coconut's ProsQA accuracy ("The Curriculum Is the Mechanism").
 - **Either answer is useful.**
   - If F keeps using its thoughts, there is a simple recipe for thoughts that matter, and our toy result holds
     in a language model.
@@ -37,7 +40,9 @@ Seeds 1200–1209 in every arm, paired by seed. 30 runs.
 
 ## 2. The task
 
-`src/r12_data.py` generates problems in ProsQA's style and vocabulary.
+`src/r12_data.py` generates problems in ProsQA's style and vocabulary. Two of ProsQA's 17 names, Fae and Wren,
+are left out: they take two GPT-2 tokens and the others one, so the position of every later token would give
+away part of the name.
 
 - **Two people per graph.** Each reaches exactly one of two options, by a single path. Both paths have the same
   number of hops (3, 4 or 5, in proportions 40/40/20). Dead ends and unreachable nodes are drawn without regard
@@ -56,8 +61,8 @@ Seeds 1200–1209 in every arm, paired by seed. 30 runs.
   | rule | level A | level B |
   |---|---|---|
   | name-blind: the option's in-degree, or its place in the text | 0.500 | 0.500 |
-  | person and option mentioned closer together in the text | 0.504 | 0.502 |
-  | option closer to the person when arrows are ignored | 0.651 | 0.690 |
+  | person and option mentioned closer together in the text | 0.504 | 0.501 |
+  | option closer to the person when arrows are ignored | 0.648 | 0.688 |
 
   The last rule reads the name and is a real but weak shortcut. It cannot reach the 0.90 needed below.
 - **Level B** (used only if the pilots fail, Section 6): 16 nodes, 24 facts, 3 or 4 hops.
@@ -72,8 +77,8 @@ Seeds 1200–1209 in every arm, paired by seed. 30 runs.
   - This is round 6's block, moved to a language model.
   - At stage 0 there are no thoughts, so nothing is blocked. The replaced steps are the only written text that
     contains the name.
-  - It will be tested as in round 6: with the block on, giving a question its twin's thought 1 must produce the
-    twin's output exactly.
+  - Tested as in round 6: with the block on, giving a question its twin's thought 1 produces the twin's output
+    exactly, bit for bit. With the block off, it does not.
 - **Phase 1:** Coconut's curriculum. Stage k = min(epoch ÷ 5, 5): the first k written steps are replaced by k
   thoughts (F, O) or simply removed (D, the "direct route" control).
 - **Phase 2:** 20 epochs with 5 thoughts, no written steps and nothing hidden. The learning rate is constant for
@@ -100,7 +105,12 @@ Seeds 1200–1209 in every arm, paired by seed. 30 runs.
     A thought that carries the answer, or the name, gives no change.
   - Reported for every thought and every j. The node-swap score of a model is the highest rate, over thoughts and
     j, of the other option among pairs whose clean runs are both right (at least 100 pairs per entry).
-- **Timing:** ISR and accuracy at the end of phase 1 and after every 2 epochs of phase 2 (500 pairs).
+  - Tested on ideal answerers: a thought that holds the name or the answer scores 0, and one that holds the
+    current step scores 1.
+  - **Control** (descriptive): the donor's graph has the labels of two nodes off both paths exchanged instead. This
+    shows how often a foreign thought alone upsets the answer.
+- **Timing** (monitoring only): accuracy at the end of every stage, and ISR and accuracy at the end of phase 1 and
+  after every 2 epochs of phase 2, on the first 500 held-out questions.
 - **Identity check:** patching each thought with itself changes nothing, bit for bit.
 
 ## 5. Hypotheses and decision rules
@@ -155,6 +165,19 @@ otherwise it is **not evaluable**. Tests are exact McNemar tests, paired by seed
 4. D is run in the grid only if its pilot converges at the chosen level. Otherwise H12b is reported as not run.
 5. No other setting is changed after a pilot. All pilots are reported.
 
+### Code and tests
+
+- `src/r12.py` (training and measures), `src/analyze_r12.py` (every rule above), `src/grid_r12.py` (launcher; it
+  refuses the grid until a level's pilots pass, and level B until level A has finished and failed),
+  `slurm/r12_run.sbatch`.
+- 32 tests: `tests/test_r12_data.py` (6), `tests/test_r12.py` (15), `tests/test_analyze_r12.py` (11). Besides the
+  block and the node swap above, they check: the cached pass against a full recomputation with an explicit mask;
+  generation against teacher forcing; the loss for any micro-batch; an interrupted run against an uninterrupted
+  one; that training problems never use the held-out seeds; that pilots store no use measure; GPT-2's own
+  tokenizer; and every outcome of every rule and gate.
+- They pass with transformers 4.57.6 (Alpine's version) and 5.27. The whole suite passed on this revision:
+  `results_r12/tests_draft_suite.log`.
+
 ## 7. Compute
 
 Estimated from round 11's timings (1.0–1.35 s per step): about 3.3 hours per run on one A100, with measurement.
@@ -170,7 +193,8 @@ At round 11's pace (4 GPUs at once), the grid takes about a day.
 
 - All results of rounds 0–11, including round 11's use measures and the post hoc shortcut finding. Round 12 was
   designed because of them.
-- No model of any kind has been trained or evaluated on this task. Only the data checks of Section 2 were run.
+- No model has been trained on this task, and no pretrained model has been evaluated on it. The tests use tiny
+  random models. Only the data checks of Section 2 were run.
 - The thresholds are those of earlier rounds: 0.7 and 0.3 for use, round 7's rule for H12b, round 11's for H12c.
 
 ## 9. Limits known in advance

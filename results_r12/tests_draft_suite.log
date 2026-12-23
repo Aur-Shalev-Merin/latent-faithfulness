@@ -1,0 +1,23 @@
+Each test file run separately, four at a time, transformers 5.27:
+tests/test_analyze_r1.py: 10 passed, 7 warnings in 62.38s (0:01:02)
+tests/test_analyze_r10.py: 8 passed in 5.15s
+tests/test_analyze_r11.py: 14 passed in 1.82s
+tests/test_analyze_r12.py: 11 passed in 1.76s
+tests/test_analyze_r2.py: 8 passed, 1 warning in 16.41s
+tests/test_analyze_r3.py: 11 passed in 1.82s
+tests/test_analyze_r4.py: 12 passed in 2.20s
+tests/test_analyze_r5.py: 7 passed in 6.54s
+tests/test_analyze_r6.py: 5 passed in 2.23s
+tests/test_analyze_r7.py: 7 passed in 2.27s
+tests/test_analyze_r8.py: 8 passed in 2.12s
+tests/test_analyze_r9.py: 8 passed in 1.63s
+tests/test_posthoc_r11.py: 8 passed, 5 warnings in 10.10s
+tests/test_r10.py: 22 passed in 6.02s
+tests/test_r11.py: 41 passed, 31 warnings in 35.95s
+tests/test_r12.py: 15 passed, 14 warnings in 16.98s
+tests/test_r12_data.py: 6 passed in 0.12s
+tests/test_r5.py: 9 passed in 4.73s
+tests/test_r6.py: 8 passed in 3.48s
+tests/test_r7.py: 14 passed in 5.88s
+tests/test_sanity.py: 26 passed in 360.95s (0:06:00)
+Round 12 files, transformers 4.57.6: 32 passed in 27.26s

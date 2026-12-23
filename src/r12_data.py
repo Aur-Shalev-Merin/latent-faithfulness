@@ -16,8 +16,9 @@ in the original graph, leads to the other option.
 """
 import random
 
-PEOPLE = ["Sally", "Tom", "Davis", "Oliver", "Rex", "Jack", "Max", "Fae", "Polly", "Wren", "Bob", "Alex",
-          "Stella", "Eva", "Carol", "Sam", "Gabriel"]
+PEOPLE = ["Sally", "Tom", "Davis", "Oliver", "Rex", "Jack", "Max", "Polly", "Bob", "Alex", "Stella",
+          "Eva", "Carol", "Sam", "Gabriel"]  # ProsQA's names that are one GPT-2 token (not Fae or Wren), so
+#                                              that no position after the name depends on which name it is
 CONCEPTS = ["bompus", "boompus", "brimpus", "chorpus", "dumpus", "felpus", "fompus", "gerpus", "gorpus",
             "grimpus", "gwompus", "hilpus", "impus", "jelpus", "jompus", "kerpus", "lempus", "lorpus",
             "numpus", "quimpus", "rempus", "rompus", "rorpus", "scrompus", "shumpus", "sterpus", "storpus",
@@ -79,6 +80,16 @@ def node_swap_donor(g, j):
     answers. Each person's j-th node is now one that leads to the other option in g."""
     assert 1 <= j < g["hops"]
     u, v = g["paths"][0][j], g["paths"][1][j]
+    names = list(g["names"])
+    names[u], names[v] = names[v], names[u]
+    return dict(g, names=names)
+
+
+def control_donor(g, rng):
+    """g with the labels of two nodes that are on neither path and are not options exchanged: a swap that
+    changes facts but nothing that matters for the answer."""
+    on = {x for p in g["paths"] for x in p}
+    u, v = rng.sample([i for i in range(2, len(g["names"])) if i not in on], 2)
     names = list(g["names"])
     names[u], names[v] = names[v], names[u]
     return dict(g, names=names)
