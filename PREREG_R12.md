@@ -1,8 +1,8 @@
 # PREREG_R12: can training history alone make GPT-2 use its thoughts?
 
-**Status: DRAFT, revision 2, for the author's approval. The author agreed to the design of revision 1. The
-training, measurement and analysis code is now written and tested. Nothing has been trained, pilots included.
-The AI assistant wrote the design, the code and this text at the author's request.**
+**Status: APPROVED by the author (revision 2), and committed and pushed before any round 12 run, pilots
+included. Nothing had been trained at approval. The AI assistant wrote the design, the code and this text at the
+author's request.**
 
 In rounds 6 and 7, small models that first learned to answer *through* their thoughts kept using them after
 the direct route was opened (36 of 36 and 35 of 36 seeds). Models that first learned the direct route did not
