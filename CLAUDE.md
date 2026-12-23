@@ -49,9 +49,7 @@ driving it from their phone.
 
 ## Next planned work
 
-- Round 11 (GPT-2 with Coconut on ProsQA): the grid is finished and analysed (`results_r11/`). Read
-  `PREREG_R11_ERRATA.md` with the preregistration. Still open: the added analysis `src/posthoc_r11.py` on the
-  saved models, then `REPORT_R11.md` and the paper.
-- Round 12: `PREREG_R12.md` (revision 2) is approved and pushed. Follow its Section 6 with `src/grid_r12.py`, which
-  enforces the gates: pilots first, then the grid. Results go to the branch `r12-results`.
+- Round 11 (GPT-2 with Coconut on ProsQA) is finished: `REPORT_R11.md`, with `PREREG_R11_ERRATA.md`. The paper has not
+  been updated with it yet.
+- Round 12 stopped at its pilots: `REPORT_R12.md`. Run nothing more for it. A new attempt needs a new preregistration.
 - Before committing files from the cluster, replace the cluster username in every path with `$USER`.

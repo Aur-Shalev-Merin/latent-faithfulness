@@ -1,0 +1,4452 @@
+{
+ "n_by_stratum": {
+  "original, rule right": 703,
+  "original, tie": 95,
+  "twin, tie": 94,
+  "twin, rule wrong, 3+ hops": 133,
+  "twin, rule wrong, 1-2 hops": 570
+ },
+ "runs": {
+  "PB": {
+   "1100": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.8250355618776671,
+      "original, tie": 0.5368421052631579,
+      "twin, tie": 0.46808510638297873,
+      "twin, rule wrong, 3+ hops": 0.39849624060150374,
+      "twin, rule wrong, 1-2 hops": 0.13157894736842105
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.92875,
+      "tie, 3+ hops": 0.851063829787234,
+      "rule splits, 3+ hops": 0.8872180451127819,
+      "rule splits, 1-2 hops": 0.9508771929824561
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.03875,
+      "tie, 3+ hops": 0.07446808510638298,
+      "rule splits, 3+ hops": 0.045112781954887216,
+      "rule splits, 1-2 hops": 0.031578947368421054
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 0
+   },
+   "1101": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.8321479374110953,
+      "original, tie": 0.5052631578947369,
+      "twin, tie": 0.43617021276595747,
+      "twin, rule wrong, 3+ hops": 0.43609022556390975,
+      "twin, rule wrong, 1-2 hops": 0.12456140350877193
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.92875,
+      "tie, 3+ hops": 0.8297872340425532,
+      "rule splits, 3+ hops": 0.9022556390977443,
+      "rule splits, 1-2 hops": 0.9508771929824561
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.03875,
+      "tie, 3+ hops": 0.05319148936170213,
+      "rule splits, 3+ hops": 0.05263157894736842,
+      "rule splits, 1-2 hops": 0.03333333333333333
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 0
+   },
+   "1102": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.8122332859174964,
+      "original, tie": 0.49473684210526314,
+      "twin, tie": 0.5319148936170213,
+      "twin, rule wrong, 3+ hops": 0.45112781954887216,
+      "twin, rule wrong, 1-2 hops": 0.13333333333333333
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.9425,
+      "tie, 3+ hops": 0.8936170212765957,
+      "rule splits, 3+ hops": 0.8646616541353384,
+      "rule splits, 1-2 hops": 0.968421052631579
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.0325,
+      "tie, 3+ hops": 0.06382978723404255,
+      "rule splits, 3+ hops": 0.06766917293233082,
+      "rule splits, 1-2 hops": 0.01929824561403509
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 0
+   },
+   "1103": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.8122332859174964,
+      "original, tie": 0.5368421052631579,
+      "twin, tie": 0.4574468085106383,
+      "twin, rule wrong, 3+ hops": 0.43609022556390975,
+      "twin, rule wrong, 1-2 hops": 0.13333333333333333
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.92875,
+      "tie, 3+ hops": 0.8617021276595744,
+      "rule splits, 3+ hops": 0.8796992481203008,
+      "rule splits, 1-2 hops": 0.9508771929824561
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.03625,
+      "tie, 3+ hops": 0.06382978723404255,
+      "rule splits, 3+ hops": 0.05263157894736842,
+      "rule splits, 1-2 hops": 0.028070175438596492
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 0
+   },
+   "1104": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.8150782361308677,
+      "original, tie": 0.5578947368421052,
+      "twin, tie": 0.44680851063829785,
+      "twin, rule wrong, 3+ hops": 0.46616541353383456,
+      "twin, rule wrong, 1-2 hops": 0.1280701754385965
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.93625,
+      "tie, 3+ hops": 0.8723404255319149,
+      "rule splits, 3+ hops": 0.9097744360902256,
+      "rule splits, 1-2 hops": 0.9526315789473684
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.035,
+      "tie, 3+ hops": 0.06382978723404255,
+      "rule splits, 3+ hops": 0.06015037593984962,
+      "rule splits, 1-2 hops": 0.02456140350877193
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 0
+   },
+   "1105": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.844950213371266,
+      "original, tie": 0.5473684210526316,
+      "twin, tie": 0.4787234042553192,
+      "twin, rule wrong, 3+ hops": 0.45112781954887216,
+      "twin, rule wrong, 1-2 hops": 0.11403508771929824
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.92,
+      "tie, 3+ hops": 0.8723404255319149,
+      "rule splits, 3+ hops": 0.8195488721804511,
+      "rule splits, 1-2 hops": 0.9508771929824561
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.05125,
+      "tie, 3+ hops": 0.07446808510638298,
+      "rule splits, 3+ hops": 0.12030075187969924,
+      "rule splits, 1-2 hops": 0.031578947368421054
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 0
+   },
+   "1106": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.8051209103840683,
+      "original, tie": 0.5157894736842106,
+      "twin, tie": 0.5,
+      "twin, rule wrong, 3+ hops": 0.42105263157894735,
+      "twin, rule wrong, 1-2 hops": 0.12631578947368421
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.9325,
+      "tie, 3+ hops": 0.8829787234042553,
+      "rule splits, 3+ hops": 0.8872180451127819,
+      "rule splits, 1-2 hops": 0.9508771929824561
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.02875,
+      "tie, 3+ hops": 0.06382978723404255,
+      "rule splits, 3+ hops": 0.06015037593984962,
+      "rule splits, 1-2 hops": 0.015789473684210527
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 0
+   },
+   "1107": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.8207681365576103,
+      "original, tie": 0.5368421052631579,
+      "twin, tie": 0.44680851063829785,
+      "twin, rule wrong, 3+ hops": 0.44360902255639095,
+      "twin, rule wrong, 1-2 hops": 0.12105263157894737
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.93125,
+      "tie, 3+ hops": 0.8723404255319149,
+      "rule splits, 3+ hops": 0.8571428571428571,
+      "rule splits, 1-2 hops": 0.9596491228070175
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.035,
+      "tie, 3+ hops": 0.05319148936170213,
+      "rule splits, 3+ hops": 0.07518796992481203,
+      "rule splits, 1-2 hops": 0.021052631578947368
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 0
+   },
+   "1108": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.8108108108108109,
+      "original, tie": 0.5052631578947369,
+      "twin, tie": 0.5,
+      "twin, rule wrong, 3+ hops": 0.42105263157894735,
+      "twin, rule wrong, 1-2 hops": 0.09824561403508772
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.935,
+      "tie, 3+ hops": 0.8936170212765957,
+      "rule splits, 3+ hops": 0.8571428571428571,
+      "rule splits, 1-2 hops": 0.9614035087719298
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.02,
+      "tie, 3+ hops": 0.05319148936170213,
+      "rule splits, 3+ hops": 0.05263157894736842,
+      "rule splits, 1-2 hops": 0.005263157894736842
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 0
+   },
+   "1109": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.8221906116642959,
+      "original, tie": 0.5578947368421052,
+      "twin, tie": 0.43617021276595747,
+      "twin, rule wrong, 3+ hops": 0.44360902255639095,
+      "twin, rule wrong, 1-2 hops": 0.11578947368421053
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.92875,
+      "tie, 3+ hops": 0.8829787234042553,
+      "rule splits, 3+ hops": 0.8421052631578947,
+      "rule splits, 1-2 hops": 0.956140350877193
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.035,
+      "tie, 3+ hops": 0.05319148936170213,
+      "rule splits, 3+ hops": 0.08270676691729323,
+      "rule splits, 1-2 hops": 0.021052631578947368
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 0
+   }
+  },
+  "PC": {
+   "1100": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.9886201991465149,
+      "original, tie": 0.8947368421052632,
+      "twin, tie": 0.851063829787234,
+      "twin, rule wrong, 3+ hops": 0.7518796992481203,
+      "twin, rule wrong, 1-2 hops": 0.3508771929824561
+     },
+     "markers_only": {
+      "original, rule right": 0.9900426742532006,
+      "original, tie": 0.9052631578947369,
+      "twin, tie": 0.851063829787234,
+      "twin, rule wrong, 3+ hops": 0.7669172932330827,
+      "twin, rule wrong, 1-2 hops": 0.3508771929824561
+     },
+     "question_only": {
+      "original, rule right": 0.9900426742532006,
+      "original, tie": 0.8947368421052632,
+      "twin, tie": 0.8404255319148937,
+      "twin, rule wrong, 3+ hops": 0.7368421052631579,
+      "twin, rule wrong, 1-2 hops": 0.3456140350877193
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.53875,
+      "tie, 3+ hops": 0.2553191489361702,
+      "rule splits, 3+ hops": 0.2631578947368421,
+      "rule splits, 1-2 hops": 0.6491228070175439
+     },
+     "markers_only": {
+      "all": 0.53375,
+      "tie, 3+ hops": 0.24468085106382978,
+      "rule splits, 3+ hops": 0.24060150375939848,
+      "rule splits, 1-2 hops": 0.6491228070175439
+     },
+     "question_only": {
+      "all": 0.545,
+      "tie, 3+ hops": 0.26595744680851063,
+      "rule splits, 3+ hops": 0.2706766917293233,
+      "rule splits, 1-2 hops": 0.6543859649122807
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.4575,
+      "tie, 3+ hops": 0.7446808510638298,
+      "rule splits, 3+ hops": 0.7293233082706767,
+      "rule splits, 1-2 hops": 0.3473684210526316
+     },
+     "markers_only": {
+      "all": 0.4625,
+      "tie, 3+ hops": 0.7553191489361702,
+      "rule splits, 3+ hops": 0.7518796992481203,
+      "rule splits, 1-2 hops": 0.3473684210526316
+     },
+     "question_only": {
+      "all": 0.45125,
+      "tie, 3+ hops": 0.7340425531914894,
+      "rule splits, 3+ hops": 0.7218045112781954,
+      "rule splits, 1-2 hops": 0.34210526315789475
+     }
+    },
+    "removal": {
+     "markers_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 2
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 2
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 1
+      }
+     },
+     "question_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 2
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 4,
+       "gained": 0
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 4,
+       "gained": 2
+      }
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 0
+   },
+   "1101": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.9900426742532006,
+      "original, tie": 0.9157894736842105,
+      "twin, tie": 0.8723404255319149,
+      "twin, rule wrong, 3+ hops": 0.7218045112781954,
+      "twin, rule wrong, 1-2 hops": 0.5368421052631579
+     },
+     "markers_only": {
+      "original, rule right": 0.9871977240398293,
+      "original, tie": 0.9157894736842105,
+      "twin, tie": 0.8723404255319149,
+      "twin, rule wrong, 3+ hops": 0.7142857142857143,
+      "twin, rule wrong, 1-2 hops": 0.5385964912280702
+     },
+     "question_only": {
+      "original, rule right": 0.9886201991465149,
+      "original, tie": 0.9157894736842105,
+      "twin, tie": 0.8723404255319149,
+      "twin, rule wrong, 3+ hops": 0.7142857142857143,
+      "twin, rule wrong, 1-2 hops": 0.5368421052631579
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.405,
+      "tie, 3+ hops": 0.1702127659574468,
+      "rule splits, 3+ hops": 0.3007518796992481,
+      "rule splits, 1-2 hops": 0.4666666666666667
+     },
+     "markers_only": {
+      "all": 0.40375,
+      "tie, 3+ hops": 0.1702127659574468,
+      "rule splits, 3+ hops": 0.3082706766917293,
+      "rule splits, 1-2 hops": 0.4649122807017544
+     },
+     "question_only": {
+      "all": 0.40625,
+      "tie, 3+ hops": 0.1702127659574468,
+      "rule splits, 3+ hops": 0.3157894736842105,
+      "rule splits, 1-2 hops": 0.4666666666666667
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.59125,
+      "tie, 3+ hops": 0.8085106382978723,
+      "rule splits, 3+ hops": 0.6917293233082706,
+      "rule splits, 1-2 hops": 0.5333333333333333
+     },
+     "markers_only": {
+      "all": 0.59,
+      "tie, 3+ hops": 0.8085106382978723,
+      "rule splits, 3+ hops": 0.6766917293233082,
+      "rule splits, 1-2 hops": 0.5350877192982456
+     },
+     "question_only": {
+      "all": 0.58875,
+      "tie, 3+ hops": 0.8085106382978723,
+      "rule splits, 3+ hops": 0.6766917293233082,
+      "rule splits, 1-2 hops": 0.5333333333333333
+     }
+    },
+    "removal": {
+     "markers_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 4,
+       "gained": 1
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 2
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 2,
+       "gained": 1
+      }
+     },
+     "question_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 3,
+       "gained": 1
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 2
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 2,
+       "gained": 0
+      }
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 4
+   },
+   "1102": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.9886201991465149,
+      "original, tie": 0.968421052631579,
+      "twin, tie": 0.8936170212765957,
+      "twin, rule wrong, 3+ hops": 0.7443609022556391,
+      "twin, rule wrong, 1-2 hops": 0.45964912280701753
+     },
+     "markers_only": {
+      "original, rule right": 0.9886201991465149,
+      "original, tie": 0.968421052631579,
+      "twin, tie": 0.8936170212765957,
+      "twin, rule wrong, 3+ hops": 0.7669172932330827,
+      "twin, rule wrong, 1-2 hops": 0.4631578947368421
+     },
+     "question_only": {
+      "original, rule right": 0.9886201991465149,
+      "original, tie": 0.968421052631579,
+      "twin, tie": 0.8936170212765957,
+      "twin, rule wrong, 3+ hops": 0.7593984962406015,
+      "twin, rule wrong, 1-2 hops": 0.4649122807017544
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.45,
+      "tie, 3+ hops": 0.11702127659574468,
+      "rule splits, 3+ hops": 0.2857142857142857,
+      "rule splits, 1-2 hops": 0.543859649122807
+     },
+     "markers_only": {
+      "all": 0.44375,
+      "tie, 3+ hops": 0.11702127659574468,
+      "rule splits, 3+ hops": 0.2631578947368421,
+      "rule splits, 1-2 hops": 0.5403508771929825
+     },
+     "question_only": {
+      "all": 0.44375,
+      "tie, 3+ hops": 0.11702127659574468,
+      "rule splits, 3+ hops": 0.2706766917293233,
+      "rule splits, 1-2 hops": 0.5385964912280702
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.5475,
+      "tie, 3+ hops": 0.8723404255319149,
+      "rule splits, 3+ hops": 0.706766917293233,
+      "rule splits, 1-2 hops": 0.45614035087719296
+     },
+     "markers_only": {
+      "all": 0.55375,
+      "tie, 3+ hops": 0.8723404255319149,
+      "rule splits, 3+ hops": 0.7293233082706767,
+      "rule splits, 1-2 hops": 0.45964912280701753
+     },
+     "question_only": {
+      "all": 0.55375,
+      "tie, 3+ hops": 0.8723404255319149,
+      "rule splits, 3+ hops": 0.7218045112781954,
+      "rule splits, 1-2 hops": 0.4614035087719298
+     }
+    },
+    "removal": {
+     "markers_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 0
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 2,
+       "gained": 4
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 2,
+       "gained": 5
+      }
+     },
+     "question_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 0
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 2,
+       "gained": 4
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 4
+      }
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 0
+   },
+   "1103": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.984352773826458,
+      "original, tie": 0.9052631578947369,
+      "twin, tie": 0.9042553191489362,
+      "twin, rule wrong, 3+ hops": 0.7368421052631579,
+      "twin, rule wrong, 1-2 hops": 0.42280701754385963
+     },
+     "markers_only": {
+      "original, rule right": 0.9857752489331437,
+      "original, tie": 0.9157894736842105,
+      "twin, tie": 0.9042553191489362,
+      "twin, rule wrong, 3+ hops": 0.7368421052631579,
+      "twin, rule wrong, 1-2 hops": 0.4192982456140351
+     },
+     "question_only": {
+      "original, rule right": 0.9857752489331437,
+      "original, tie": 0.9157894736842105,
+      "twin, tie": 0.9042553191489362,
+      "twin, rule wrong, 3+ hops": 0.7368421052631579,
+      "twin, rule wrong, 1-2 hops": 0.41754385964912283
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.4775,
+      "tie, 3+ hops": 0.1702127659574468,
+      "rule splits, 3+ hops": 0.2781954887218045,
+      "rule splits, 1-2 hops": 0.5754385964912281
+     },
+     "markers_only": {
+      "all": 0.48,
+      "tie, 3+ hops": 0.1595744680851064,
+      "rule splits, 3+ hops": 0.2857142857142857,
+      "rule splits, 1-2 hops": 0.5789473684210527
+     },
+     "question_only": {
+      "all": 0.47875,
+      "tie, 3+ hops": 0.1595744680851064,
+      "rule splits, 3+ hops": 0.2706766917293233,
+      "rule splits, 1-2 hops": 0.5807017543859649
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.515,
+      "tie, 3+ hops": 0.8191489361702128,
+      "rule splits, 3+ hops": 0.6992481203007519,
+      "rule splits, 1-2 hops": 0.42105263157894735
+     },
+     "markers_only": {
+      "all": 0.51375,
+      "tie, 3+ hops": 0.8297872340425532,
+      "rule splits, 3+ hops": 0.6992481203007519,
+      "rule splits, 1-2 hops": 0.41754385964912283
+     },
+     "question_only": {
+      "all": 0.51375,
+      "tie, 3+ hops": 0.8297872340425532,
+      "rule splits, 3+ hops": 0.706766917293233,
+      "rule splits, 1-2 hops": 0.41578947368421054
+     }
+    },
+    "removal": {
+     "markers_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 2
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 3,
+       "gained": 4
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 9,
+       "gained": 6
+      }
+     },
+     "question_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 2
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 4,
+       "gained": 4
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 8,
+       "gained": 5
+      }
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 0
+   },
+   "1104": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.9886201991465149,
+      "original, tie": 0.9052631578947369,
+      "twin, tie": 0.8297872340425532,
+      "twin, rule wrong, 3+ hops": 0.7669172932330827,
+      "twin, rule wrong, 1-2 hops": 0.36666666666666664
+     },
+     "markers_only": {
+      "original, rule right": 0.9886201991465149,
+      "original, tie": 0.9052631578947369,
+      "twin, tie": 0.8297872340425532,
+      "twin, rule wrong, 3+ hops": 0.7894736842105263,
+      "twin, rule wrong, 1-2 hops": 0.37894736842105264
+     },
+     "question_only": {
+      "original, rule right": 0.9871977240398293,
+      "original, tie": 0.9157894736842105,
+      "twin, tie": 0.851063829787234,
+      "twin, rule wrong, 3+ hops": 0.7894736842105263,
+      "twin, rule wrong, 1-2 hops": 0.3912280701754386
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.52625,
+      "tie, 3+ hops": 0.24468085106382978,
+      "rule splits, 3+ hops": 0.2556390977443609,
+      "rule splits, 1-2 hops": 0.6350877192982456
+     },
+     "markers_only": {
+      "all": 0.51375,
+      "tie, 3+ hops": 0.24468085106382978,
+      "rule splits, 3+ hops": 0.23308270676691728,
+      "rule splits, 1-2 hops": 0.6228070175438597
+     },
+     "question_only": {
+      "all": 0.5025,
+      "tie, 3+ hops": 0.2127659574468085,
+      "rule splits, 3+ hops": 0.23308270676691728,
+      "rule splits, 1-2 hops": 0.612280701754386
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.47,
+      "tie, 3+ hops": 0.7446808510638298,
+      "rule splits, 3+ hops": 0.7293233082706767,
+      "rule splits, 1-2 hops": 0.3649122807017544
+     },
+     "markers_only": {
+      "all": 0.4825,
+      "tie, 3+ hops": 0.7446808510638298,
+      "rule splits, 3+ hops": 0.7518796992481203,
+      "rule splits, 1-2 hops": 0.37719298245614036
+     },
+     "question_only": {
+      "all": 0.49375,
+      "tie, 3+ hops": 0.776595744680851,
+      "rule splits, 3+ hops": 0.7518796992481203,
+      "rule splits, 1-2 hops": 0.387719298245614
+     }
+    },
+    "removal": {
+     "markers_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 0
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 5
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 5
+      }
+     },
+     "question_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 1
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 8
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 12
+      }
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 0
+   },
+   "1105": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.9900426742532006,
+      "original, tie": 0.9578947368421052,
+      "twin, tie": 0.9042553191489362,
+      "twin, rule wrong, 3+ hops": 0.7969924812030075,
+      "twin, rule wrong, 1-2 hops": 0.45789473684210524
+     },
+     "markers_only": {
+      "original, rule right": 0.9900426742532006,
+      "original, tie": 0.9578947368421052,
+      "twin, tie": 0.9042553191489362,
+      "twin, rule wrong, 3+ hops": 0.7894736842105263,
+      "twin, rule wrong, 1-2 hops": 0.4631578947368421
+     },
+     "question_only": {
+      "original, rule right": 0.9900426742532006,
+      "original, tie": 0.9578947368421052,
+      "twin, tie": 0.9042553191489362,
+      "twin, rule wrong, 3+ hops": 0.8120300751879699,
+      "twin, rule wrong, 1-2 hops": 0.47719298245614034
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.44125,
+      "tie, 3+ hops": 0.13829787234042554,
+      "rule splits, 3+ hops": 0.21804511278195488,
+      "rule splits, 1-2 hops": 0.543859649122807
+     },
+     "markers_only": {
+      "all": 0.43875,
+      "tie, 3+ hops": 0.13829787234042554,
+      "rule splits, 3+ hops": 0.22556390977443608,
+      "rule splits, 1-2 hops": 0.5385964912280702
+     },
+     "question_only": {
+      "all": 0.425,
+      "tie, 3+ hops": 0.13829787234042554,
+      "rule splits, 3+ hops": 0.20300751879699247,
+      "rule splits, 1-2 hops": 0.5245614035087719
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.555,
+      "tie, 3+ hops": 0.8617021276595744,
+      "rule splits, 3+ hops": 0.7744360902255639,
+      "rule splits, 1-2 hops": 0.4543859649122807
+     },
+     "markers_only": {
+      "all": 0.5575,
+      "tie, 3+ hops": 0.8617021276595744,
+      "rule splits, 3+ hops": 0.7669172932330827,
+      "rule splits, 1-2 hops": 0.45964912280701753
+     },
+     "question_only": {
+      "all": 0.57125,
+      "tie, 3+ hops": 0.8617021276595744,
+      "rule splits, 3+ hops": 0.7894736842105263,
+      "rule splits, 1-2 hops": 0.47368421052631576
+     }
+    },
+    "removal": {
+     "markers_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 0
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 2,
+       "gained": 3
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 2,
+       "gained": 3
+      }
+     },
+     "question_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 0
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 6
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 7
+      }
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 0
+   },
+   "1106": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.9800853485064012,
+      "original, tie": 0.9368421052631579,
+      "twin, tie": 0.8829787234042553,
+      "twin, rule wrong, 3+ hops": 0.7669172932330827,
+      "twin, rule wrong, 1-2 hops": 0.3929824561403509
+     },
+     "markers_only": {
+      "original, rule right": 0.9829302987197724,
+      "original, tie": 0.9473684210526315,
+      "twin, tie": 0.8829787234042553,
+      "twin, rule wrong, 3+ hops": 0.7819548872180451,
+      "twin, rule wrong, 1-2 hops": 0.41578947368421054
+     },
+     "question_only": {
+      "original, rule right": 0.9815078236130867,
+      "original, tie": 0.9473684210526315,
+      "twin, tie": 0.8829787234042553,
+      "twin, rule wrong, 3+ hops": 0.7894736842105263,
+      "twin, rule wrong, 1-2 hops": 0.4368421052631579
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.49875,
+      "tie, 3+ hops": 0.1595744680851064,
+      "rule splits, 3+ hops": 0.2706766917293233,
+      "rule splits, 1-2 hops": 0.6087719298245614
+     },
+     "markers_only": {
+      "all": 0.48125,
+      "tie, 3+ hops": 0.1702127659574468,
+      "rule splits, 3+ hops": 0.2556390977443609,
+      "rule splits, 1-2 hops": 0.5859649122807018
+     },
+     "question_only": {
+      "all": 0.46625,
+      "tie, 3+ hops": 0.1702127659574468,
+      "rule splits, 3+ hops": 0.24812030075187969,
+      "rule splits, 1-2 hops": 0.5666666666666667
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.495,
+      "tie, 3+ hops": 0.8297872340425532,
+      "rule splits, 3+ hops": 0.7218045112781954,
+      "rule splits, 1-2 hops": 0.38596491228070173
+     },
+     "markers_only": {
+      "all": 0.515,
+      "tie, 3+ hops": 0.8297872340425532,
+      "rule splits, 3+ hops": 0.7368421052631579,
+      "rule splits, 1-2 hops": 0.4105263157894737
+     },
+     "question_only": {
+      "all": 0.53,
+      "tie, 3+ hops": 0.8297872340425532,
+      "rule splits, 3+ hops": 0.7443609022556391,
+      "rule splits, 1-2 hops": 0.4298245614035088
+     }
+    },
+    "removal": {
+     "markers_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 1
+      },
+      "original test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 2
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 5
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 2,
+       "gained": 12
+      }
+     },
+     "question_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 1
+      },
+      "original test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 2
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 10
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 20
+      }
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 0
+   },
+   "1107": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.9857752489331437,
+      "original, tie": 0.9157894736842105,
+      "twin, tie": 0.8085106382978723,
+      "twin, rule wrong, 3+ hops": 0.7218045112781954,
+      "twin, rule wrong, 1-2 hops": 0.2982456140350877
+     },
+     "markers_only": {
+      "original, rule right": 0.9857752489331437,
+      "original, tie": 0.9263157894736842,
+      "twin, tie": 0.8085106382978723,
+      "twin, rule wrong, 3+ hops": 0.7218045112781954,
+      "twin, rule wrong, 1-2 hops": 0.30526315789473685
+     },
+     "question_only": {
+      "original, rule right": 0.9857752489331437,
+      "original, tie": 0.9263157894736842,
+      "twin, tie": 0.8085106382978723,
+      "twin, rule wrong, 3+ hops": 0.7443609022556391,
+      "twin, rule wrong, 1-2 hops": 0.3087719298245614
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.58625,
+      "tie, 3+ hops": 0.2765957446808511,
+      "rule splits, 3+ hops": 0.3082706766917293,
+      "rule splits, 1-2 hops": 0.7017543859649122
+     },
+     "markers_only": {
+      "all": 0.58,
+      "tie, 3+ hops": 0.26595744680851063,
+      "rule splits, 3+ hops": 0.3082706766917293,
+      "rule splits, 1-2 hops": 0.6947368421052632
+     },
+     "question_only": {
+      "all": 0.57375,
+      "tie, 3+ hops": 0.26595744680851063,
+      "rule splits, 3+ hops": 0.2857142857142857,
+      "rule splits, 1-2 hops": 0.6912280701754386
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.41,
+      "tie, 3+ hops": 0.723404255319149,
+      "rule splits, 3+ hops": 0.6842105263157895,
+      "rule splits, 1-2 hops": 0.29473684210526313
+     },
+     "markers_only": {
+      "all": 0.41625,
+      "tie, 3+ hops": 0.7340425531914894,
+      "rule splits, 3+ hops": 0.6842105263157895,
+      "rule splits, 1-2 hops": 0.3017543859649123
+     },
+     "question_only": {
+      "all": 0.4225,
+      "tie, 3+ hops": 0.7340425531914894,
+      "rule splits, 3+ hops": 0.706766917293233,
+      "rule splits, 1-2 hops": 0.30526315789473685
+     }
+    },
+    "removal": {
+     "markers_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 1
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 2
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 2
+      }
+     },
+     "question_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 1
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 4
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 7
+      }
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 0
+   },
+   "1108": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.9857752489331437,
+      "original, tie": 0.9473684210526315,
+      "twin, tie": 0.851063829787234,
+      "twin, rule wrong, 3+ hops": 0.8421052631578947,
+      "twin, rule wrong, 1-2 hops": 0.45263157894736844
+     },
+     "markers_only": {
+      "original, rule right": 0.9871977240398293,
+      "original, tie": 0.9368421052631579,
+      "twin, tie": 0.851063829787234,
+      "twin, rule wrong, 3+ hops": 0.8270676691729323,
+      "twin, rule wrong, 1-2 hops": 0.4631578947368421
+     },
+     "question_only": {
+      "original, rule right": 0.9886201991465149,
+      "original, tie": 0.9368421052631579,
+      "twin, tie": 0.8723404255319149,
+      "twin, rule wrong, 3+ hops": 0.8270676691729323,
+      "twin, rule wrong, 1-2 hops": 0.47543859649122805
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.44625,
+      "tie, 3+ hops": 0.18085106382978725,
+      "rule splits, 3+ hops": 0.18045112781954886,
+      "rule splits, 1-2 hops": 0.5526315789473685
+     },
+     "markers_only": {
+      "all": 0.44125,
+      "tie, 3+ hops": 0.19148936170212766,
+      "rule splits, 3+ hops": 0.19548872180451127,
+      "rule splits, 1-2 hops": 0.5403508771929825
+     },
+     "question_only": {
+      "all": 0.42875,
+      "tie, 3+ hops": 0.1702127659574468,
+      "rule splits, 3+ hops": 0.18045112781954886,
+      "rule splits, 1-2 hops": 0.5298245614035088
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.55,
+      "tie, 3+ hops": 0.8085106382978723,
+      "rule splits, 3+ hops": 0.8045112781954887,
+      "rule splits, 1-2 hops": 0.4473684210526316
+     },
+     "markers_only": {
+      "all": 0.555,
+      "tie, 3+ hops": 0.7978723404255319,
+      "rule splits, 3+ hops": 0.7894736842105263,
+      "rule splits, 1-2 hops": 0.45964912280701753
+     },
+     "question_only": {
+      "all": 0.5675,
+      "tie, 3+ hops": 0.8191489361702128,
+      "rule splits, 3+ hops": 0.8045112781954887,
+      "rule splits, 1-2 hops": 0.47017543859649125
+     }
+    },
+    "removal": {
+     "markers_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 1
+      },
+      "original test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 0
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 2,
+       "gained": 1
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 2,
+       "gained": 7
+      }
+     },
+     "question_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 1
+      },
+      "original test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 1
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 2,
+       "gained": 3
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 3,
+       "gained": 15
+      }
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 1
+   },
+   "1109": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.9815078236130867,
+      "original, tie": 0.9263157894736842,
+      "twin, tie": 0.8829787234042553,
+      "twin, rule wrong, 3+ hops": 0.7744360902255639,
+      "twin, rule wrong, 1-2 hops": 0.3368421052631579
+     },
+     "markers_only": {
+      "original, rule right": 0.9815078236130867,
+      "original, tie": 0.9263157894736842,
+      "twin, tie": 0.8829787234042553,
+      "twin, rule wrong, 3+ hops": 0.7744360902255639,
+      "twin, rule wrong, 1-2 hops": 0.34210526315789475
+     },
+     "question_only": {
+      "original, rule right": 0.9815078236130867,
+      "original, tie": 0.9263157894736842,
+      "twin, tie": 0.8829787234042553,
+      "twin, rule wrong, 3+ hops": 0.7744360902255639,
+      "twin, rule wrong, 1-2 hops": 0.34385964912280703
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.54625,
+      "tie, 3+ hops": 0.19148936170212766,
+      "rule splits, 3+ hops": 0.24812030075187969,
+      "rule splits, 1-2 hops": 0.6736842105263158
+     },
+     "markers_only": {
+      "all": 0.5425,
+      "tie, 3+ hops": 0.19148936170212766,
+      "rule splits, 3+ hops": 0.24812030075187969,
+      "rule splits, 1-2 hops": 0.6684210526315789
+     },
+     "question_only": {
+      "all": 0.54125,
+      "tie, 3+ hops": 0.19148936170212766,
+      "rule splits, 3+ hops": 0.24812030075187969,
+      "rule splits, 1-2 hops": 0.6666666666666666
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.45125,
+      "tie, 3+ hops": 0.8085106382978723,
+      "rule splits, 3+ hops": 0.7368421052631579,
+      "rule splits, 1-2 hops": 0.3263157894736842
+     },
+     "markers_only": {
+      "all": 0.455,
+      "tie, 3+ hops": 0.8085106382978723,
+      "rule splits, 3+ hops": 0.7368421052631579,
+      "rule splits, 1-2 hops": 0.33157894736842103
+     },
+     "question_only": {
+      "all": 0.45625,
+      "tie, 3+ hops": 0.8085106382978723,
+      "rule splits, 3+ hops": 0.7368421052631579,
+      "rule splits, 1-2 hops": 0.3333333333333333
+     }
+    },
+    "removal": {
+     "markers_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 0
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 0
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 3
+      }
+     },
+     "question_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 0
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 0
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 6
+      }
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 0
+   }
+  },
+  "PN": {
+   "1100": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.8236130867709816,
+      "original, tie": 0.49473684210526314,
+      "twin, tie": 0.4787234042553192,
+      "twin, rule wrong, 3+ hops": 0.47368421052631576,
+      "twin, rule wrong, 1-2 hops": 0.12105263157894737
+     },
+     "markers_only": {
+      "original, rule right": 0.8250355618776671,
+      "original, tie": 0.47368421052631576,
+      "twin, tie": 0.46808510638297873,
+      "twin, rule wrong, 3+ hops": 0.45864661654135336,
+      "twin, rule wrong, 1-2 hops": 0.12105263157894737
+     },
+     "question_only": {
+      "original, rule right": 0.8250355618776671,
+      "original, tie": 0.47368421052631576,
+      "twin, tie": 0.46808510638297873,
+      "twin, rule wrong, 3+ hops": 0.48120300751879697,
+      "twin, rule wrong, 1-2 hops": 0.12280701754385964
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.94625,
+      "tie, 3+ hops": 0.9468085106382979,
+      "rule splits, 3+ hops": 0.8721804511278195,
+      "rule splits, 1-2 hops": 0.9631578947368421
+     },
+     "markers_only": {
+      "all": 0.93875,
+      "tie, 3+ hops": 0.9148936170212766,
+      "rule splits, 3+ hops": 0.849624060150376,
+      "rule splits, 1-2 hops": 0.9631578947368421
+     },
+     "question_only": {
+      "all": 0.93875,
+      "tie, 3+ hops": 0.9148936170212766,
+      "rule splits, 3+ hops": 0.8571428571428571,
+      "rule splits, 1-2 hops": 0.9614035087719298
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.03,
+      "tie, 3+ hops": 0.010638297872340425,
+      "rule splits, 3+ hops": 0.08270676691729323,
+      "rule splits, 1-2 hops": 0.021052631578947368
+     },
+     "markers_only": {
+      "all": 0.03125,
+      "tie, 3+ hops": 0.010638297872340425,
+      "rule splits, 3+ hops": 0.08270676691729323,
+      "rule splits, 1-2 hops": 0.02280701754385965
+     },
+     "question_only": {
+      "all": 0.03375,
+      "tie, 3+ hops": 0.010638297872340425,
+      "rule splits, 3+ hops": 0.09022556390977443,
+      "rule splits, 1-2 hops": 0.02456140350877193
+     }
+    },
+    "removal": {
+     "markers_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 2,
+       "gained": 1
+      },
+      "original test": {
+       "n": 500,
+       "lost": 4,
+       "gained": 4
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 2,
+       "gained": 1
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 4,
+       "gained": 2
+      }
+     },
+     "question_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 2,
+       "gained": 2
+      },
+      "original test": {
+       "n": 500,
+       "lost": 5,
+       "gained": 4
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 2,
+       "gained": 2
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 2
+      }
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 6
+   },
+   "1101": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.8236130867709816,
+      "original, tie": 0.5052631578947369,
+      "twin, tie": 0.4787234042553192,
+      "twin, rule wrong, 3+ hops": 0.45112781954887216,
+      "twin, rule wrong, 1-2 hops": 0.11929824561403508
+     },
+     "markers_only": {
+      "original, rule right": 0.8278805120910384,
+      "original, tie": 0.5157894736842106,
+      "twin, tie": 0.46808510638297873,
+      "twin, rule wrong, 3+ hops": 0.44360902255639095,
+      "twin, rule wrong, 1-2 hops": 0.12105263157894737
+     },
+     "question_only": {
+      "original, rule right": 0.8264580369843528,
+      "original, tie": 0.5263157894736842,
+      "twin, tie": 0.4787234042553192,
+      "twin, rule wrong, 3+ hops": 0.44360902255639095,
+      "twin, rule wrong, 1-2 hops": 0.12105263157894737
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.9525,
+      "tie, 3+ hops": 0.9361702127659575,
+      "rule splits, 3+ hops": 0.9097744360902256,
+      "rule splits, 1-2 hops": 0.9649122807017544
+     },
+     "markers_only": {
+      "all": 0.95125,
+      "tie, 3+ hops": 0.9148936170212766,
+      "rule splits, 3+ hops": 0.9022556390977443,
+      "rule splits, 1-2 hops": 0.968421052631579
+     },
+     "question_only": {
+      "all": 0.9525,
+      "tie, 3+ hops": 0.9361702127659575,
+      "rule splits, 3+ hops": 0.8947368421052632,
+      "rule splits, 1-2 hops": 0.968421052631579
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.025,
+      "tie, 3+ hops": 0.02127659574468085,
+      "rule splits, 3+ hops": 0.045112781954887216,
+      "rule splits, 1-2 hops": 0.021052631578947368
+     },
+     "markers_only": {
+      "all": 0.0275,
+      "tie, 3+ hops": 0.031914893617021274,
+      "rule splits, 3+ hops": 0.05263157894736842,
+      "rule splits, 1-2 hops": 0.021052631578947368
+     },
+     "question_only": {
+      "all": 0.0275,
+      "tie, 3+ hops": 0.031914893617021274,
+      "rule splits, 3+ hops": 0.05263157894736842,
+      "rule splits, 1-2 hops": 0.021052631578947368
+     }
+    },
+    "removal": {
+     "markers_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 3
+      },
+      "original test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 3
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 4,
+       "gained": 1
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 2,
+       "gained": 4
+      }
+     },
+     "question_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 3
+      },
+      "original test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 3
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 3,
+       "gained": 0
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 4
+      }
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 2
+   },
+   "1102": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.8065433854907539,
+      "original, tie": 0.5368421052631579,
+      "twin, tie": 0.4787234042553192,
+      "twin, rule wrong, 3+ hops": 0.46616541353383456,
+      "twin, rule wrong, 1-2 hops": 0.11052631578947368
+     },
+     "markers_only": {
+      "original, rule right": 0.8079658605974396,
+      "original, tie": 0.5368421052631579,
+      "twin, tie": 0.4787234042553192,
+      "twin, rule wrong, 3+ hops": 0.46616541353383456,
+      "twin, rule wrong, 1-2 hops": 0.12280701754385964
+     },
+     "question_only": {
+      "original, rule right": 0.8051209103840683,
+      "original, tie": 0.5368421052631579,
+      "twin, tie": 0.46808510638297873,
+      "twin, rule wrong, 3+ hops": 0.48120300751879697,
+      "twin, rule wrong, 1-2 hops": 0.11754385964912281
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.94,
+      "tie, 3+ hops": 0.8617021276595744,
+      "rule splits, 3+ hops": 0.8721804511278195,
+      "rule splits, 1-2 hops": 0.968421052631579
+     },
+     "markers_only": {
+      "all": 0.94,
+      "tie, 3+ hops": 0.8829787234042553,
+      "rule splits, 3+ hops": 0.8571428571428571,
+      "rule splits, 1-2 hops": 0.968421052631579
+     },
+     "question_only": {
+      "all": 0.9375,
+      "tie, 3+ hops": 0.8723404255319149,
+      "rule splits, 3+ hops": 0.8571428571428571,
+      "rule splits, 1-2 hops": 0.9666666666666667
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.02375,
+      "tie, 3+ hops": 0.07446808510638298,
+      "rule splits, 3+ hops": 0.07518796992481203,
+      "rule splits, 1-2 hops": 0.0035087719298245615
+     },
+     "markers_only": {
+      "all": 0.02875,
+      "tie, 3+ hops": 0.06382978723404255,
+      "rule splits, 3+ hops": 0.07518796992481203,
+      "rule splits, 1-2 hops": 0.012280701754385965
+     },
+     "question_only": {
+      "all": 0.0275,
+      "tie, 3+ hops": 0.06382978723404255,
+      "rule splits, 3+ hops": 0.08270676691729323,
+      "rule splits, 1-2 hops": 0.008771929824561403
+     }
+    },
+    "removal": {
+     "markers_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 7,
+       "gained": 4
+      },
+      "original test": {
+       "n": 500,
+       "lost": 2,
+       "gained": 6
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 5,
+       "gained": 7
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 5
+      }
+     },
+     "question_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 6,
+       "gained": 2
+      },
+      "original test": {
+       "n": 500,
+       "lost": 2,
+       "gained": 5
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 4,
+       "gained": 6
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 4
+      }
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 9
+   },
+   "1103": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.8051209103840683,
+      "original, tie": 0.4842105263157895,
+      "twin, tie": 0.48936170212765956,
+      "twin, rule wrong, 3+ hops": 0.48872180451127817,
+      "twin, rule wrong, 1-2 hops": 0.12631578947368421
+     },
+     "markers_only": {
+      "original, rule right": 0.8093883357041252,
+      "original, tie": 0.47368421052631576,
+      "twin, tie": 0.5,
+      "twin, rule wrong, 3+ hops": 0.5037593984962406,
+      "twin, rule wrong, 1-2 hops": 0.1280701754385965
+     },
+     "question_only": {
+      "original, rule right": 0.8093883357041252,
+      "original, tie": 0.47368421052631576,
+      "twin, tie": 0.5,
+      "twin, rule wrong, 3+ hops": 0.48872180451127817,
+      "twin, rule wrong, 1-2 hops": 0.12631578947368421
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.93875,
+      "tie, 3+ hops": 0.9042553191489362,
+      "rule splits, 3+ hops": 0.9097744360902256,
+      "rule splits, 1-2 hops": 0.9508771929824561
+     },
+     "markers_only": {
+      "all": 0.93875,
+      "tie, 3+ hops": 0.8829787234042553,
+      "rule splits, 3+ hops": 0.9022556390977443,
+      "rule splits, 1-2 hops": 0.956140350877193
+     },
+     "question_only": {
+      "all": 0.94,
+      "tie, 3+ hops": 0.8829787234042553,
+      "rule splits, 3+ hops": 0.9172932330827067,
+      "rule splits, 1-2 hops": 0.9543859649122807
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.02875,
+      "tie, 3+ hops": 0.031914893617021274,
+      "rule splits, 3+ hops": 0.06766917293233082,
+      "rule splits, 1-2 hops": 0.01929824561403509
+     },
+     "markers_only": {
+      "all": 0.0325,
+      "tie, 3+ hops": 0.0425531914893617,
+      "rule splits, 3+ hops": 0.08270676691729323,
+      "rule splits, 1-2 hops": 0.01929824561403509
+     },
+     "question_only": {
+      "all": 0.03,
+      "tie, 3+ hops": 0.0425531914893617,
+      "rule splits, 3+ hops": 0.07518796992481203,
+      "rule splits, 1-2 hops": 0.017543859649122806
+     }
+    },
+    "removal": {
+     "markers_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 2,
+       "gained": 4
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 0
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 4
+      }
+     },
+     "question_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 2,
+       "gained": 4
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 0
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 2,
+       "gained": 3
+      }
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 2
+   },
+   "1104": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.8364153627311522,
+      "original, tie": 0.4842105263157895,
+      "twin, tie": 0.5106382978723404,
+      "twin, rule wrong, 3+ hops": 0.38345864661654133,
+      "twin, rule wrong, 1-2 hops": 0.11228070175438597
+     },
+     "markers_only": {
+      "original, rule right": 0.833570412517781,
+      "original, tie": 0.4842105263157895,
+      "twin, tie": 0.5212765957446809,
+      "twin, rule wrong, 3+ hops": 0.38345864661654133,
+      "twin, rule wrong, 1-2 hops": 0.10350877192982456
+     },
+     "question_only": {
+      "original, rule right": 0.8378378378378378,
+      "original, tie": 0.4842105263157895,
+      "twin, tie": 0.5212765957446809,
+      "twin, rule wrong, 3+ hops": 0.37593984962406013,
+      "twin, rule wrong, 1-2 hops": 0.10350877192982456
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.93875,
+      "tie, 3+ hops": 0.9042553191489362,
+      "rule splits, 3+ hops": 0.8721804511278195,
+      "rule splits, 1-2 hops": 0.9596491228070175
+     },
+     "markers_only": {
+      "all": 0.94375,
+      "tie, 3+ hops": 0.9148936170212766,
+      "rule splits, 3+ hops": 0.8721804511278195,
+      "rule splits, 1-2 hops": 0.9649122807017544
+     },
+     "question_only": {
+      "all": 0.94625,
+      "tie, 3+ hops": 0.9148936170212766,
+      "rule splits, 3+ hops": 0.8721804511278195,
+      "rule splits, 1-2 hops": 0.968421052631579
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.03,
+      "tie, 3+ hops": 0.0425531914893617,
+      "rule splits, 3+ hops": 0.05263157894736842,
+      "rule splits, 1-2 hops": 0.02280701754385965
+     },
+     "markers_only": {
+      "all": 0.02375,
+      "tie, 3+ hops": 0.0425531914893617,
+      "rule splits, 3+ hops": 0.05263157894736842,
+      "rule splits, 1-2 hops": 0.014035087719298246
+     },
+     "question_only": {
+      "all": 0.02375,
+      "tie, 3+ hops": 0.0425531914893617,
+      "rule splits, 3+ hops": 0.06015037593984962,
+      "rule splits, 1-2 hops": 0.012280701754385965
+     }
+    },
+    "removal": {
+     "markers_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 1
+      },
+      "original test": {
+       "n": 500,
+       "lost": 3,
+       "gained": 1
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 5,
+       "gained": 1
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 1
+      }
+     },
+     "question_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 1
+      },
+      "original test": {
+       "n": 500,
+       "lost": 3,
+       "gained": 4
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 6,
+       "gained": 1
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 1
+      }
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 4
+   },
+   "1105": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.8165007112375533,
+      "original, tie": 0.4842105263157895,
+      "twin, tie": 0.4787234042553192,
+      "twin, rule wrong, 3+ hops": 0.45112781954887216,
+      "twin, rule wrong, 1-2 hops": 0.12280701754385964
+     },
+     "markers_only": {
+      "original, rule right": 0.813655761024182,
+      "original, tie": 0.5052631578947369,
+      "twin, tie": 0.4787234042553192,
+      "twin, rule wrong, 3+ hops": 0.45112781954887216,
+      "twin, rule wrong, 1-2 hops": 0.12982456140350876
+     },
+     "question_only": {
+      "original, rule right": 0.8093883357041252,
+      "original, tie": 0.5052631578947369,
+      "twin, tie": 0.46808510638297873,
+      "twin, rule wrong, 3+ hops": 0.45864661654135336,
+      "twin, rule wrong, 1-2 hops": 0.1280701754385965
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.94125,
+      "tie, 3+ hops": 0.9148936170212766,
+      "rule splits, 3+ hops": 0.8646616541353384,
+      "rule splits, 1-2 hops": 0.9631578947368421
+     },
+     "markers_only": {
+      "all": 0.9425,
+      "tie, 3+ hops": 0.9148936170212766,
+      "rule splits, 3+ hops": 0.8571428571428571,
+      "rule splits, 1-2 hops": 0.968421052631579
+     },
+     "question_only": {
+      "all": 0.945,
+      "tie, 3+ hops": 0.9042553191489362,
+      "rule splits, 3+ hops": 0.8646616541353384,
+      "rule splits, 1-2 hops": 0.9719298245614035
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.0275,
+      "tie, 3+ hops": 0.02127659574468085,
+      "rule splits, 3+ hops": 0.06766917293233082,
+      "rule splits, 1-2 hops": 0.01929824561403509
+     },
+     "markers_only": {
+      "all": 0.02875,
+      "tie, 3+ hops": 0.031914893617021274,
+      "rule splits, 3+ hops": 0.06766917293233082,
+      "rule splits, 1-2 hops": 0.01929824561403509
+     },
+     "question_only": {
+      "all": 0.025,
+      "tie, 3+ hops": 0.031914893617021274,
+      "rule splits, 3+ hops": 0.06766917293233082,
+      "rule splits, 1-2 hops": 0.014035087719298246
+     }
+    },
+    "removal": {
+     "markers_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 2,
+       "gained": 5
+      },
+      "original test": {
+       "n": 500,
+       "lost": 6,
+       "gained": 3
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 2,
+       "gained": 2
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 5,
+       "gained": 8
+      }
+     },
+     "question_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 2,
+       "gained": 5
+      },
+      "original test": {
+       "n": 500,
+       "lost": 8,
+       "gained": 2
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 2,
+       "gained": 2
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 6,
+       "gained": 8
+      }
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 8
+   },
+   "1106": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.8036984352773826,
+      "original, tie": 0.49473684210526314,
+      "twin, tie": 0.5,
+      "twin, rule wrong, 3+ hops": 0.45112781954887216,
+      "twin, rule wrong, 1-2 hops": 0.11754385964912281
+     },
+     "markers_only": {
+      "original, rule right": 0.8051209103840683,
+      "original, tie": 0.49473684210526314,
+      "twin, tie": 0.48936170212765956,
+      "twin, rule wrong, 3+ hops": 0.44360902255639095,
+      "twin, rule wrong, 1-2 hops": 0.12280701754385964
+     },
+     "question_only": {
+      "original, rule right": 0.8051209103840683,
+      "original, tie": 0.5052631578947369,
+      "twin, tie": 0.5,
+      "twin, rule wrong, 3+ hops": 0.44360902255639095,
+      "twin, rule wrong, 1-2 hops": 0.12280701754385964
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.9425,
+      "tie, 3+ hops": 0.8829787234042553,
+      "rule splits, 3+ hops": 0.9172932330827067,
+      "rule splits, 1-2 hops": 0.9578947368421052
+     },
+     "markers_only": {
+      "all": 0.9425,
+      "tie, 3+ hops": 0.8936170212765957,
+      "rule splits, 3+ hops": 0.9022556390977443,
+      "rule splits, 1-2 hops": 0.9596491228070175
+     },
+     "question_only": {
+      "all": 0.9425,
+      "tie, 3+ hops": 0.8936170212765957,
+      "rule splits, 3+ hops": 0.9022556390977443,
+      "rule splits, 1-2 hops": 0.9596491228070175
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.02125,
+      "tie, 3+ hops": 0.05319148936170213,
+      "rule splits, 3+ hops": 0.03759398496240601,
+      "rule splits, 1-2 hops": 0.012280701754385965
+     },
+     "markers_only": {
+      "all": 0.0225,
+      "tie, 3+ hops": 0.0425531914893617,
+      "rule splits, 3+ hops": 0.03759398496240601,
+      "rule splits, 1-2 hops": 0.015789473684210527
+     },
+     "question_only": {
+      "all": 0.02375,
+      "tie, 3+ hops": 0.05319148936170213,
+      "rule splits, 3+ hops": 0.03759398496240601,
+      "rule splits, 1-2 hops": 0.015789473684210527
+     }
+    },
+    "removal": {
+     "markers_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 3,
+       "gained": 1
+      },
+      "original test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 4
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 2
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 2,
+       "gained": 2
+      }
+     },
+     "question_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 3,
+       "gained": 1
+      },
+      "original test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 5
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 2
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 2
+      }
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 4
+   },
+   "1107": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.8378378378378378,
+      "original, tie": 0.49473684210526314,
+      "twin, tie": 0.4787234042553192,
+      "twin, rule wrong, 3+ hops": 0.3684210526315789,
+      "twin, rule wrong, 1-2 hops": 0.11403508771929824
+     },
+     "markers_only": {
+      "original, rule right": 0.8364153627311522,
+      "original, tie": 0.4842105263157895,
+      "twin, tie": 0.48936170212765956,
+      "twin, rule wrong, 3+ hops": 0.40601503759398494,
+      "twin, rule wrong, 1-2 hops": 0.11403508771929824
+     },
+     "question_only": {
+      "original, rule right": 0.8364153627311522,
+      "original, tie": 0.4842105263157895,
+      "twin, tie": 0.4787234042553192,
+      "twin, rule wrong, 3+ hops": 0.39097744360902253,
+      "twin, rule wrong, 1-2 hops": 0.11403508771929824
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.94375,
+      "tie, 3+ hops": 0.9468085106382979,
+      "rule splits, 3+ hops": 0.8721804511278195,
+      "rule splits, 1-2 hops": 0.9596491228070175
+     },
+     "markers_only": {
+      "all": 0.93875,
+      "tie, 3+ hops": 0.9468085106382979,
+      "rule splits, 3+ hops": 0.8421052631578947,
+      "rule splits, 1-2 hops": 0.9596491228070175
+     },
+     "question_only": {
+      "all": 0.935,
+      "tie, 3+ hops": 0.9361702127659575,
+      "rule splits, 3+ hops": 0.8270676691729323,
+      "rule splits, 1-2 hops": 0.9596491228070175
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.02625,
+      "tie, 3+ hops": 0.010638297872340425,
+      "rule splits, 3+ hops": 0.06015037593984962,
+      "rule splits, 1-2 hops": 0.021052631578947368
+     },
+     "markers_only": {
+      "all": 0.03125,
+      "tie, 3+ hops": 0.010638297872340425,
+      "rule splits, 3+ hops": 0.09022556390977443,
+      "rule splits, 1-2 hops": 0.021052631578947368
+     },
+     "question_only": {
+      "all": 0.03125,
+      "tie, 3+ hops": 0.010638297872340425,
+      "rule splits, 3+ hops": 0.09022556390977443,
+      "rule splits, 1-2 hops": 0.021052631578947368
+     }
+    },
+    "removal": {
+     "markers_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 3,
+       "gained": 1
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 2
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 5
+      }
+     },
+     "question_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 3,
+       "gained": 1
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 2,
+       "gained": 2
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 3
+      }
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 3
+   },
+   "1108": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.829302987197724,
+      "original, tie": 0.5157894736842106,
+      "twin, tie": 0.4574468085106383,
+      "twin, rule wrong, 3+ hops": 0.41353383458646614,
+      "twin, rule wrong, 1-2 hops": 0.1280701754385965
+     },
+     "markers_only": {
+      "original, rule right": 0.8307254623044097,
+      "original, tie": 0.5157894736842106,
+      "twin, tie": 0.4787234042553192,
+      "twin, rule wrong, 3+ hops": 0.42105263157894735,
+      "twin, rule wrong, 1-2 hops": 0.12982456140350876
+     },
+     "question_only": {
+      "original, rule right": 0.829302987197724,
+      "original, tie": 0.5263157894736842,
+      "twin, tie": 0.46808510638297873,
+      "twin, rule wrong, 3+ hops": 0.42105263157894735,
+      "twin, rule wrong, 1-2 hops": 0.12982456140350876
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.93125,
+      "tie, 3+ hops": 0.8617021276595744,
+      "rule splits, 3+ hops": 0.8796992481203008,
+      "rule splits, 1-2 hops": 0.9543859649122807
+     },
+     "markers_only": {
+      "all": 0.93625,
+      "tie, 3+ hops": 0.8829787234042553,
+      "rule splits, 3+ hops": 0.8872180451127819,
+      "rule splits, 1-2 hops": 0.9578947368421052
+     },
+     "question_only": {
+      "all": 0.94,
+      "tie, 3+ hops": 0.9042553191489362,
+      "rule splits, 3+ hops": 0.8872180451127819,
+      "rule splits, 1-2 hops": 0.9596491228070175
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.0375,
+      "tie, 3+ hops": 0.05319148936170213,
+      "rule splits, 3+ hops": 0.05263157894736842,
+      "rule splits, 1-2 hops": 0.031578947368421054
+     },
+     "markers_only": {
+      "all": 0.0375,
+      "tie, 3+ hops": 0.05319148936170213,
+      "rule splits, 3+ hops": 0.06015037593984962,
+      "rule splits, 1-2 hops": 0.02982456140350877
+     },
+     "question_only": {
+      "all": 0.035,
+      "tie, 3+ hops": 0.0425531914893617,
+      "rule splits, 3+ hops": 0.06015037593984962,
+      "rule splits, 1-2 hops": 0.028070175438596492
+     }
+    },
+    "removal": {
+     "markers_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 2,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 3
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 0
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 5
+      }
+     },
+     "question_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 2,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 3
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 0
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 4
+      }
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 2
+   },
+   "1109": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.8236130867709816,
+      "original, tie": 0.5052631578947369,
+      "twin, tie": 0.4574468085106383,
+      "twin, rule wrong, 3+ hops": 0.44360902255639095,
+      "twin, rule wrong, 1-2 hops": 0.10350877192982456
+     },
+     "markers_only": {
+      "original, rule right": 0.8221906116642959,
+      "original, tie": 0.49473684210526314,
+      "twin, tie": 0.46808510638297873,
+      "twin, rule wrong, 3+ hops": 0.43609022556390975,
+      "twin, rule wrong, 1-2 hops": 0.10526315789473684
+     },
+     "question_only": {
+      "original, rule right": 0.8221906116642959,
+      "original, tie": 0.49473684210526314,
+      "twin, tie": 0.4787234042553192,
+      "twin, rule wrong, 3+ hops": 0.43609022556390975,
+      "twin, rule wrong, 1-2 hops": 0.10526315789473684
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.935,
+      "tie, 3+ hops": 0.8936170212765957,
+      "rule splits, 3+ hops": 0.8646616541353384,
+      "rule splits, 1-2 hops": 0.9578947368421052
+     },
+     "markers_only": {
+      "all": 0.93625,
+      "tie, 3+ hops": 0.8936170212765957,
+      "rule splits, 3+ hops": 0.8646616541353384,
+      "rule splits, 1-2 hops": 0.9596491228070175
+     },
+     "question_only": {
+      "all": 0.94,
+      "tie, 3+ hops": 0.9042553191489362,
+      "rule splits, 3+ hops": 0.8721804511278195,
+      "rule splits, 1-2 hops": 0.9614035087719298
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.02625,
+      "tie, 3+ hops": 0.031914893617021274,
+      "rule splits, 3+ hops": 0.06015037593984962,
+      "rule splits, 1-2 hops": 0.017543859649122806
+     },
+     "markers_only": {
+      "all": 0.025,
+      "tie, 3+ hops": 0.031914893617021274,
+      "rule splits, 3+ hops": 0.05263157894736842,
+      "rule splits, 1-2 hops": 0.017543859649122806
+     },
+     "question_only": {
+      "all": 0.02375,
+      "tie, 3+ hops": 0.031914893617021274,
+      "rule splits, 3+ hops": 0.05263157894736842,
+      "rule splits, 1-2 hops": 0.015789473684210527
+     }
+    },
+    "removal": {
+     "markers_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 3,
+       "gained": 2
+      },
+      "original test": {
+       "n": 500,
+       "lost": 2,
+       "gained": 1
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 1
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 2
+      }
+     },
+     "question_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 3,
+       "gained": 1
+      },
+      "original test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 1
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 1
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 3
+      }
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 5
+   }
+  },
+  "PW": {
+   "1100": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.8805120910384068,
+      "original, tie": 0.5263157894736842,
+      "twin, tie": 0.46808510638297873,
+      "twin, rule wrong, 3+ hops": 0.3684210526315789,
+      "twin, rule wrong, 1-2 hops": 0.06666666666666667
+     },
+     "markers_only": {
+      "original, rule right": 0.8819345661450925,
+      "original, tie": 0.5368421052631579,
+      "twin, tie": 0.46808510638297873,
+      "twin, rule wrong, 3+ hops": 0.37593984962406013,
+      "twin, rule wrong, 1-2 hops": 0.06491228070175438
+     },
+     "question_only": {
+      "original, rule right": 0.8805120910384068,
+      "original, tie": 0.5263157894736842,
+      "twin, tie": 0.48936170212765956,
+      "twin, rule wrong, 3+ hops": 0.3684210526315789,
+      "twin, rule wrong, 1-2 hops": 0.06491228070175438
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.93375,
+      "tie, 3+ hops": 0.8404255319148937,
+      "rule splits, 3+ hops": 0.8345864661654135,
+      "rule splits, 1-2 hops": 0.9736842105263158
+     },
+     "markers_only": {
+      "all": 0.93875,
+      "tie, 3+ hops": 0.851063829787234,
+      "rule splits, 3+ hops": 0.849624060150376,
+      "rule splits, 1-2 hops": 0.9754385964912281
+     },
+     "question_only": {
+      "all": 0.9375,
+      "tie, 3+ hops": 0.8617021276595744,
+      "rule splits, 3+ hops": 0.8345864661654135,
+      "rule splits, 1-2 hops": 0.9754385964912281
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.035,
+      "tie, 3+ hops": 0.07446808510638298,
+      "rule splits, 3+ hops": 0.08270676691729323,
+      "rule splits, 1-2 hops": 0.015789473684210527
+     },
+     "markers_only": {
+      "all": 0.03375,
+      "tie, 3+ hops": 0.07446808510638298,
+      "rule splits, 3+ hops": 0.08270676691729323,
+      "rule splits, 1-2 hops": 0.014035087719298246
+     },
+     "question_only": {
+      "all": 0.03375,
+      "tie, 3+ hops": 0.07446808510638298,
+      "rule splits, 3+ hops": 0.08270676691729323,
+      "rule splits, 1-2 hops": 0.014035087719298246
+     }
+    },
+    "removal": {
+     "markers_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 2
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 1
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 0
+      }
+     },
+     "question_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 1
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 0
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 2
+      }
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 0
+   },
+   "1101": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.8691322901849218,
+      "original, tie": 0.49473684210526314,
+      "twin, tie": 0.5319148936170213,
+      "twin, rule wrong, 3+ hops": 0.3233082706766917,
+      "twin, rule wrong, 1-2 hops": 0.08070175438596491
+     },
+     "markers_only": {
+      "original, rule right": 0.8677098150782361,
+      "original, tie": 0.49473684210526314,
+      "twin, tie": 0.5212765957446809,
+      "twin, rule wrong, 3+ hops": 0.3233082706766917,
+      "twin, rule wrong, 1-2 hops": 0.08070175438596491
+     },
+     "question_only": {
+      "original, rule right": 0.8677098150782361,
+      "original, tie": 0.49473684210526314,
+      "twin, tie": 0.5212765957446809,
+      "twin, rule wrong, 3+ hops": 0.3157894736842105,
+      "twin, rule wrong, 1-2 hops": 0.08070175438596491
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.93875,
+      "tie, 3+ hops": 0.8936170212765957,
+      "rule splits, 3+ hops": 0.8571428571428571,
+      "rule splits, 1-2 hops": 0.9649122807017544
+     },
+     "markers_only": {
+      "all": 0.93875,
+      "tie, 3+ hops": 0.8829787234042553,
+      "rule splits, 3+ hops": 0.8646616541353384,
+      "rule splits, 1-2 hops": 0.9649122807017544
+     },
+     "question_only": {
+      "all": 0.9375,
+      "tie, 3+ hops": 0.8829787234042553,
+      "rule splits, 3+ hops": 0.8571428571428571,
+      "rule splits, 1-2 hops": 0.9649122807017544
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.03,
+      "tie, 3+ hops": 0.06382978723404255,
+      "rule splits, 3+ hops": 0.05263157894736842,
+      "rule splits, 1-2 hops": 0.01929824561403509
+     },
+     "markers_only": {
+      "all": 0.02875,
+      "tie, 3+ hops": 0.06382978723404255,
+      "rule splits, 3+ hops": 0.045112781954887216,
+      "rule splits, 1-2 hops": 0.01929824561403509
+     },
+     "question_only": {
+      "all": 0.02875,
+      "tie, 3+ hops": 0.06382978723404255,
+      "rule splits, 3+ hops": 0.045112781954887216,
+      "rule splits, 1-2 hops": 0.01929824561403509
+     }
+    },
+    "removal": {
+     "markers_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 1
+      },
+      "original test": {
+       "n": 500,
+       "lost": 2,
+       "gained": 0
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 0
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 1
+      }
+     },
+     "question_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 1
+      },
+      "original test": {
+       "n": 500,
+       "lost": 2,
+       "gained": 0
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 0
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 0
+      }
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 2
+   },
+   "1102": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.8605974395448079,
+      "original, tie": 0.5473684210526316,
+      "twin, tie": 0.43617021276595747,
+      "twin, rule wrong, 3+ hops": 0.39849624060150374,
+      "twin, rule wrong, 1-2 hops": 0.06491228070175438
+     },
+     "markers_only": {
+      "original, rule right": 0.8620199146514936,
+      "original, tie": 0.5473684210526316,
+      "twin, tie": 0.44680851063829785,
+      "twin, rule wrong, 3+ hops": 0.39849624060150374,
+      "twin, rule wrong, 1-2 hops": 0.06666666666666667
+     },
+     "question_only": {
+      "original, rule right": 0.8634423897581792,
+      "original, tie": 0.5473684210526316,
+      "twin, tie": 0.44680851063829785,
+      "twin, rule wrong, 3+ hops": 0.39849624060150374,
+      "twin, rule wrong, 1-2 hops": 0.06842105263157895
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.95,
+      "tie, 3+ hops": 0.9148936170212766,
+      "rule splits, 3+ hops": 0.8872180451127819,
+      "rule splits, 1-2 hops": 0.9701754385964912
+     },
+     "markers_only": {
+      "all": 0.95125,
+      "tie, 3+ hops": 0.9042553191489362,
+      "rule splits, 3+ hops": 0.8872180451127819,
+      "rule splits, 1-2 hops": 0.9736842105263158
+     },
+     "question_only": {
+      "all": 0.95375,
+      "tie, 3+ hops": 0.9042553191489362,
+      "rule splits, 3+ hops": 0.8947368421052632,
+      "rule splits, 1-2 hops": 0.9754385964912281
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.01875,
+      "tie, 3+ hops": 0.031914893617021274,
+      "rule splits, 3+ hops": 0.05263157894736842,
+      "rule splits, 1-2 hops": 0.008771929824561403
+     },
+     "markers_only": {
+      "all": 0.02,
+      "tie, 3+ hops": 0.0425531914893617,
+      "rule splits, 3+ hops": 0.05263157894736842,
+      "rule splits, 1-2 hops": 0.008771929824561403
+     },
+     "question_only": {
+      "all": 0.02,
+      "tie, 3+ hops": 0.0425531914893617,
+      "rule splits, 3+ hops": 0.05263157894736842,
+      "rule splits, 1-2 hops": 0.008771929824561403
+     }
+    },
+    "removal": {
+     "markers_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 1
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 1
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 1
+      }
+     },
+     "question_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 1
+      },
+      "original test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 2
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 1
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 2
+      }
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 0
+   },
+   "1103": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.871977240398293,
+      "original, tie": 0.5684210526315789,
+      "twin, tie": 0.43617021276595747,
+      "twin, rule wrong, 3+ hops": 0.39097744360902253,
+      "twin, rule wrong, 1-2 hops": 0.07017543859649122
+     },
+     "markers_only": {
+      "original, rule right": 0.8748221906116643,
+      "original, tie": 0.5473684210526316,
+      "twin, tie": 0.44680851063829785,
+      "twin, rule wrong, 3+ hops": 0.39097744360902253,
+      "twin, rule wrong, 1-2 hops": 0.07017543859649122
+     },
+     "question_only": {
+      "original, rule right": 0.8705547652916074,
+      "original, tie": 0.5578947368421052,
+      "twin, tie": 0.43617021276595747,
+      "twin, rule wrong, 3+ hops": 0.39097744360902253,
+      "twin, rule wrong, 1-2 hops": 0.07543859649122807
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.925,
+      "tie, 3+ hops": 0.8297872340425532,
+      "rule splits, 3+ hops": 0.8345864661654135,
+      "rule splits, 1-2 hops": 0.9614035087719298
+     },
+     "markers_only": {
+      "all": 0.92625,
+      "tie, 3+ hops": 0.8617021276595744,
+      "rule splits, 3+ hops": 0.8345864661654135,
+      "rule splits, 1-2 hops": 0.9578947368421052
+     },
+     "question_only": {
+      "all": 0.92875,
+      "tie, 3+ hops": 0.8404255319148937,
+      "rule splits, 3+ hops": 0.8345864661654135,
+      "rule splits, 1-2 hops": 0.9649122807017544
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.03875,
+      "tie, 3+ hops": 0.0851063829787234,
+      "rule splits, 3+ hops": 0.09774436090225563,
+      "rule splits, 1-2 hops": 0.017543859649122806
+     },
+     "markers_only": {
+      "all": 0.03875,
+      "tie, 3+ hops": 0.06382978723404255,
+      "rule splits, 3+ hops": 0.09774436090225563,
+      "rule splits, 1-2 hops": 0.021052631578947368
+     },
+     "question_only": {
+      "all": 0.0375,
+      "tie, 3+ hops": 0.07446808510638298,
+      "rule splits, 3+ hops": 0.09774436090225563,
+      "rule splits, 1-2 hops": 0.017543859649122806
+     }
+    },
+    "removal": {
+     "markers_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 2,
+       "gained": 1
+      },
+      "original test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 1
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 0
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 3
+      }
+     },
+     "question_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 2,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 0
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 2
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 2
+      }
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 2
+   },
+   "1104": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.8563300142247511,
+      "original, tie": 0.5578947368421052,
+      "twin, tie": 0.46808510638297873,
+      "twin, rule wrong, 3+ hops": 0.3609022556390977,
+      "twin, rule wrong, 1-2 hops": 0.07543859649122807
+     },
+     "markers_only": {
+      "original, rule right": 0.8563300142247511,
+      "original, tie": 0.5473684210526316,
+      "twin, tie": 0.46808510638297873,
+      "twin, rule wrong, 3+ hops": 0.3684210526315789,
+      "twin, rule wrong, 1-2 hops": 0.07543859649122807
+     },
+     "question_only": {
+      "original, rule right": 0.8563300142247511,
+      "original, tie": 0.5578947368421052,
+      "twin, tie": 0.46808510638297873,
+      "twin, rule wrong, 3+ hops": 0.37593984962406013,
+      "twin, rule wrong, 1-2 hops": 0.07719298245614035
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.93875,
+      "tie, 3+ hops": 0.9148936170212766,
+      "rule splits, 3+ hops": 0.8646616541353384,
+      "rule splits, 1-2 hops": 0.9614035087719298
+     },
+     "markers_only": {
+      "all": 0.93875,
+      "tie, 3+ hops": 0.9042553191489362,
+      "rule splits, 3+ hops": 0.8646616541353384,
+      "rule splits, 1-2 hops": 0.9631578947368421
+     },
+     "question_only": {
+      "all": 0.94,
+      "tie, 3+ hops": 0.9148936170212766,
+      "rule splits, 3+ hops": 0.8721804511278195,
+      "rule splits, 1-2 hops": 0.9614035087719298
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.025,
+      "tie, 3+ hops": 0.05319148936170213,
+      "rule splits, 3+ hops": 0.05263157894736842,
+      "rule splits, 1-2 hops": 0.014035087719298246
+     },
+     "markers_only": {
+      "all": 0.025,
+      "tie, 3+ hops": 0.05319148936170213,
+      "rule splits, 3+ hops": 0.06015037593984962,
+      "rule splits, 1-2 hops": 0.012280701754385965
+     },
+     "question_only": {
+      "all": 0.02625,
+      "tie, 3+ hops": 0.05319148936170213,
+      "rule splits, 3+ hops": 0.06015037593984962,
+      "rule splits, 1-2 hops": 0.014035087719298246
+     }
+    },
+    "removal": {
+     "markers_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 1
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 0
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 1
+      }
+     },
+     "question_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 1
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 0
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 3
+      }
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 2
+   },
+   "1105": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.8605974395448079,
+      "original, tie": 0.5894736842105263,
+      "twin, tie": 0.3829787234042553,
+      "twin, rule wrong, 3+ hops": 0.37593984962406013,
+      "twin, rule wrong, 1-2 hops": 0.07192982456140351
+     },
+     "markers_only": {
+      "original, rule right": 0.8591749644381224,
+      "original, tie": 0.6,
+      "twin, tie": 0.39361702127659576,
+      "twin, rule wrong, 3+ hops": 0.3684210526315789,
+      "twin, rule wrong, 1-2 hops": 0.07543859649122807
+     },
+     "question_only": {
+      "original, rule right": 0.8563300142247511,
+      "original, tie": 0.6,
+      "twin, tie": 0.39361702127659576,
+      "twin, rule wrong, 3+ hops": 0.39097744360902253,
+      "twin, rule wrong, 1-2 hops": 0.07368421052631578
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.9275,
+      "tie, 3+ hops": 0.8404255319148937,
+      "rule splits, 3+ hops": 0.8646616541353384,
+      "rule splits, 1-2 hops": 0.956140350877193
+     },
+     "markers_only": {
+      "all": 0.92,
+      "tie, 3+ hops": 0.8191489361702128,
+      "rule splits, 3+ hops": 0.849624060150376,
+      "rule splits, 1-2 hops": 0.9526315789473684
+     },
+     "question_only": {
+      "all": 0.925,
+      "tie, 3+ hops": 0.8191489361702128,
+      "rule splits, 3+ hops": 0.8721804511278195,
+      "rule splits, 1-2 hops": 0.9543859649122807
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.03,
+      "tie, 3+ hops": 0.06382978723404255,
+      "rule splits, 3+ hops": 0.06766917293233082,
+      "rule splits, 1-2 hops": 0.015789473684210527
+     },
+     "markers_only": {
+      "all": 0.035,
+      "tie, 3+ hops": 0.0851063829787234,
+      "rule splits, 3+ hops": 0.07518796992481203,
+      "rule splits, 1-2 hops": 0.017543859649122806
+     },
+     "question_only": {
+      "all": 0.0325,
+      "tie, 3+ hops": 0.0851063829787234,
+      "rule splits, 3+ hops": 0.06766917293233082,
+      "rule splits, 1-2 hops": 0.015789473684210527
+     }
+    },
+    "removal": {
+     "markers_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 1
+      },
+      "original test": {
+       "n": 500,
+       "lost": 2,
+       "gained": 2
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 1
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 2
+      }
+     },
+     "question_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 3,
+       "gained": 2
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 1
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 3
+      }
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 3
+   },
+   "1106": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.8705547652916074,
+      "original, tie": 0.47368421052631576,
+      "twin, tie": 0.5212765957446809,
+      "twin, rule wrong, 3+ hops": 0.39097744360902253,
+      "twin, rule wrong, 1-2 hops": 0.07894736842105263
+     },
+     "markers_only": {
+      "original, rule right": 0.8691322901849218,
+      "original, tie": 0.45263157894736844,
+      "twin, tie": 0.5319148936170213,
+      "twin, rule wrong, 3+ hops": 0.38345864661654133,
+      "twin, rule wrong, 1-2 hops": 0.07894736842105263
+     },
+     "question_only": {
+      "original, rule right": 0.871977240398293,
+      "original, tie": 0.45263157894736844,
+      "twin, tie": 0.5212765957446809,
+      "twin, rule wrong, 3+ hops": 0.37593984962406013,
+      "twin, rule wrong, 1-2 hops": 0.07894736842105263
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.94125,
+      "tie, 3+ hops": 0.8829787234042553,
+      "rule splits, 3+ hops": 0.8796992481203008,
+      "rule splits, 1-2 hops": 0.9649122807017544
+     },
+     "markers_only": {
+      "all": 0.945,
+      "tie, 3+ hops": 0.9148936170212766,
+      "rule splits, 3+ hops": 0.8872180451127819,
+      "rule splits, 1-2 hops": 0.9631578947368421
+     },
+     "question_only": {
+      "all": 0.9425,
+      "tie, 3+ hops": 0.8829787234042553,
+      "rule splits, 3+ hops": 0.8947368421052632,
+      "rule splits, 1-2 hops": 0.9631578947368421
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.0325,
+      "tie, 3+ hops": 0.05319148936170213,
+      "rule splits, 3+ hops": 0.06766917293233082,
+      "rule splits, 1-2 hops": 0.021052631578947368
+     },
+     "markers_only": {
+      "all": 0.02875,
+      "tie, 3+ hops": 0.031914893617021274,
+      "rule splits, 3+ hops": 0.05263157894736842,
+      "rule splits, 1-2 hops": 0.02280701754385965
+     },
+     "question_only": {
+      "all": 0.03,
+      "tie, 3+ hops": 0.0425531914893617,
+      "rule splits, 3+ hops": 0.05263157894736842,
+      "rule splits, 1-2 hops": 0.02280701754385965
+     }
+    },
+    "removal": {
+     "markers_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 2,
+       "gained": 1
+      },
+      "original test": {
+       "n": 500,
+       "lost": 3,
+       "gained": 1
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 1
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 1
+      }
+     },
+     "question_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 2,
+       "gained": 1
+      },
+      "original test": {
+       "n": 500,
+       "lost": 2,
+       "gained": 2
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 1
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 3,
+       "gained": 1
+      }
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 5
+   },
+   "1107": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.8677098150782361,
+      "original, tie": 0.5789473684210527,
+      "twin, tie": 0.46808510638297873,
+      "twin, rule wrong, 3+ hops": 0.3684210526315789,
+      "twin, rule wrong, 1-2 hops": 0.08070175438596491
+     },
+     "markers_only": {
+      "original, rule right": 0.8705547652916074,
+      "original, tie": 0.5684210526315789,
+      "twin, tie": 0.46808510638297873,
+      "twin, rule wrong, 3+ hops": 0.3684210526315789,
+      "twin, rule wrong, 1-2 hops": 0.08070175438596491
+     },
+     "question_only": {
+      "original, rule right": 0.8677098150782361,
+      "original, tie": 0.5578947368421052,
+      "twin, tie": 0.46808510638297873,
+      "twin, rule wrong, 3+ hops": 0.3684210526315789,
+      "twin, rule wrong, 1-2 hops": 0.08070175438596491
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.955,
+      "tie, 3+ hops": 0.9148936170212766,
+      "rule splits, 3+ hops": 0.8872180451127819,
+      "rule splits, 1-2 hops": 0.9771929824561404
+     },
+     "markers_only": {
+      "all": 0.96375,
+      "tie, 3+ hops": 0.925531914893617,
+      "rule splits, 3+ hops": 0.8947368421052632,
+      "rule splits, 1-2 hops": 0.9859649122807017
+     },
+     "question_only": {
+      "all": 0.9575,
+      "tie, 3+ hops": 0.9148936170212766,
+      "rule splits, 3+ hops": 0.8872180451127819,
+      "rule splits, 1-2 hops": 0.980701754385965
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.02625,
+      "tie, 3+ hops": 0.06382978723404255,
+      "rule splits, 3+ hops": 0.05263157894736842,
+      "rule splits, 1-2 hops": 0.014035087719298246
+     },
+     "markers_only": {
+      "all": 0.0225,
+      "tie, 3+ hops": 0.05319148936170213,
+      "rule splits, 3+ hops": 0.05263157894736842,
+      "rule splits, 1-2 hops": 0.010526315789473684
+     },
+     "question_only": {
+      "all": 0.02375,
+      "tie, 3+ hops": 0.05319148936170213,
+      "rule splits, 3+ hops": 0.05263157894736842,
+      "rule splits, 1-2 hops": 0.012280701754385965
+     }
+    },
+    "removal": {
+     "markers_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 2
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 1
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 2,
+       "gained": 1
+      }
+     },
+     "question_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 0
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 0
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 1
+      }
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 1
+   },
+   "1108": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.8933143669985776,
+      "original, tie": 0.6105263157894737,
+      "twin, tie": 0.425531914893617,
+      "twin, rule wrong, 3+ hops": 0.3533834586466165,
+      "twin, rule wrong, 1-2 hops": 0.05263157894736842
+     },
+     "markers_only": {
+      "original, rule right": 0.8933143669985776,
+      "original, tie": 0.6105263157894737,
+      "twin, tie": 0.425531914893617,
+      "twin, rule wrong, 3+ hops": 0.3609022556390977,
+      "twin, rule wrong, 1-2 hops": 0.056140350877192984
+     },
+     "question_only": {
+      "original, rule right": 0.8947368421052632,
+      "original, tie": 0.6105263157894737,
+      "twin, tie": 0.4148936170212766,
+      "twin, rule wrong, 3+ hops": 0.3609022556390977,
+      "twin, rule wrong, 1-2 hops": 0.056140350877192984
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.9425,
+      "tie, 3+ hops": 0.8829787234042553,
+      "rule splits, 3+ hops": 0.9097744360902256,
+      "rule splits, 1-2 hops": 0.9614035087719298
+     },
+     "markers_only": {
+      "all": 0.93625,
+      "tie, 3+ hops": 0.8617021276595744,
+      "rule splits, 3+ hops": 0.8796992481203008,
+      "rule splits, 1-2 hops": 0.9631578947368421
+     },
+     "question_only": {
+      "all": 0.93875,
+      "tie, 3+ hops": 0.8936170212765957,
+      "rule splits, 3+ hops": 0.8872180451127819,
+      "rule splits, 1-2 hops": 0.9596491228070175
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.03125,
+      "tie, 3+ hops": 0.07446808510638298,
+      "rule splits, 3+ hops": 0.05263157894736842,
+      "rule splits, 1-2 hops": 0.01929824561403509
+     },
+     "markers_only": {
+      "all": 0.03625,
+      "tie, 3+ hops": 0.0851063829787234,
+      "rule splits, 3+ hops": 0.06766917293233082,
+      "rule splits, 1-2 hops": 0.021052631578947368
+     },
+     "question_only": {
+      "all": 0.035,
+      "tie, 3+ hops": 0.06382978723404255,
+      "rule splits, 3+ hops": 0.06766917293233082,
+      "rule splits, 1-2 hops": 0.02280701754385965
+     }
+    },
+    "removal": {
+     "markers_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 2,
+       "gained": 3
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 2
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 2
+      }
+     },
+     "question_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 2,
+       "gained": 3
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 1,
+       "gained": 2
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 2
+      }
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 3
+   },
+   "1109": {
+    "acc": {
+     "full": {
+      "original, rule right": 0.8733997155049786,
+      "original, tie": 0.5157894736842106,
+      "twin, tie": 0.5,
+      "twin, rule wrong, 3+ hops": 0.40601503759398494,
+      "twin, rule wrong, 1-2 hops": 0.07017543859649122
+     },
+     "markers_only": {
+      "original, rule right": 0.871977240398293,
+      "original, tie": 0.5157894736842106,
+      "twin, tie": 0.5,
+      "twin, rule wrong, 3+ hops": 0.40601503759398494,
+      "twin, rule wrong, 1-2 hops": 0.07017543859649122
+     },
+     "question_only": {
+      "original, rule right": 0.8677098150782361,
+      "original, tie": 0.5157894736842106,
+      "twin, tie": 0.5,
+      "twin, rule wrong, 3+ hops": 0.41353383458646614,
+      "twin, rule wrong, 1-2 hops": 0.07017543859649122
+     }
+    },
+    "same_option": {
+     "full": {
+      "all": 0.95,
+      "tie, 3+ hops": 0.925531914893617,
+      "rule splits, 3+ hops": 0.8646616541353384,
+      "rule splits, 1-2 hops": 0.9736842105263158
+     },
+     "markers_only": {
+      "all": 0.95625,
+      "tie, 3+ hops": 0.925531914893617,
+      "rule splits, 3+ hops": 0.8796992481203008,
+      "rule splits, 1-2 hops": 0.9789473684210527
+     },
+     "question_only": {
+      "all": 0.95625,
+      "tie, 3+ hops": 0.925531914893617,
+      "rule splits, 3+ hops": 0.8721804511278195,
+      "rule splits, 1-2 hops": 0.980701754385965
+     }
+    },
+    "both_right": {
+     "full": {
+      "all": 0.02875,
+      "tie, 3+ hops": 0.0425531914893617,
+      "rule splits, 3+ hops": 0.08270676691729323,
+      "rule splits, 1-2 hops": 0.014035087719298246
+     },
+     "markers_only": {
+      "all": 0.025,
+      "tie, 3+ hops": 0.0425531914893617,
+      "rule splits, 3+ hops": 0.07518796992481203,
+      "rule splits, 1-2 hops": 0.010526315789473684
+     },
+     "question_only": {
+      "all": 0.02375,
+      "tie, 3+ hops": 0.0425531914893617,
+      "rule splits, 3+ hops": 0.07518796992481203,
+      "rule splits, 1-2 hops": 0.008771929824561403
+     }
+    },
+    "removal": {
+     "markers_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 2,
+       "gained": 1
+      },
+      "original test": {
+       "n": 500,
+       "lost": 1,
+       "gained": 1
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 0
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 0
+      }
+     },
+     "question_only": {
+      "original valid": {
+       "n": 300,
+       "lost": 3,
+       "gained": 0
+      },
+      "original test": {
+       "n": 500,
+       "lost": 2,
+       "gained": 1
+      },
+      "twin valid": {
+       "n": 300,
+       "lost": 0,
+       "gained": 0
+      },
+      "twin test": {
+       "n": 500,
+       "lost": 0,
+       "gained": 1
+      }
+     }
+    },
+    "n_differ_from_record": 0,
+    "n_lost_originals": 3
+   }
+  }
+ },
+ "arms": {
+  "PB": {
+   "n_runs": 10,
+   "acc": {
+    "full": {
+     "original, rule right": {
+      "mean": 0.8200568990042674,
+      "min": 0.8051209103840683,
+      "max": 0.844950213371266
+     },
+     "original, tie": {
+      "mean": 0.5294736842105263,
+      "min": 0.49473684210526314,
+      "max": 0.5578947368421052
+     },
+     "twin, tie": {
+      "mean": 0.4702127659574468,
+      "min": 0.43617021276595747,
+      "max": 0.5319148936170213
+     },
+     "twin, rule wrong, 3+ hops": {
+      "mean": 0.43684210526315786,
+      "min": 0.39849624060150374,
+      "max": 0.46616541353383456
+     },
+     "twin, rule wrong, 1-2 hops": {
+      "mean": 0.12263157894736842,
+      "min": 0.09824561403508772,
+      "max": 0.13333333333333333
+     }
+    }
+   },
+   "same_option": {
+    "full": {
+     "all": {
+      "mean": 0.93125,
+      "min": 0.92,
+      "max": 0.9425
+     },
+     "tie, 3+ hops": {
+      "mean": 0.8712765957446809,
+      "min": 0.8297872340425532,
+      "max": 0.8936170212765957
+     },
+     "rule splits, 3+ hops": {
+      "mean": 0.8706766917293233,
+      "min": 0.8195488721804511,
+      "max": 0.9097744360902256
+     },
+     "rule splits, 1-2 hops": {
+      "mean": 0.9552631578947368,
+      "min": 0.9508771929824561,
+      "max": 0.968421052631579
+     }
+    }
+   },
+   "both_right": {
+    "full": {
+     "all": {
+      "mean": 0.035125,
+      "min": 0.02,
+      "max": 0.05125
+     },
+     "tie, 3+ hops": {
+      "mean": 0.06170212765957447,
+      "min": 0.05319148936170213,
+      "max": 0.07446808510638298
+     },
+     "rule splits, 3+ hops": {
+      "mean": 0.06691729323308271,
+      "min": 0.045112781954887216,
+      "max": 0.12030075187969924
+     },
+     "rule splits, 1-2 hops": {
+      "mean": 0.023157894736842106,
+      "min": 0.005263157894736842,
+      "max": 0.03333333333333333
+     }
+    }
+   }
+  },
+  "PC": {
+   "n_runs": 10,
+   "acc": {
+    "full": {
+     "original, rule right": {
+      "mean": 0.9863442389758179,
+      "min": 0.9800853485064012,
+      "max": 0.9900426742532006
+     },
+     "original, tie": {
+      "mean": 0.9273684210526316,
+      "min": 0.8947368421052632,
+      "max": 0.968421052631579
+     },
+     "twin, tie": {
+      "mean": 0.8680851063829788,
+      "min": 0.8085106382978723,
+      "max": 0.9042553191489362
+     },
+     "twin, rule wrong, 3+ hops": {
+      "mean": 0.762406015037594,
+      "min": 0.7218045112781954,
+      "max": 0.8421052631578947
+     },
+     "twin, rule wrong, 1-2 hops": {
+      "mean": 0.4075438596491228,
+      "min": 0.2982456140350877,
+      "max": 0.5368421052631579
+     }
+    },
+    "markers_only": {
+     "original, rule right": {
+      "mean": 0.9867709815078236,
+      "min": 0.9815078236130867,
+      "max": 0.9900426742532006
+     },
+     "original, tie": {
+      "mean": 0.9305263157894736,
+      "min": 0.9052631578947369,
+      "max": 0.968421052631579
+     },
+     "twin, tie": {
+      "mean": 0.8680851063829788,
+      "min": 0.8085106382978723,
+      "max": 0.9042553191489362
+     },
+     "twin, rule wrong, 3+ hops": {
+      "mean": 0.7669172932330827,
+      "min": 0.7142857142857143,
+      "max": 0.8270676691729323
+     },
+     "twin, rule wrong, 1-2 hops": {
+      "mean": 0.41403508771929826,
+      "min": 0.30526315789473685,
+      "max": 0.5385964912280702
+     }
+    },
+    "question_only": {
+     "original, rule right": {
+      "mean": 0.9867709815078236,
+      "min": 0.9815078236130867,
+      "max": 0.9900426742532006
+     },
+     "original, tie": {
+      "mean": 0.9305263157894736,
+      "min": 0.8947368421052632,
+      "max": 0.968421052631579
+     },
+     "twin, tie": {
+      "mean": 0.8712765957446809,
+      "min": 0.8085106382978723,
+      "max": 0.9042553191489362
+     },
+     "twin, rule wrong, 3+ hops": {
+      "mean": 0.7684210526315789,
+      "min": 0.7142857142857143,
+      "max": 0.8270676691729323
+     },
+     "twin, rule wrong, 1-2 hops": {
+      "mean": 0.41982456140350877,
+      "min": 0.3087719298245614,
+      "max": 0.5368421052631579
+     }
+    }
+   },
+   "same_option": {
+    "full": {
+     "all": {
+      "mean": 0.491625,
+      "min": 0.405,
+      "max": 0.58625
+     },
+     "tie, 3+ hops": {
+      "mean": 0.19042553191489361,
+      "min": 0.11702127659574468,
+      "max": 0.2765957446808511
+     },
+     "rule splits, 3+ hops": {
+      "mean": 0.26090225563909775,
+      "min": 0.18045112781954886,
+      "max": 0.3082706766917293
+     },
+     "rule splits, 1-2 hops": {
+      "mean": 0.5950877192982457,
+      "min": 0.4666666666666667,
+      "max": 0.7017543859649122
+     }
+    },
+    "markers_only": {
+     "all": {
+      "mean": 0.485875,
+      "min": 0.40375,
+      "max": 0.58
+     },
+     "tie, 3+ hops": {
+      "mean": 0.18936170212765957,
+      "min": 0.11702127659574468,
+      "max": 0.26595744680851063
+     },
+     "rule splits, 3+ hops": {
+      "mean": 0.256390977443609,
+      "min": 0.19548872180451127,
+      "max": 0.3082706766917293
+     },
+     "rule splits, 1-2 hops": {
+      "mean": 0.588421052631579,
+      "min": 0.4649122807017544,
+      "max": 0.6947368421052632
+     }
+    },
+    "question_only": {
+     "all": {
+      "mean": 0.481125,
+      "min": 0.40625,
+      "max": 0.57375
+     },
+     "tie, 3+ hops": {
+      "mean": 0.18617021276595744,
+      "min": 0.11702127659574468,
+      "max": 0.26595744680851063
+     },
+     "rule splits, 3+ hops": {
+      "mean": 0.25263157894736843,
+      "min": 0.18045112781954886,
+      "max": 0.3157894736842105
+     },
+     "rule splits, 1-2 hops": {
+      "mean": 0.5831578947368421,
+      "min": 0.4666666666666667,
+      "max": 0.6912280701754386
+     }
+    }
+   },
+   "both_right": {
+    "full": {
+     "all": {
+      "mean": 0.50425,
+      "min": 0.41,
+      "max": 0.59125
+     },
+     "tie, 3+ hops": {
+      "mean": 0.8021276595744681,
+      "min": 0.723404255319149,
+      "max": 0.8723404255319149
+     },
+     "rule splits, 3+ hops": {
+      "mean": 0.7278195488721805,
+      "min": 0.6842105263157895,
+      "max": 0.8045112781954887
+     },
+     "rule splits, 1-2 hops": {
+      "mean": 0.4031578947368421,
+      "min": 0.29473684210526313,
+      "max": 0.5333333333333333
+     }
+    },
+    "markers_only": {
+     "all": {
+      "mean": 0.510125,
+      "min": 0.41625,
+      "max": 0.59
+     },
+     "tie, 3+ hops": {
+      "mean": 0.8042553191489361,
+      "min": 0.7340425531914894,
+      "max": 0.8723404255319149
+     },
+     "rule splits, 3+ hops": {
+      "mean": 0.7323308270676692,
+      "min": 0.6766917293233082,
+      "max": 0.7894736842105263
+     },
+     "rule splits, 1-2 hops": {
+      "mean": 0.41,
+      "min": 0.3017543859649123,
+      "max": 0.5350877192982456
+     }
+    },
+    "question_only": {
+     "all": {
+      "mean": 0.514875,
+      "min": 0.4225,
+      "max": 0.58875
+     },
+     "tie, 3+ hops": {
+      "mean": 0.8074468085106383,
+      "min": 0.7340425531914894,
+      "max": 0.8723404255319149
+     },
+     "rule splits, 3+ hops": {
+      "mean": 0.7360902255639098,
+      "min": 0.6766917293233082,
+      "max": 0.8045112781954887
+     },
+     "rule splits, 1-2 hops": {
+      "mean": 0.41526315789473683,
+      "min": 0.30526315789473685,
+      "max": 0.5333333333333333
+     }
+    }
+   }
+  },
+  "PN": {
+   "n_runs": 10,
+   "acc": {
+    "full": {
+     "original, rule right": {
+      "mean": 0.8206258890469417,
+      "min": 0.8036984352773826,
+      "max": 0.8378378378378378
+     },
+     "original, tie": {
+      "mean": 0.5,
+      "min": 0.4842105263157895,
+      "max": 0.5368421052631579
+     },
+     "twin, tie": {
+      "mean": 0.48085106382978726,
+      "min": 0.4574468085106383,
+      "max": 0.5106382978723404
+     },
+     "twin, rule wrong, 3+ hops": {
+      "mean": 0.4390977443609022,
+      "min": 0.3684210526315789,
+      "max": 0.48872180451127817
+     },
+     "twin, rule wrong, 1-2 hops": {
+      "mean": 0.11754385964912281,
+      "min": 0.10350877192982456,
+      "max": 0.1280701754385965
+     }
+    },
+    "markers_only": {
+     "original, rule right": {
+      "mean": 0.821194879089616,
+      "min": 0.8051209103840683,
+      "max": 0.8364153627311522
+     },
+     "original, tie": {
+      "mean": 0.4978947368421053,
+      "min": 0.47368421052631576,
+      "max": 0.5368421052631579
+     },
+     "twin, tie": {
+      "mean": 0.48404255319148937,
+      "min": 0.46808510638297873,
+      "max": 0.5212765957446809
+     },
+     "twin, rule wrong, 3+ hops": {
+      "mean": 0.4413533834586466,
+      "min": 0.38345864661654133,
+      "max": 0.5037593984962406
+     },
+     "twin, rule wrong, 1-2 hops": {
+      "mean": 0.11982456140350876,
+      "min": 0.10350877192982456,
+      "max": 0.12982456140350876
+     }
+    },
+    "question_only": {
+     "original, rule right": {
+      "mean": 0.8206258890469417,
+      "min": 0.8051209103840683,
+      "max": 0.8378378378378378
+     },
+     "original, tie": {
+      "mean": 0.5010526315789474,
+      "min": 0.47368421052631576,
+      "max": 0.5368421052631579
+     },
+     "twin, tie": {
+      "mean": 0.48297872340425535,
+      "min": 0.46808510638297873,
+      "max": 0.5212765957446809
+     },
+     "twin, rule wrong, 3+ hops": {
+      "mean": 0.4421052631578947,
+      "min": 0.37593984962406013,
+      "max": 0.48872180451127817
+     },
+     "twin, rule wrong, 1-2 hops": {
+      "mean": 0.11912280701754385,
+      "min": 0.10350877192982456,
+      "max": 0.12982456140350876
+     }
+    }
+   },
+   "same_option": {
+    "full": {
+     "all": {
+      "mean": 0.9410000000000001,
+      "min": 0.93125,
+      "max": 0.9525
+     },
+     "tie, 3+ hops": {
+      "mean": 0.9053191489361702,
+      "min": 0.8617021276595744,
+      "max": 0.9468085106382979
+     },
+     "rule splits, 3+ hops": {
+      "mean": 0.8834586466165413,
+      "min": 0.8646616541353384,
+      "max": 0.9172932330827067
+     },
+     "rule splits, 1-2 hops": {
+      "mean": 0.96,
+      "min": 0.9508771929824561,
+      "max": 0.968421052631579
+     }
+    },
+    "markers_only": {
+     "all": {
+      "mean": 0.940875,
+      "min": 0.93625,
+      "max": 0.95125
+     },
+     "tie, 3+ hops": {
+      "mean": 0.9042553191489362,
+      "min": 0.8829787234042553,
+      "max": 0.9468085106382979
+     },
+     "rule splits, 3+ hops": {
+      "mean": 0.8736842105263157,
+      "min": 0.8421052631578947,
+      "max": 0.9022556390977443
+     },
+     "rule splits, 1-2 hops": {
+      "mean": 0.9626315789473684,
+      "min": 0.956140350877193,
+      "max": 0.968421052631579
+     }
+    },
+    "question_only": {
+     "all": {
+      "mean": 0.94175,
+      "min": 0.935,
+      "max": 0.9525
+     },
+     "tie, 3+ hops": {
+      "mean": 0.9063829787234042,
+      "min": 0.8723404255319149,
+      "max": 0.9361702127659575
+     },
+     "rule splits, 3+ hops": {
+      "mean": 0.875187969924812,
+      "min": 0.8270676691729323,
+      "max": 0.9172932330827067
+     },
+     "rule splits, 1-2 hops": {
+      "mean": 0.9631578947368421,
+      "min": 0.9543859649122807,
+      "max": 0.9719298245614035
+     }
+    }
+   },
+   "both_right": {
+    "full": {
+     "all": {
+      "mean": 0.027625,
+      "min": 0.02125,
+      "max": 0.0375
+     },
+     "tie, 3+ hops": {
+      "mean": 0.035106382978723406,
+      "min": 0.010638297872340425,
+      "max": 0.07446808510638298
+     },
+     "rule splits, 3+ hops": {
+      "mean": 0.06015037593984962,
+      "min": 0.03759398496240601,
+      "max": 0.08270676691729323
+     },
+     "rule splits, 1-2 hops": {
+      "mean": 0.018947368421052633,
+      "min": 0.0035087719298245615,
+      "max": 0.031578947368421054
+     }
+    },
+    "markers_only": {
+     "all": {
+      "mean": 0.028875,
+      "min": 0.0225,
+      "max": 0.0375
+     },
+     "tie, 3+ hops": {
+      "mean": 0.036170212765957444,
+      "min": 0.010638297872340425,
+      "max": 0.06382978723404255
+     },
+     "rule splits, 3+ hops": {
+      "mean": 0.06541353383458647,
+      "min": 0.03759398496240601,
+      "max": 0.09022556390977443
+     },
+     "rule splits, 1-2 hops": {
+      "mean": 0.01929824561403509,
+      "min": 0.012280701754385965,
+      "max": 0.02982456140350877
+     }
+    },
+    "question_only": {
+     "all": {
+      "mean": 0.028125,
+      "min": 0.02375,
+      "max": 0.035
+     },
+     "tie, 3+ hops": {
+      "mean": 0.036170212765957444,
+      "min": 0.010638297872340425,
+      "max": 0.06382978723404255
+     },
+     "rule splits, 3+ hops": {
+      "mean": 0.06691729323308271,
+      "min": 0.03759398496240601,
+      "max": 0.09022556390977443
+     },
+     "rule splits, 1-2 hops": {
+      "mean": 0.017894736842105262,
+      "min": 0.008771929824561403,
+      "max": 0.028070175438596492
+     }
+    }
+   }
+  },
+  "PW": {
+   "n_runs": 10,
+   "acc": {
+    "full": {
+     "original, rule right": {
+      "mean": 0.8704125177809389,
+      "min": 0.8563300142247511,
+      "max": 0.8933143669985776
+     },
+     "original, tie": {
+      "mean": 0.5463157894736842,
+      "min": 0.47368421052631576,
+      "max": 0.6105263157894737
+     },
+     "twin, tie": {
+      "mean": 0.46382978723404256,
+      "min": 0.3829787234042553,
+      "max": 0.5319148936170213
+     },
+     "twin, rule wrong, 3+ hops": {
+      "mean": 0.3736842105263158,
+      "min": 0.3233082706766917,
+      "max": 0.40601503759398494
+     },
+     "twin, rule wrong, 1-2 hops": {
+      "mean": 0.0712280701754386,
+      "min": 0.05263157894736842,
+      "max": 0.08070175438596491
+     }
+    },
+    "markers_only": {
+     "original, rule right": {
+      "mean": 0.870697012802276,
+      "min": 0.8563300142247511,
+      "max": 0.8933143669985776
+     },
+     "original, tie": {
+      "mean": 0.5421052631578948,
+      "min": 0.45263157894736844,
+      "max": 0.6105263157894737
+     },
+     "twin, tie": {
+      "mean": 0.46702127659574466,
+      "min": 0.39361702127659576,
+      "max": 0.5319148936170213
+     },
+     "twin, rule wrong, 3+ hops": {
+      "mean": 0.3744360902255639,
+      "min": 0.3233082706766917,
+      "max": 0.40601503759398494
+     },
+     "twin, rule wrong, 1-2 hops": {
+      "mean": 0.07192982456140351,
+      "min": 0.056140350877192984,
+      "max": 0.08070175438596491
+     }
+    },
+    "question_only": {
+     "original, rule right": {
+      "mean": 0.869701280227596,
+      "min": 0.8563300142247511,
+      "max": 0.8947368421052632
+     },
+     "original, tie": {
+      "mean": 0.5421052631578948,
+      "min": 0.45263157894736844,
+      "max": 0.6105263157894737
+     },
+     "twin, tie": {
+      "mean": 0.46595744680851064,
+      "min": 0.39361702127659576,
+      "max": 0.5212765957446809
+     },
+     "twin, rule wrong, 3+ hops": {
+      "mean": 0.37593984962406013,
+      "min": 0.3157894736842105,
+      "max": 0.41353383458646614
+     },
+     "twin, rule wrong, 1-2 hops": {
+      "mean": 0.07263157894736842,
+      "min": 0.056140350877192984,
+      "max": 0.08070175438596491
+     }
+    }
+   },
+   "same_option": {
+    "full": {
+     "all": {
+      "mean": 0.94025,
+      "min": 0.925,
+      "max": 0.955
+     },
+     "tie, 3+ hops": {
+      "mean": 0.8840425531914894,
+      "min": 0.8297872340425532,
+      "max": 0.925531914893617
+     },
+     "rule splits, 3+ hops": {
+      "mean": 0.868421052631579,
+      "min": 0.8345864661654135,
+      "max": 0.9097744360902256
+     },
+     "rule splits, 1-2 hops": {
+      "mean": 0.9664912280701754,
+      "min": 0.956140350877193,
+      "max": 0.9771929824561404
+     }
+    },
+    "markers_only": {
+     "all": {
+      "mean": 0.9415,
+      "min": 0.92,
+      "max": 0.96375
+     },
+     "tie, 3+ hops": {
+      "mean": 0.8851063829787233,
+      "min": 0.8191489361702128,
+      "max": 0.925531914893617
+     },
+     "rule splits, 3+ hops": {
+      "mean": 0.869172932330827,
+      "min": 0.8345864661654135,
+      "max": 0.8947368421052632
+     },
+     "rule splits, 1-2 hops": {
+      "mean": 0.9678947368421053,
+      "min": 0.9526315789473684,
+      "max": 0.9859649122807017
+     }
+    },
+    "question_only": {
+     "all": {
+      "mean": 0.94175,
+      "min": 0.925,
+      "max": 0.9575
+     },
+     "tie, 3+ hops": {
+      "mean": 0.8840425531914894,
+      "min": 0.8191489361702128,
+      "max": 0.925531914893617
+     },
+     "rule splits, 3+ hops": {
+      "mean": 0.8706766917293233,
+      "min": 0.8345864661654135,
+      "max": 0.8947368421052632
+     },
+     "rule splits, 1-2 hops": {
+      "mean": 0.9680701754385965,
+      "min": 0.9543859649122807,
+      "max": 0.980701754385965
+     }
+    }
+   },
+   "both_right": {
+    "full": {
+     "all": {
+      "mean": 0.029625,
+      "min": 0.01875,
+      "max": 0.03875
+     },
+     "tie, 3+ hops": {
+      "mean": 0.06063829787234042,
+      "min": 0.031914893617021274,
+      "max": 0.0851063829787234
+     },
+     "rule splits, 3+ hops": {
+      "mean": 0.06616541353383458,
+      "min": 0.05263157894736842,
+      "max": 0.09774436090225563
+     },
+     "rule splits, 1-2 hops": {
+      "mean": 0.015964912280701755,
+      "min": 0.008771929824561403,
+      "max": 0.021052631578947368
+     }
+    },
+    "markers_only": {
+     "all": {
+      "mean": 0.029375000000000002,
+      "min": 0.02,
+      "max": 0.03875
+     },
+     "tie, 3+ hops": {
+      "mean": 0.05957446808510638,
+      "min": 0.031914893617021274,
+      "max": 0.0851063829787234
+     },
+     "rule splits, 3+ hops": {
+      "mean": 0.06616541353383458,
+      "min": 0.045112781954887216,
+      "max": 0.09774436090225563
+     },
+     "rule splits, 1-2 hops": {
+      "mean": 0.015789473684210527,
+      "min": 0.008771929824561403,
+      "max": 0.02280701754385965
+     }
+    },
+    "question_only": {
+     "all": {
+      "mean": 0.029125,
+      "min": 0.02,
+      "max": 0.0375
+     },
+     "tie, 3+ hops": {
+      "mean": 0.05957446808510638,
+      "min": 0.0425531914893617,
+      "max": 0.0851063829787234
+     },
+     "rule splits, 3+ hops": {
+      "mean": 0.06541353383458647,
+      "min": 0.045112781954887216,
+      "max": 0.09774436090225563
+     },
+     "rule splits, 1-2 hops": {
+      "mean": 0.015614035087719299,
+      "min": 0.008771929824561403,
+      "max": 0.02280701754385965
+     }
+    }
+   }
+  }
+ },
+ "reading_PC": {
+  "mean_acc": 0.762406015037594,
+  "n_runs": 10,
+  "reading": "mixed"
+ }
+}

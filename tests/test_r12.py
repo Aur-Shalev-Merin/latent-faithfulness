@@ -238,3 +238,29 @@ def test_real_tokenizer():
     assert t.decode(p) == q["visible"] + q["asked"] + M.START and t.decode(p[-4:]) == q["asked"] + M.START
     assert fmt.extract(s[1:]) == q["answer"]
     assert max(len(fmt.example(q, 0)[1]) for q in qs[:600]) < M.MAX_NEW
+
+
+@pytest.mark.parametrize("k", [1, 5])
+def test_gradient_reaches_the_hidden_name_through_the_thoughts(tok, data, monkeypatch, k):
+    """Added after the pilots: autograd equals finite differences for the name's input embedding when the
+    name is hidden, so the only path is through the fed-back thoughts (double precision)."""
+    monkeypatch.setattr(torch.Tensor, "float", lambda s, *a, **kw: s)
+    m, fmt = M.build_model("pretrained", 0, tok, config=config(tok)).eval().double(), M.Fmt(tok)
+    p, s = fmt.example(data[1][0], M.T)
+    q, qm = M.left_pad([p], fmt.eos, "cpu")
+    a, am = M.right_pad([s], fmt.eos, "cpu")
+    delta = torch.zeros(m.config.n_embd, dtype=torch.float64, requires_grad=True)
+    wte, at = m.transformer.wte.forward, torch.zeros(1, q.shape[1], 1, dtype=torch.float64)
+    at[:, q.shape[1] - fmt.n_hidden] = 1
+    monkeypatch.setattr(m.transformer.wte, "forward", lambda x: wte(x) + at * delta if x.shape == q.shape else wte(x))
+
+    def loss():
+        return M.token_ce(m, q, qm, a, am, k, fmt.n_hidden)[0].sum()
+    g, = torch.autograd.grad(loss(), delta)
+    d = torch.randn_like(delta)
+    with torch.no_grad():
+        delta += 1e-4 * d
+        up = loss()
+        delta -= 2e-4 * d
+        fd = (up - loss()) / 2e-4
+    assert g.norm() > 0 and torch.allclose(g @ d, fd, rtol=1e-4)

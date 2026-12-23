@@ -1,0 +1,6 @@
+sbatch --parsable -M alpine --export=NONE -p aa100 --qos=gpu-normal --gres=gpu:a100-40gb:1 -t 08:00:00 -J r12pilot-A-F -o results_r12/logs/%x_%j.log slurm/r12_run.sbatch F A 995
+38228856;alpine
+sbatch --parsable -M alpine --export=NONE -p aa100 --qos=gpu-normal --gres=gpu:a100-40gb:1 -t 08:00:00 -J r12pilot-A-O -o results_r12/logs/%x_%j.log slurm/r12_run.sbatch O A 995
+38228857;alpine
+sbatch --parsable -M alpine --export=NONE -p aa100 --qos=gpu-normal --gres=gpu:a100-40gb:1 -t 08:00:00 -J r12pilot-A-D -o results_r12/logs/%x_%j.log slurm/r12_run.sbatch D A 995
+38228858;alpine
