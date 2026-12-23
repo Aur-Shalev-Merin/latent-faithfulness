@@ -3,7 +3,7 @@
 ## What this is
 
 A preregistered study of when small transformers use their latent ("Coconut-style") thoughts. There are
-eleven rounds so far (R0–R10, 2,867 training runs). Each round has a `PREREG_R*.md`, a `REPORT_R*.md`,
+twelve finished rounds (R0–R11, 2,907 training runs), and a thirteenth, R12, that stopped at its pilots. Each round has a `PREREG_R*.md`, a `REPORT_R*.md`,
 code in `src/`, tests in `tests/` and results in `results_r*/`. The paper is in `paper/main.tex`. The
 rules of the study come from `SPEC.md`.
 
@@ -49,7 +49,8 @@ driving it from their phone.
 
 ## Next planned work
 
-- Round 11 (GPT-2 with Coconut on ProsQA) is finished: `REPORT_R11.md`, with `PREREG_R11_ERRATA.md`. The paper has not
-  been updated with it yet.
+- Round 11 (GPT-2 with Coconut on ProsQA) is finished: `REPORT_R11.md`, with `PREREG_R11_ERRATA.md`. It is in
+  the paper (Section 8). Before arXiv, two sources cited from summaries only still need checking: the anonymous
+  preprint "The Curriculum Is the Mechanism" and the repository PeterLurf/latent-reasoning.
 - Round 12 stopped at its pilots: `REPORT_R12.md`. Run nothing more for it. A new attempt needs a new preregistration.
 - Before committing files from the cluster, replace the cluster username in every path with `$USER`.
