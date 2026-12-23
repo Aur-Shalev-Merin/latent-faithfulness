@@ -1,0 +1,70 @@
+=== arm=D level=B seed=996 job=38242568 node=c3gpu-c2-u3 commit=436ef6b 2026-12-23T04:10:19-07:00
+NVIDIA A100-PCIE-40GB, 620.70.06
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+[04:12:09] D_s996 epoch 1/65 k=0 hidden=False loss=0.1333 sec=86
+[04:13:36] D_s996 epoch 2/65 k=0 hidden=False loss=0.0274 sec=87
+[04:15:03] D_s996 epoch 3/65 k=0 hidden=False loss=0.0182 sec=86
+[04:16:28] D_s996 epoch 4/65 k=0 hidden=False loss=0.0146 sec=86
+[04:18:01] D_s996 epoch 5/65 k=0 hidden=False loss=0.0122 sec=92 acc=0.938
+[04:19:24] D_s996 epoch 6/65 k=0 hidden=False loss=0.0288 sec=83
+[04:20:47] D_s996 epoch 7/65 k=0 hidden=False loss=0.0130 sec=83
+[04:22:10] D_s996 epoch 8/65 k=0 hidden=False loss=0.0113 sec=83
+[04:23:33] D_s996 epoch 9/65 k=0 hidden=False loss=0.0103 sec=83
+[04:25:03] D_s996 epoch 10/65 k=0 hidden=False loss=0.0093 sec=90 acc=0.956
+[04:26:21] D_s996 epoch 11/65 k=0 hidden=False loss=0.0818 sec=78
+[04:27:40] D_s996 epoch 12/65 k=0 hidden=False loss=0.0242 sec=79
+[04:28:59] D_s996 epoch 13/65 k=0 hidden=False loss=0.0174 sec=79
+[04:30:19] D_s996 epoch 14/65 k=0 hidden=False loss=0.0151 sec=80
+[04:31:44] D_s996 epoch 15/65 k=0 hidden=False loss=0.0134 sec=85 acc=0.970
+[04:32:59] D_s996 epoch 16/65 k=0 hidden=False loss=0.1937 sec=75
+[04:34:14] D_s996 epoch 17/65 k=0 hidden=False loss=0.0927 sec=76
+[04:35:30] D_s996 epoch 18/65 k=0 hidden=False loss=0.0560 sec=75
+[04:36:45] D_s996 epoch 19/65 k=0 hidden=False loss=0.0429 sec=75
+[04:38:03] D_s996 epoch 20/65 k=0 hidden=False loss=0.0353 sec=78 acc=0.944
+[04:39:16] D_s996 epoch 21/65 k=0 hidden=False loss=0.0903 sec=73
+[04:40:28] D_s996 epoch 22/65 k=0 hidden=False loss=0.0422 sec=72
+[04:41:40] D_s996 epoch 23/65 k=0 hidden=False loss=0.0283 sec=72
+[04:42:52] D_s996 epoch 24/65 k=0 hidden=False loss=0.0233 sec=72
+[04:44:07] D_s996 epoch 25/65 k=0 hidden=False loss=0.0194 sec=75 acc=0.996
+[04:45:20] D_s996 epoch 26/65 k=0 hidden=False loss=0.0184 sec=73
+[04:46:32] D_s996 epoch 27/65 k=0 hidden=False loss=0.0155 sec=72
+[04:47:43] D_s996 epoch 28/65 k=0 hidden=False loss=0.0135 sec=72
+[04:48:55] D_s996 epoch 29/65 k=0 hidden=False loss=0.0133 sec=72
+[04:50:10] D_s996 epoch 30/65 k=0 hidden=False loss=0.0116 sec=75 acc=0.994
+[04:51:22] D_s996 epoch 31/65 k=0 hidden=False loss=0.0100 sec=72
+[04:52:34] D_s996 epoch 32/65 k=0 hidden=False loss=0.0102 sec=72
+[04:53:46] D_s996 epoch 33/65 k=0 hidden=False loss=0.0101 sec=72
+[04:54:58] D_s996 epoch 34/65 k=0 hidden=False loss=0.0089 sec=72
+[04:56:12] D_s996 epoch 35/65 k=0 hidden=False loss=0.0088 sec=74 acc=0.996
+[04:57:24] D_s996 epoch 36/65 k=0 hidden=False loss=0.0080 sec=72
+[04:58:36] D_s996 epoch 37/65 k=0 hidden=False loss=0.0082 sec=72
+[04:59:48] D_s996 epoch 38/65 k=0 hidden=False loss=0.0069 sec=72
+[05:01:00] D_s996 epoch 39/65 k=0 hidden=False loss=0.0070 sec=72
+[05:02:14] D_s996 epoch 40/65 k=0 hidden=False loss=0.0067 sec=74 acc=0.996
+[05:03:26] D_s996 epoch 41/65 k=0 hidden=False loss=0.0067 sec=71
+[05:04:38] D_s996 epoch 42/65 k=0 hidden=False loss=0.0055 sec=73
+[05:05:50] D_s996 epoch 43/65 k=0 hidden=False loss=0.0057 sec=72
+[05:07:02] D_s996 epoch 44/65 k=0 hidden=False loss=0.0055 sec=72
+[05:08:27] D_s996 epoch 45/65 k=0 hidden=False loss=0.0056 sec=85 acc=0.998
+[05:10:36] D_s996 epoch 46/65 k=5 hidden=False loss=0.0063 sec=129
+[05:12:47] D_s996 epoch 47/65 k=5 hidden=False loss=0.0057 sec=131 acc=1.000
+[05:14:56] D_s996 epoch 48/65 k=5 hidden=False loss=0.0050 sec=129
+[05:17:08] D_s996 epoch 49/65 k=5 hidden=False loss=0.0047 sec=132 acc=1.000
+[05:19:16] D_s996 epoch 50/65 k=5 hidden=False loss=0.0052 sec=129
+[05:21:28] D_s996 epoch 51/65 k=5 hidden=False loss=0.0054 sec=132 acc=0.998
+[05:23:37] D_s996 epoch 52/65 k=5 hidden=False loss=0.0047 sec=129
+[05:25:48] D_s996 epoch 53/65 k=5 hidden=False loss=0.0053 sec=131 acc=1.000
+[05:27:56] D_s996 epoch 54/65 k=5 hidden=False loss=0.0046 sec=128
+[05:30:09] D_s996 epoch 55/65 k=5 hidden=False loss=0.0043 sec=133 acc=0.998
+[05:32:18] D_s996 epoch 56/65 k=5 hidden=False loss=0.0040 sec=129
+[05:34:30] D_s996 epoch 57/65 k=5 hidden=False loss=0.0037 sec=132 acc=1.000
+[05:36:38] D_s996 epoch 58/65 k=5 hidden=False loss=0.0026 sec=128
+[05:38:50] D_s996 epoch 59/65 k=5 hidden=False loss=0.0032 sec=131 acc=1.000
+[05:40:58] D_s996 epoch 60/65 k=5 hidden=False loss=0.0019 sec=129
+[05:43:10] D_s996 epoch 61/65 k=5 hidden=False loss=0.0021 sec=131 acc=1.000
+[05:45:20] D_s996 epoch 62/65 k=5 hidden=False loss=0.0014 sec=130
+[05:47:31] D_s996 epoch 63/65 k=5 hidden=False loss=0.0009 sec=132 acc=1.000
+[05:49:40] D_s996 epoch 64/65 k=5 hidden=False loss=0.0009 sec=129
+[05:51:52] D_s996 epoch 65/65 k=5 hidden=False loss=0.0010 sec=132 acc=1.000
+[05:52:26] D_s996 done: acc_gen=1.000
+=== exit 0 2026-12-23T05:52:27-07:00

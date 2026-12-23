@@ -1,0 +1,2 @@
+{'F': '0/10', 'O': '0/10', 'D': '0/10'}
+level and gates: (None, {'A': {'level': 'A', 'complete': True, 'acc': {'F': 0.5, 'O': 0.9975, 'D': 0.9965}, 'F_hidden_phase1_acc': 0.5, 'D_phase1_acc': 0.988, 'identity_ok': True, 'passed': False, 'run_D': False}, 'B': {'level': 'B', 'complete': True, 'acc': {'F': 0.4975, 'O': 1.0, 'D': 1.0}, 'F_hidden_phase1_acc': 0.5, 'D_phase1_acc': 0.998, 'identity_ok': True, 'passed': False, 'run_D': False}})
