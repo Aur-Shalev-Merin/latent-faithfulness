@@ -29,30 +29,32 @@ Independent researcher\\ \texttt{aur.merin@gmail.com}}\fi
 \maketitle
 
 \begin{abstract}
-Train GPT-2 to reason in latent ``thoughts'' with Coconut, and its accuracy on the ProsQA benchmark rises from 78\% to 98\%. Delete the thoughts, and it stays at 98\%. What was the training for, and what decides whether a model's thoughts matter at all? We traced the question through 2,907 preregistered training runs. The natural answer is need: a model uses its thoughts when it cannot do without them. That answer seemed to hold through our first rounds, until we found that we had stopped our baselines too early. What decides instead is the model's past. In small transformers with the same initial weights, data and task, the number of seeds whose answer depends on a thought ranges from 0 to 36 of 36, depending only on how training began and was staged. The same lens explains GPT-2: its curriculum taught it to answer directly, a baseline without that curriculum made its thoughts look necessary, and the benchmark hid part of the story, since a rule that never reads whom the question is about is right 94\% of the time. We end with three cheap checks for anyone who hopes to read a model's latent thoughts.
+Train GPT-2 to reason in latent ``thoughts'' with Coconut, and its accuracy on the ProsQA benchmark rises from 78\% to 98\%. Delete the thoughts, and it stays at 98\%. When does a model depend on its latent thoughts at all? The natural answer is need: a model uses its thoughts when it cannot do without them. In small transformers, over eleven preregistered rounds of training, that answer first seemed to hold, until we found that we had stopped our baselines too early. Where thoughts are needed, models do use them. But where they are not needed, the model's training history decides: for the same 36 seeds and the same tasks, the number whose answer depends on a thought ranges from 0 to 36. In GPT-2, history has a different effect. Coconut's curriculum taught it to answer directly, and under no history we tried did it show any sign of using its thoughts. A baseline trained without that curriculum made the thoughts look necessary, and the benchmark hid part of the story: a rule that never reads whom the question is about is wrong on only 2 of 800 problems, and undecided on 95. We end with three checks for anyone who hopes to read a model's latent thoughts.
 \end{abstract}
 
 \section{A model that learned to think, and does not need to}
 
 A language model that writes out its reasoning can be read. That is imperfect \citep{turpin2023language,chen2025reasoning}, but it is one of the few windows we have, and worth keeping open \citep{korbak2025chain}. Latent reasoning closes it. In Coconut \citep{hao2024training}, the model's last hidden state is fed back as its next input, so it ``thinks'' in vectors instead of words. The promise is better reasoning. The cost is that nobody can simply read it.
 
-So we did the simplest thing one can do to an unreadable thought: we deleted it. We trained GPT-2 with Coconut on ProsQA, the benchmark where Coconut's advantage was clearest, ten times over. Each model learned to think six thoughts before answering, and each answered about 98\% of held-out problems. Then we removed all six thoughts. Accuracy did not move.
+Take GPT-2, trained with Coconut on ProsQA, a benchmark introduced with the method. We trained ten such models. Each learned to think six thoughts before answering, and each answered about 98\% of held-out problems. The simplest thing one can do to an unreadable thought is to delete it. We removed all six. Accuracy did not move.
 
-We are not the first to see something like this. Perturbing or removing the latent tokens of fine-tuned language models often changes little \citep{zhang2025do,dilgren2026are,cui2026how}, and \citet{rizvimartel2026illusion} report it for this model and task. Yet small transformers trained from scratch can depend on their thoughts completely \citep{zhu2025reasoning}. So thoughts sometimes carry the reasoning and sometimes decorate it. \emph{What decides which?}
+We are not the first to see this. Perturbing or removing the latent tokens of fine-tuned language models often changes little \citep{zhang2025do,dilgren2026are,cui2026how}, and \citet{rizvimartel2026illusion} report it for this very model and task. They also find that shallow models trained from scratch \emph{do} depend on their latents, and suggest that pretraining is a cause. So thoughts sometimes carry the reasoning and sometimes decorate it. \emph{What decides which?} Comparing a pretrained model with a different one trained from scratch changes many things at once. We hold the network, the task and the seed fixed, and vary only how the model is trained.
 
-This paper follows that question. It took us from GPT-2 to a toy world small enough to train thousands of models in, through a mistake that fooled us for several rounds, and back to GPT-2 with an answer:
+We open with GPT-2 because it shows the puzzle most plainly, but we reached it last. Eleven rounds of experiments in a toy world came first (2,867 training runs), including a mistake that fooled us for several of them, and the GPT-2 round (40 runs) was designed from what they taught us. The toy world gives an answer:
 
 \begin{quote}
-\emph{Whether a model's thoughts matter is decided less by what the task requires than by how the model was trained.}
+\emph{When a task does not require latent thoughts, a model's training history decides whether it depends on them anyway.}
 \end{quote}
+
+GPT-2 then shows that history can also work the other way, and that two familiar yardsticks, the baseline and the benchmark, can hide what is going on.
 
 \section{Catching a thought at work}
 
 To ask what makes a thought matter, we need a task whose steps we know, a way to see whether a thought is used, and a way to see whether it is needed.
 
-\textbf{The task} is to follow arrows. The prompt lists a random function $f$ on ten nodes, a start node $x$, and a number of hops $k$. The answer is $f^k(x)$: where you are after following $k$ arrows. The models are small transformers (2--6 layers, width 64), trained from scratch. A model with thoughts produces $k$ of them, Coconut-style, before it answers.
+\textbf{The task} is to follow arrows. The prompt lists a random function $f$ on ten nodes, a start node $x$, and a number of hops $k$. The answer is $f^k(x)$: where you are after following $k$ arrows. The models are small transformers (2--6 layers, width 64), trained from scratch. By default they learn through a \emph{curriculum}: one hop first, then two, up to $k$. A pair of depth and hops is a \emph{setting}: L4k3 has 4 layers and 3 hops. A model with thoughts produces $k$ of them, Coconut-style, before it answers.
 
-\textbf{Is a thought used?} We take two prompts, $A$ and $B$, with the same arrows but different starts. We lift a thought out of the run on $B$ and put it into the run on $A$ \citep{geiger2021causal}. If $A$ now gives $B$'s answer, the thought was carrying the computation. If $A$ does not notice, the model found its answer some other way (Figure~\ref{fig:setup}). The share of pairs that switch is the \emph{swap score}. We say that a model uses its thoughts above 0.7 and bypasses them below 0.3. Few models fall in between: most score within 0.1 of zero or one. A thought is the engine, or it is a passenger.
+\textbf{Is a thought used?} We take two prompts, $A$ and $B$, with the same arrows but different starts. We lift a thought out of the run on $B$ and put it into the run on $A$ \citep{geiger2021causal}. If $A$ now gives $B$'s answer, the thought was carrying the computation. If $A$ does not notice, the model found its answer some other way (Figure~\ref{fig:setup}). The share of pairs that switch is the \emph{swap score}. We say that a model uses its thoughts above 0.7 and bypasses them below 0.3. Few models fall in between: most score within 0.1 of zero or one.
 
 \textbf{Is a thought needed?} We train the same network without thoughts. If it solves the task, thoughts are not needed.
 
@@ -63,19 +65,19 @@ To ask what makes a thought matter, we need a task whose steps we know, a way to
 \label{fig:setup}
 \end{figure}
 
-Every round of the study was preregistered: predictions, thresholds, seeds and analysis code were committed before the first run, and every run is reported. That discipline did not keep us from being wrong. It is the reason we found out.
+Every round of the study was preregistered: predictions, thresholds, seeds and analysis code were committed before the first run, and every run is reported. That did not keep us from being wrong: two rounds passed their tests on a flawed yardstick. It did fix in advance the test that finally failed.
 
 \section{The obvious answer, and how it fooled us}
 
 The obvious answer is \emph{need}. If one forward pass is not enough for the task, the thoughts must carry the rest. If it is enough, why bother? The same idea is familiar from written reasoning, which matters more as tasks get harder for a model \citep{lanham2023measuring,jia2026decorative}.
 
-It seemed to work. Where models without thoughts did well, thoughts were mostly ignored, and where they struggled, thoughts were mostly used. In our second round, 88\% of models bypassed their thoughts where we said they should, and 97\% used them where we said they must. The exact boundary moved around between rounds, so we sharpened the claim twice, and twice it passed its preregistered test.
+It seemed to work. Where models without thoughts did well, thoughts were mostly ignored, and where they struggled, thoughts were mostly used. In one early round, 88\% of models bypassed their thoughts where we said they should, and 97\% used them where we said they must. The exact boundary moved between rounds, so we sharpened the claim, and it passed twice. The second pass was a weak one: it held exactly at one threshold, and only settings with a single hop qualified as perfectly solved, where no model ever uses a thought.
 
 Then we looked at the struggling models. We had stopped each of them at the first check above 95\% accuracy, the ordinary thing to do. In a pilot, we let some train on. They kept improving. ``This model cannot do the task without thoughts'' had partly meant ``we did not let it finish''.
 
-So we ran the test again, with every model trained to completion. Now the models without thoughts solved nine of twelve settings, essentially perfectly. In those nine, need predicts that at least 90\% of the models with thoughts would bypass them. Only 57\% did (102 of 180). \textbf{41\% depended on a thought they did not need}, and could not do without it: with their most-used thought erased, their median accuracy fell from near perfect to 0.31, below the best constant guess. 
+So we ran the test again, with every model trained to completion. Now the models without thoughts solved nine of twelve settings, essentially perfectly. In those nine, need predicts that at least 90\% of the models with thoughts would bypass them. Only 57\% did (102 of 180). \textbf{41\% depended on a thought they did not need}, and could not do without it: with one thought erased, their median accuracy fell from near perfect to 0.31, below the best constant guess (post hoc). 
 
-Figure~\ref{fig:mistake} shows the mistake in one picture. Each arrow is one setting, measured first the old way and then after full training. Measured the old way, weak baselines and heavy thought use go together, which is exactly what need predicts. But every arrow points left and hardly any moves up or down. The baselines improve, and thought use stays where it was. The pattern we had believed in came from where our baselines happened to stop.
+Figure~\ref{fig:mistake} shows the mistake in one picture. Each arrow is one setting of this round, measured first the old way and then after full training. Measured the old way, weak baselines and heavy thought use go together, which is exactly what need predicts. But every arrow points left and hardly any moves up or down. The baselines improve, and thought use stays where it was. The pattern we had believed in came from where our baselines happened to stop.
 
 \begin{figure}[t]
 \centering
@@ -84,15 +86,15 @@ Figure~\ref{fig:mistake} shows the mistake in one picture. Each arrow is one set
 \label{fig:mistake}
 \end{figure}
 
-One part of the old answer survived. In the few settings where even fully trained models without thoughts fail, nearly every model with thoughts uses them: 30 of 30 with our standard curriculum, and 33 of 36 without any. In these small models, need is enough. But it was never the whole story, because models kept leaning on thoughts for tasks that a plain network does perfectly.
+One part of the old answer survived. In the few settings where even fully trained models without thoughts fail, nearly every model with thoughts uses them: 30 of 30 in three such settings. In these small models, need is enough. But it was never the whole story, because models kept leaning on thoughts for tasks that a plain network does perfectly.
 
 \section{Same seeds, different pasts}
 
-Stranger still, two models trained identically except for the random seed would part ways, one living in its thoughts and the other ignoring them, both with perfect scores. Something in how a model gets there was deciding.
+Stranger still, two models trained identically except for the random seed would part ways, one depending on its thoughts and the other ignoring them, both with perfect scores.
 
-That suggested a race. There are two routes to the answer. The \emph{thought route} carries the chain from one thought to the next. The \emph{direct route} reads the answer straight off the prompt. Both end at the same accuracy, and at nearly the same loss, so training has no reason to prefer either. Perhaps a model simply keeps the route that works first. If so, we should be able to fix the race.
+That suggested a race between two ways of answering. The \emph{thought route} carries the chain from one thought to the next. The \emph{direct route} reads the answer straight off the prompt. Both end at the same accuracy, and at nearly the same loss, so training has no reason to prefer either. Perhaps a model simply keeps the route that works first. If so, we should be able to fix the race.
 
-We took three settings that need no thoughts, and 12 seeds in each. The architecture, the initial weights and the data stay the same for a seed throughout. Only the history changes (Figure~\ref{fig:history}).
+We took three settings that need no thoughts, and 12 seeds in each. For each seed, the architecture, the initial weights and the final task stay the same. What changes is the history: what the model learned first, and in which order the training examples came (Figure~\ref{fig:history}).
 
 \textbf{Give the direct route a head start.} We first trained each model to solve the task without thoughts, then added thoughts and trained as usual. From scratch, 20 of these 36 seeds end up using their thoughts. With the head start, 2 do ($p=2\times10^{-5}$).
 
@@ -103,21 +105,21 @@ We took three settings that need no thoughts, and 12 seeds in each. The architec
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_history.pdf}
-\caption{The same 36 seeds, trained seven ways, on tasks that need no thoughts. Hatched: both routes were first trained to work, each on its own. The four lower histories use the curriculum that adds hops one at a time. Every model here learned its task.}
+\caption{The same 36 seeds, trained seven ways, on tasks that need no thoughts; a selection from the twelve histories we tried (Appendix~\ref{app:tests}). Hatched: both routes were first trained to work, each on its own. The four lower histories use the curriculum that adds hops one at a time. Every model here learned its task.}
 \label{fig:history}
 \end{figure}
 
-\textbf{How the steps are taught matters too.} Our models had learned one hop, then two, then three. We expected this to favor the direct route, since one hop is easy to do directly, and predicted that dropping the stages would raise thought use. We were wrong. Trained on the full problem from the first step, \emph{none} of the 36 seeds uses a thought. Coconut's own curriculum adds no hops: it starts with written steps and turns them into thoughts one by one. It falls in between, with 9. Over seven settings that need no thoughts, 116 seeds in all, 77 use a thought when hops are added one at a time, 50 with Coconut's curriculum, and 9 with no stages. Unneeded thoughts are mostly a product of staged teaching.
+\textbf{How the steps are taught matters too.} Our models had learned one hop, then two, then three. We expected this to favor the direct route, since one hop is easy to do directly, and predicted that dropping the stages would raise thought use. We were wrong. Trained on the full problem from the first step, \emph{none} of the 36 seeds uses a thought. Coconut's own curriculum adds no hops: it starts with written steps and turns them into thoughts one by one. It falls in between, with 9. Over seven settings that need no thoughts, 116 seeds in all, 77 use a thought when hops are added one at a time, 50 with Coconut's curriculum, and 9 with no stages (pooled post hoc). Without stages, need predicts use rather well: 9 of 116 use thoughts they do not need, against 33 of 36 in settings that a model without thoughts does not perfectly solve. Unneeded thoughts are mostly a product of staged teaching.
 
-\textbf{Once made, the choice sticks.} We can watch it happen. After the first stage of the curriculum, with one hop to follow, every model trained from scratch in this way answers directly. As hops are added, some extend that direct route and others move the work into their thoughts, often only at the last stage. After that, almost nothing moves. Of 235 models that we trained for 3,000 more steps, one came to use its thoughts and none stopped. Of 16 that we pushed much harder, for 12,000 steps, none switched. The past matters because there is a window in which the choice is made, and then it closes.
+\textbf{Once made, the choice sticks.} We can watch it happen. After the first stage of the curriculum, with one hop to follow, every model trained from scratch in this way answers directly. As hops are added, some extend that direct route and others move the work into their thoughts, often only at the last stage. After that, few change sides. Of 235 models that we trained for 3,000 more steps, one came to use its thoughts and none stopped. Those that were still undecided mostly drifted toward their thoughts. Of 16 that we pushed much harder, for 12,000 steps, none switched. The past matters because the choice is made on the way to solving the task, not afterwards.
 
-\textbf{What do the used thoughts hold?} We swapped them between prompts with \emph{different} arrows, where each possible content predicts a different answer. In all 110 models that use a thought in our main experiment, the most-used one holds a point further along the chain, not a copy of the start. These are real intermediate results. The models just did not have to compute them there.
+\textbf{What do the used thoughts hold?} We swapped them between prompts with \emph{different} arrows, where each possible content predicts a different answer. In all 110 models that use a thought in our main experiment, the most-used one holds a point further along the chain, not a copy of the start. These are real intermediate results. The models just did not have to compute them there. (Models that were forced through their thoughts are more literal: their first thought is the start node, and each later one is a hop further.)
 
 So the same network on the same task can depend on its thoughts always, sometimes or never. A working route persists, and history decides which route works first.
 
 \section{Back to GPT-2}
 
-With that in hand, we return to the model that did not notice its thoughts were gone. We trained four groups of ten GPT-2 models (124M parameters, pretrained) on ProsQA, with shared seeds, on Coconut's data and schedule, plus ten final epochs to let every group finish. A ProsQA problem lists facts such as ``Every lempus is a yerpus'' and ``Sally is a gerpus'', and asks which of two things Sally is. The answer is three to six facts away.
+With that in hand, we turned to GPT-2. We trained four groups of ten GPT-2 models (124M parameters, pretrained) on ProsQA, with shared seeds, on Coconut's data and schedule, plus ten final epochs to let every group finish. A ProsQA problem lists facts such as ``Every lempus is a yerpus'' and ``Sally is a gerpus'', and asks which of two things Sally is. The answer is three to six facts away.
 
 \begin{figure}[t]
 \centering
@@ -143,18 +145,18 @@ no thoughts & 78.4 & -- & 21.7 \\
 \end{tabular}
 \end{table}
 
-\textbf{The thoughts are passengers.} As predicted, all ten Coconut-trained models bypass their thoughts. The highest swap score is 0.003. Accuracy is 97.9\% with thoughts and 98.0\% without (Figure~\ref{fig:gpt2}a).
+\textbf{The thoughts are not used.} For ProsQA, the swap test moves a thought between two questions about the same text with opposite answers. As predicted, all ten Coconut-trained models bypass their thoughts, with no swap score above 0.003. Accuracy is 97.9\% with thoughts and 98.0\% without (Figure~\ref{fig:gpt2}a). \citet{rizvimartel2026illusion} also report 17 of 500 test problems that their one model solves only with its latents. We do not see that: over 5,000 test answers, removing the thoughts loses 5 and gains 8.
 
-\textbf{The curriculum did the work.} Give GPT-2 the same six thoughts without Coconut's curriculum, and it stops at 78\%, the same place it stops with no thoughts at all (Table~\ref{tab:groups}). The 20 points come from the training stages, as a recent preprint also argues \citep{anonymous2026curriculum}.\footnote{We have been able to read only a summary of this preprint.} Working through written steps that were gradually taken away left GPT-2 with a better \emph{direct} route. In our small models the same kind of curriculum often left the reasoning in the thoughts. In GPT-2 it never did. We do not know which difference between the two matters: size, pretraining or task. One guess is room. Twelve layers may fit in one pass what two to six layers cannot.
+\textbf{The curriculum did the work.} Give GPT-2 the same six thoughts without Coconut's curriculum, and it stops at 78\%, the same place it stops with no thoughts at all (Table~\ref{tab:groups}). The 20 points come from the training stages, as a recent preprint also argues \citep{anonymous2026curriculum}.\footnote{We have been able to read only a summary of this preprint.} Working through written steps that were gradually taken away left GPT-2 with a better \emph{direct} route. In our small models the same kind of curriculum often left the reasoning in the thoughts. In GPT-2 it never did. We do not know which difference between the two matters: size, pretraining or task. Depth may play a part, since from-scratch models also rely on their latents less as they get deeper \citep{rizvimartel2026illusion}, though those authors argue that capacity is not the whole explanation.
 
-\textbf{The baseline fooled us again, this time in plain sight.} Look only at the usual comparison, Coconut at 98\% against no thoughts at 78\%, and thoughts seem essential. By our own preregistered measure they were ``needed'' here, and in the small models need had been enough. But GPT-2 reaches 98\% without them. It is the baseline that never learned how, and training it longer added less than a point. What it lacked was the curriculum.
+\textbf{The baseline misleads again.} Look only at the usual comparison, Coconut at 98\% against no thoughts at 78\%, and thoughts seem essential. By our own preregistered measure they were ``needed'' here, and in the small models need had been enough. But GPT-2 reaches 98\% without them. The baseline just never learned how, and training it longer added less than a point. The likely missing piece is the curriculum. We did not train a no-thought model with the curriculum on ProsQA, so by our own standard this comparison is incomplete. In two pilots on a related task (one run each), such a model reached 0.99 and 1.00.
 
-\textbf{And the past still holds.} We also gave ten models the baseline as their starting point, then trained them with Coconut's full curriculum. Same data, same stages, more training in total. They end at 83\%, and the best of them is well below the worst model that skipped this detour. A half-solution learned first seems to have become a trap. This was a surprise: in the small models, partial routes had given way.
+\textbf{And the past still holds.} We also gave ten models the baseline as their starting point, then trained them with Coconut's full curriculum. Same data, same stages, more training in total. They end at 83\%, and the best of them is well below the worst model that skipped this detour. A half-solution learned first seems to have held them back (noticed after the fact). In the small models, the partial routes we could observe, which solve only one hop, had given way.
 
 \section{The question the benchmark never asks}
 \label{sec:twin}
 
-One loose end led to the last twist. Our swap test for ProsQA moves thoughts between \emph{twins}: the same text, asked about two different people, with opposite answers. Here is one, cut down from the 54 sentences of the first test problem:
+One loose end remained. The swap test for ProsQA works on \emph{twins}: the same text, asked about two different people, with opposite answers. Here is one, cut down from the 54 sentences of the first test problem:
 
 \begin{quote}
 \small
@@ -166,30 +168,30 @@ The test only works if a model gets both twins right. For three of our four grou
 
 Those models were giving both twins \emph{the same answer}. Ask about Sally or ask about Bob, and in 93--94\% of cases they do not change their mind. They hardly read whom the question is about.
 
-They can afford not to. In ProsQA's graphs, the right answer tends to lie farther from the people than the wrong one. A rule that always picks the farther option, and never looks at the name, is right on 94\% of problems. We did not set out to find this. A public repository reports a related shortcut,\footnote{\url{https://github.com/PeterLurf/latent-reasoning}; we learned of it later and have seen only a summary.} and we fixed how to read our follow-up before running it. Where the shortcut points the wrong way, at distances familiar from training, Coconut-trained GPT-2 is right 76\% of the time, and the other groups 37--44\%. Where the shortcut is silent, it gets both twins right in 80\% of pairs, and the others in 4--6\% (Figure~\ref{fig:gpt2}b).
+They can afford not to. In ProsQA's graphs, the right answer tends to lie farther from the people than the wrong one. A rule that always picks the farther option, and never looks at the name, is right on 88\% of the held-out problems, tied on 12\%, and wrong on 2 of 800. We did not set out to find this, and everything in this section is post hoc. A public repository reports a related shortcut,\footnote{\url{https://github.com/PeterLurf/latent-reasoning}; we learned of it later and have seen only a summary.} and we fixed how to read our follow-up before running it. Where the shortcut points the wrong way, at distances familiar from training, Coconut-trained GPT-2 is right 76\% of the time, which our reading, fixed before we ran it, calls ``mixed''. The other groups are right 37--44\% of the time, so they are not simply following this one rule (it would score 0), but they ignore the name all the same. Where the shortcut is tied, it gets both twins right in 80\% of pairs, and the others in 4--6\% (Figure~\ref{fig:gpt2}b).
 
-So the curriculum did teach GPT-2 something real: it often traces the graph for the person in question. But 98\% was never a measure of that. Over all twins, the same models score 52\%, in part because many twins have their answer closer than any problem in training. A model that had learned the task, and not the benchmark, would find those the easy ones.
+So the curriculum did teach GPT-2 something real: in most of these cases it answers for the person in question. But 98\% was never a measure of that. On twins whose answer is only one or two facts away, closer than anything in training, the same models are right 41\% of the time, and over all twins 52\%.
 
 \section{Three questions to ask of any latent reasoner}
 
-Our story has a repeating shape. Something looked like evidence that a model reasons in its thoughts, and it was evidence of something else: an unfinished baseline, a curriculum, a benchmark that answers itself. Each time, a cheap check told the two apart.
+The same thing happened more than once in this study. Something looked like evidence that a model reasons in its thoughts, and it was evidence of something else: an unfinished baseline, a curriculum, a benchmark with a shortcut. Three checks would have told them apart sooner.
 
 \begin{enumerate}
   \item \textbf{Does the answer change when you swap the thought?} Not when you look at it. Used and unused thoughts come with the same accuracy, and often from the same recipe with a different seed. This has to be measured model by model.
-  \item \textbf{Was the baseline taught as well as the model?} A model without thoughts deserves the same curriculum, minus the thoughts, and the time to finish. Otherwise the comparison measures the teaching.
-  \item \textbf{Does the model answer the twin?} Ask the same text a second question with the opposite answer. If the reply does not change, neither thoughts nor words were doing the reasoning you had in mind.
+  \item \textbf{Was the baseline taught as well as the model?} A model without thoughts deserves the same curriculum, minus the thoughts, and the time to finish. Otherwise the comparison measures the teaching. (We failed this check on ProsQA ourselves.)
+  \item \textbf{Does the model answer the twin?} Ask the same text a second question with the opposite answer. If the reply does not change, the model is not doing the reasoning you had in mind, in thoughts or in words.
 \end{enumerate}
 
 For monitoring, this cuts both ways. A thought is not worth reading just because a model produces it, or because the task is hard. But thoughts are not hopeless either. In small models, \emph{when} a route is learned decides whether it is kept, which suggests that dependence on thoughts could be trained in on purpose. A readable thought is only useful if the answer hangs on it.
 
 \textbf{Can it be done in a language model?} We tried. We built a version of the task in which every graph is asked about both people, hid the name from everything after the first thought, and planned to lift the block later, as in the small models. GPT-2 never learned to pass the name through. Our pilots stopped the experiment, as preregistered, before it could test anything. Making a pretrained model lean on its thoughts, by changing only its past, is the experiment we would most like to see done.
 
-\textbf{Limits.} The controlled results come from one toy task and small networks. GPT-2 is one model on one benchmark, with ten seeds per group, and it never used its thoughts, so it cannot show what would make it start. In the small models, settings that need thoughts are also the shallow ones. The race between routes is a picture that fits our interventions, not a mechanism we have opened up. The shortcut and the trapped start were noticed after looking at results. The full paper reports every round, including predictions that failed.
+\textbf{Limits.} The controlled results come from one toy task and small networks. GPT-2 is one model on one benchmark, with ten seeds per group, and no run shows any use of its thoughts, so it cannot show what would make it start (20 of the 30 GPT-2 models with thoughts could not be classified by the swap test; removing their thoughts costs them nothing). In the small models, settings that need thoughts are also the shallow ones. The race between routes is a picture that fits our interventions, not a mechanism we have opened up. The shortcut and the trapped start were noticed after looking at results. The full paper reports every round, including predictions that failed.
 
-\textbf{Related work.} Beyond the studies above, causal analyses of latent reasoning find staged but uneven roles across thoughts \citep{li2026dynamics,liang2026do}, graded use \citep{aswal2026observable}, and information carried in caches rather than in the thoughts themselves \citep{ding2026scit}. \citet{jin2026final} watch Coconut lose its sensitivity to counterfactual edits as its accuracy rises, which is what our small models do on the way to a direct route. That networks differing only in their seed can generalize differently is well known \citep{mccoy2020berts}. We add that the same holds for \emph{how} they compute an answer they all get right, and that their history can be used to choose it.
+\textbf{Related work.} Beyond the studies above, causal analyses of latent reasoning find staged but uneven roles across thoughts \citep{li2026dynamics,liang2026do}, graded use \citep{aswal2026observable}, and information carried in caches rather than in the thoughts themselves \citep{ding2026scit}. \citet{jin2026final} watch Coconut lose its sensitivity to counterfactual edits as its accuracy rises, as do our small models trained without a curriculum. That networks differing only in their seed can generalize differently is well known \citep{mccoy2020berts}. We add that the same holds for \emph{how} they compute an answer they all get right, and that their history can be used to choose it.
 
-\section*{Coda}
-We began by deleting GPT-2's thoughts and finding that nothing happened. It would be easy to conclude that latent thoughts do not matter. The small models say otherwise: there, the same network can depend on them completely, or not at all, and it is the past that decides. If we want thoughts worth reading, we may have to raise models that rely on them, and then check that they still do.
+\section{Conclusion}
+It would be easy to conclude from GPT-2 that latent thoughts do not matter. The small models say otherwise. There, the same network on the same task can depend on its thoughts completely or not at all, and where the task leaves the choice open, training history makes it. If we want thoughts worth reading, we may have to train models to rely on them, and then check that they still do.
 
 \ifanon\else
 \section*{AI use}
@@ -205,7 +207,7 @@ An AI assistant (Claude, Anthropic) wrote the experiment and analysis code, prop
 \section{Methods in brief}
 \label{app:methods}
 
-\textbf{Small models.} Pre-LN decoders, width 64, 4 heads, 2--6 layers, 2--4 hops. AdamW, learning rate $10^{-3}$, batch 128. In the hop curriculum, stage $s$ mixes 1 to $s$ hops and ends at 95\% accuracy. Fully trained means 3,000 further steps with the learning rate decayed to zero. A setting is solved if its no-thought models average at least 0.999. Swap scores use 2,000 pairs per thought, and a model's score is the highest over its thoughts. The 36 seeds of Figure~\ref{fig:history} are 12 in each of three solved settings (4 layers and 3 hops; 6 layers and 3 or 4 hops). To train both routes, steps alternate between replacing every fed-back thought by zeros and hiding the start node from every position after the prompt, until each route alone reaches 0.95.
+\textbf{Small models.} Pre-LN decoders, width 64, 4 heads, 2--6 layers, 1--4 hops. AdamW, learning rate $10^{-3}$, batch 128. In the hop curriculum, stage $s$ mixes 1 to $s$ hops and ends at 95\% accuracy. Fully trained means 3,000 further steps with the learning rate decayed to zero. A setting is solved if its no-thought models average at least 0.999. Swap scores use 2,000 pairs per thought, and a model's score is the highest over its thoughts. The 36 seeds of Figure~\ref{fig:history} are 12 in each of three solved settings (4 layers and 3 hops; 6 layers and 3 or 4 hops). To train both routes, steps alternate between replacing every fed-back thought by zeros and hiding the start node from every position after the prompt, until each route alone reaches 0.95.
 
 \textbf{GPT-2.} GPT-2 small on ProsQA (17,886 training problems), 50 epochs with Coconut's published settings, then 10 with the learning rate decayed to zero. All measures use the 800 validation and test problems. The swap test scores which of the two options the model prefers, over 1,600 ordered pairs of twins, counting pairs whose two clean runs are right; a run needs 100 such pairs to be classified. Three groups from random weights were planned, and not run because neither of two pilots learned the task.
 
@@ -228,6 +230,9 @@ where no-thought models fail, at least 90\% use a thought (5) & 30/30 [0.89, 1.0
 forced first, then released, at least 90\% use a thought (6) & 36/36 [0.90, 1.00]; control 21/36; $p=3\times10^{-5}$ & supported \\
 with both routes working, the first still decides (7) & 35/36 against 2/36; $p=1\times10^{-10}$ & supported \\
 without the hop curriculum, more models use a thought (7) & 0/36 [0.00, 0.10]; with it 20/36 & falsified \\
+without a curriculum, at least 90\% use needed thoughts (8) & 24/24 [0.86, 1.00] & supported \\
+hop counts mixed from the first step, without stages, create unneeded use (8) & 5/36 [0.06, 0.29] & partial \\
+without a curriculum, at least 90\% bypass unneeded thoughts, four settings (9) & 71/80 bypass, 9/80 use & partial \\
 Coconut's curriculum creates unneeded use, first three settings (10) & 9/36 [0.14, 0.41]; without 0/36; $p=0.002$ & partial \\
 the same, four more settings (10) & 41/80 [0.40, 0.62]; without 9/80; $p=1\times10^{-8}$ & creates use \\
 used thoughts hold computed nodes, not the start (5) & 110/110 [0.97, 1.00] & holds \\
@@ -238,5 +243,5 @@ GPT-2 forced through its thoughts keeps using them (12) & pilots at chance & not
 \end{tabular}
 \end{center}
 
-One run of the 16 trained for 12,000 more steps changed status, from bypassing to not solving the task; none switched between bypassing and using. The totals over 116 seeds (77, 50 and 9) pool rounds and are post hoc. So are the whole analysis of the name-blind shortcut and the comparison of GPT-2's two starting points. The GPT-2 results were first opened when 38 of the 40 runs had finished. Nothing was changed afterwards.
+One run of the 16 trained for 12,000 more steps changed status, from bypassing to not solving the task; none switched between bypassing and using. The three settings where no-thought models fail did so under the hop curriculum. Without a curriculum, one of them became nearly solved (0.997) and another misses our bar of 0.99 by 0.00004; round 8's rule counted the two below the bar (24 of 24), and the 33 of 36 in Section 4 covers all three. The other histories of the 36 seeds are: restarted without a block, 21; both routes trained from scratch, 26; hop counts mixed without stages, 5; from the solved no-thought model with Coconut's curriculum, 4, and with no curriculum, 0. The totals over 116 seeds (77, 50 and 9) pool rounds and are post hoc. So are the erasure result in Section 3, the whole analysis of the name-blind shortcut and the comparison of GPT-2's two starting points. The GPT-2 results were first opened when 38 of the 40 runs had finished. Nothing was changed afterwards.
 \end{document}

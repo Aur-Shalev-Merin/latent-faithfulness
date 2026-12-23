@@ -92,7 +92,7 @@ def fig_cells(df, base):
     old = R4.cell_shares(R4.label(df, base, point="snapshot", yard="b_snap_mean"))
     new = R4.cell_shares(R4.label(df, base))
     m = old.merge(new, on=["L", "kstar"], suffixes=("_old", "_new"))
-    fig, ax = plt.subplots(figsize=(6.5, 3.0))
+    fig, ax = plt.subplots(figsize=(5.8, 3.0))
     ef = R4.E_FLOOR
     left = ef * 0.3                      # room for the labels of cells drawn at the floor
     ax.axvspan(left, 1 - R4.P_MIN, color=R4.ZONE_BG["P"], zorder=0)
@@ -110,10 +110,10 @@ def fig_cells(df, base):
         labels.setdefault((round(x1, 9), round(r.share_used_new, 9)), []).append(f"L{int(r.L)}k{int(r.kstar)}")
     for (x1, y1), names in labels.items():
         at_floor = x1 <= ef * 1.0001     # a column of cells at the floor: label to the left, one per row
-        ax.annotate(", ".join(names), (x1, y1), xytext=(-5, 0) if at_floor else (4, 3), textcoords="offset points",
-                    fontsize=6.5, color=A.INK2, ha="right" if at_floor else "left",
+        ax.annotate(", ".join(names), (x1, y1), xytext=(-5, 0) if at_floor else (2, -11) if "L5k4" in names else (-3, 6), textcoords="offset points",
+                    fontsize=7, color=A.INK2, ha="right" if at_floor else "left",
                     va="center" if at_floor else "baseline")
-    ax.scatter([], [], s=28, facecolor=A.SURFACE, edgecolor=A.INK2, label="no-thought models stopped at 0.95 (rounds 0–3)")
+    ax.scatter([], [], s=28, facecolor=A.SURFACE, edgecolor=A.INK2, label="no-thought models stopped at 0.95 (the old way)")
     ax.scatter([], [], s=34, color=BLUE, label="fully trained (3,000 more steps)")
     ax.set_xscale("log")
     ax.set_xlim(left, 0.12)
@@ -354,17 +354,17 @@ def fig_gpt2():
     arms = [("PC", "Coconut's curriculum"), ("PW", "same, started from\nno-thought model"), ("PN", "thoughts,\nno curriculum"),
             ("PB", "no thoughts")]
     AMBER, GREY = "#d9963c", "#6b7480"
-    fig, (a, b) = plt.subplots(1, 2, figsize=(6.5, 2.95), sharey=True)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(6.0, 3.3), sharey=True)
     for i, (arm, _) in enumerate(arms):
         recs = []
         for fn in sorted(glob.glob(os.path.join(root, arm, f"{arm}_s*.json"))):
             with open(fn) as f:
                 recs.append(json.load(f))
         seeds = [str(r["seed"]) for r in recs]
-        left = [([r["acc_choice"] for r in recs], BLUE, "o", True, -0.2)]
+        left = [([r["acc_choice"] for r in recs], BLUE, "o", True, -0.27)]
         if "erase_all" in recs[0]:
             left.append(([r["erase_all"]["choice_markers_only"] for r in recs], BLUE, "o", False, 0.0))
-        left.append(([r["acc_choice_partners"] for r in recs], AMBER, "s", True, 0.2))
+        left.append(([r["acc_choice_partners"] for r in recs], AMBER, "s", True, 0.27))
         P = post[arm]
         right = [([P[x]["acc"]["full"]["twin, rule wrong, 3+ hops"] for x in seeds], AMBER, "s", True, -0.12),
                  ([P[x]["both_right"]["full"]["tie, 3+ hops"] for x in seeds], GREY, "D", True, 0.12)]
@@ -387,10 +387,10 @@ def fig_gpt2():
     b.set_title("(b) where the shortcut does not help", loc="left")
     h = lambda c, m, full, lab: plt.Line2D([], [], marker=m, ls="none", ms=4, mfc=c if full else "none", mec=c, label=lab)  # noqa: E731
     a.legend(handles=[h(BLUE, "o", True, "with thoughts"), h(BLUE, "o", False, "thoughts removed"),
-                      h(AMBER, "s", True, "another person asked about")], loc="upper center", bbox_to_anchor=(0.45, -0.27),
+                      h(AMBER, "s", True, "another person asked about")], loc="upper center", bbox_to_anchor=(0.45, -0.22),
              frameon=False, ncol=1, handletextpad=0.2)
     b.legend(handles=[h(AMBER, "s", True, "another person, shortcut wrong"),
-                      h(GREY, "D", True, "both versions right, shortcut tied")], loc="upper center", bbox_to_anchor=(0.5, -0.27),
+                      h(GREY, "D", True, "both versions right, shortcut tied")], loc="upper center", bbox_to_anchor=(0.5, -0.22),
              frameon=False, ncol=1, handletextpad=0.2)
     fig.tight_layout(w_pad=1.0)
     fig.savefig(os.path.join(OUT, "fig_gpt2.pdf"))
