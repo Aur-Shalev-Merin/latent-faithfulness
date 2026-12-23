@@ -1,10 +1,13 @@
-"""Figures for the paper, drawn from the R4-R7 runs with the preregistered analysis code.
+"""Figures for the paper, drawn from the runs with the preregistered analysis code (fig_gpt2 also uses the
+added round 11 analysis, results_r11/posthoc_r11.json).
 
 python paper/make_figures.py   ->  paper/figures/fig_start.pdf, fig0_setup.pdf, fig1_cells.pdf, fig2_switch.pdf,
-                                   fig3_r5.pdf
+                                   fig3_r5.pdf, fig_gpt2.pdf
 Nothing here computes a new statistic: shares and zones come from src/analyze_r4.py and
 src/analyze_r5.py; fig 3 only tallies the per-run records that those scripts read.
 """
+import glob
+import json
 import os
 import sys
 
@@ -308,6 +311,59 @@ def fig_r5():
     plt.close(fig)
 
 
+def fig_gpt2():
+    """Round 11, one dot per run. (a) accuracy with thoughts, without them, and when another person is asked
+    about; (b) the two groups of questions on which reading the name shows (not preregistered)."""
+    root = os.path.join(os.path.dirname(HERE), "results_r11")
+    with open(os.path.join(root, "posthoc_r11.json")) as f:
+        post = json.load(f)["runs"]
+    arms = [("PC", "Coconut's curriculum"), ("PW", "same, started from\nno-thought model"), ("PN", "thoughts,\nno curriculum"),
+            ("PB", "no thoughts")]
+    AMBER, GREY = "#d9963c", "#6b7480"
+    fig, (a, b) = plt.subplots(1, 2, figsize=(6.5, 2.95), sharey=True)
+    for i, (arm, _) in enumerate(arms):
+        recs = []
+        for fn in sorted(glob.glob(os.path.join(root, arm, f"{arm}_s*.json"))):
+            with open(fn) as f:
+                recs.append(json.load(f))
+        seeds = [str(r["seed"]) for r in recs]
+        left = [([r["acc_choice"] for r in recs], BLUE, "o", True, -0.2)]
+        if "erase_all" in recs[0]:
+            left.append(([r["erase_all"]["choice_markers_only"] for r in recs], BLUE, "o", False, 0.0))
+        left.append(([r["acc_choice_partners"] for r in recs], AMBER, "s", True, 0.2))
+        P = post[arm]
+        right = [([P[x]["acc"]["full"]["twin, rule wrong, 3+ hops"] for x in seeds], AMBER, "s", True, -0.12),
+                 ([P[x]["both_right"]["full"]["tie, 3+ hops"] for x in seeds], GREY, "D", True, 0.12)]
+        for ax, series in ((a, left), (b, right)):
+            for v, color, m, full, dy in series:
+                ax.plot(v, [i + dy] * len(v), m, ms=4, mfc=color if full else "none", mec=color, mew=0.8, alpha=0.75, ls="none")
+    for ax in (a, b):
+        ax.axvline(0.5, color="#b8bec7", lw=0.8, ls=":", zorder=0)
+        ax.set_xlim(-0.02, 1.02)
+        ax.set_ylim(3.75, -0.55)
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+        for y in (0.5, 1.5, 2.5):
+            ax.axhline(y, color="#eceff3", lw=0.7, zorder=0)
+        ax.tick_params(axis="y", length=0)
+        ax.set_xlabel("share right")
+    a.set_yticks(range(4))
+    a.set_yticklabels([x for _, x in arms], fontsize=7)
+    a.set_title("(a) all 800 held-out problems", loc="left")
+    b.set_title("(b) where the shortcut does not help", loc="left")
+    h = lambda c, m, full, lab: plt.Line2D([], [], marker=m, ls="none", ms=4, mfc=c if full else "none", mec=c, label=lab)  # noqa: E731
+    a.legend(handles=[h(BLUE, "o", True, "with thoughts"), h(BLUE, "o", False, "thoughts removed"),
+                      h(AMBER, "s", True, "another person asked about")], loc="upper center", bbox_to_anchor=(0.45, -0.27),
+             frameon=False, ncol=1, handletextpad=0.2)
+    b.legend(handles=[h(AMBER, "s", True, "another person, shortcut wrong"),
+                      h(GREY, "D", True, "both versions right, shortcut tied")], loc="upper center", bbox_to_anchor=(0.5, -0.27),
+             frameon=False, ncol=1, handletextpad=0.2)
+    fig.tight_layout(w_pad=1.0)
+    fig.savefig(os.path.join(OUT, "fig_gpt2.pdf"))
+    fig.savefig(os.path.join(OUT, "fig_gpt2.png"), dpi=200)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     fig_start()
@@ -316,4 +372,5 @@ if __name__ == "__main__":
     fig_cells(df, base)
     fig_switch(df)
     fig_r5()
+    fig_gpt2()
     print("wrote", sorted(os.listdir(OUT)))
