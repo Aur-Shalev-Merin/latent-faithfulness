@@ -49,6 +49,8 @@ driving it from their phone.
 
 ## Next planned work
 
-Round 11: GPT-2 trained with Coconut on ProsQA, on Alpine. `PREREG_R11.md` (revision 3) is approved
-and pushed. In order (Section 6 of the prereg; `src/grid_r11.py` enforces the gates): the four dry runs
-(`--wave dry`: PC and PB on seed 992, SC on 993 and 994), then wave 1, then wave 2 after the S11 gate.
+- Round 11 (GPT-2 with Coconut on ProsQA): the grid is finished and analysed (`results_r11/`). Read
+  `PREREG_R11_ERRATA.md` with the preregistration. Still open: the added analysis `src/posthoc_r11.py` on the
+  saved models, then `REPORT_R11.md` and the paper.
+- Round 12: `PREREG_R12.md` is a draft. It is not approved and has no training code yet. Run nothing for it.
+- Before committing files from the cluster, replace the cluster username in every path with `$USER`.
