@@ -1,6 +1,7 @@
 # Exploration: can GPT-2 learn to pass the question through a thought?
 
-**This is exploration, not a round.** It tests no hypothesis about thought use. Status: draft for the author's go-ahead.
+**This is exploration, not a round.** It tests no hypothesis about thought use. Status: approved by the author, and pushed
+before any run.
 
 Round 12 stopped because GPT-2 never learned its task with the name hidden from everything after the first thought. In
 the small models the same manipulation worked. One difference stands out: there, a stage ended when it was mastered. In

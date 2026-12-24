@@ -1,7 +1,7 @@
 # PREREG_R13: does Coconut's curriculum need the thoughts at all?
 
-**Status: DRAFT, revision 1, for the author's approval. Nothing has been run. The code and analysis are written and
-tested. The round answers a gap that an independent AI review of the workshop draft pointed out. The AI assistant
+**Status: APPROVED by the author (revision 1), and committed and pushed before any run. Nothing had been run at
+approval. The code and analysis are written and tested. The round answers a gap that an independent AI review of the workshop draft pointed out. The AI assistant
 wrote the design, the code and this text at the author's request.**
 
 In round 11, GPT-2 trained with Coconut on ProsQA reached 97.9%, with or without its thoughts at test time. GPT-2

@@ -54,5 +54,5 @@ driving it from their phone.
   preprint "The Curriculum Is the Mechanism" and the repository PeterLurf/latent-reasoning.
 - Round 12 stopped at its pilots: `REPORT_R12.md`. Run nothing more for it. A new attempt needs a new preregistration.
 - Round 13 (`PREREG_R13.md`, Coconut's curriculum without thoughts on ProsQA) and the exploration `EXPLORE_FORCED.md` are
-  drafts with tested code. Run neither until the author approves. No early look at round 13.
+  approved and pushed. Round 13 has priority. No early look at round 13: report no accuracy before all 10 runs are in.
 - Before committing files from the cluster, replace the cluster username in every path with `$USER`.
