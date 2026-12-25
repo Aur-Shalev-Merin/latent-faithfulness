@@ -1,0 +1,32 @@
+=== recipe=2 job=38556396 node=c3gpu-c2-u3 commit=30cf57b 2026-12-24T20:58:33-07:00
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+[21:00:48] recipe 2 epoch 1 stage 0 hidden 0.0 hint False loss 0.1512 acc 0.678
+[21:02:59] recipe 2 epoch 2 stage 0 hidden 0.0 hint False loss 0.0430 acc 0.812
+[21:05:10] recipe 2 epoch 3 stage 0 hidden 0.0 hint False loss 0.0301 acc 0.810
+[21:07:23] recipe 2 epoch 4 stage 0 hidden 0.0 hint False loss 0.0243 acc 0.868
+[21:09:34] recipe 2 epoch 5 stage 0 hidden 0.0 hint False loss 0.0207 acc 0.856
+[21:11:42] recipe 2 epoch 6 stage 0 hidden 0.0 hint False loss 0.0174 acc 0.856
+[21:13:53] recipe 2 epoch 7 stage 0 hidden 0.0 hint False loss 0.0152 acc 0.908
+[21:16:12] recipe 2 epoch 8 stage 1 hidden 0.1 hint False loss 0.0525 acc 0.466
+[21:18:29] recipe 2 epoch 9 stage 1 hidden 0.2 hint False loss 0.0230 acc 0.444
+[21:20:45] recipe 2 epoch 10 stage 1 hidden 0.3 hint False loss 0.0233 acc 0.462
+[21:23:01] recipe 2 epoch 11 stage 1 hidden 0.4 hint False loss 0.0244 acc 0.548
+[21:25:20] recipe 2 epoch 12 stage 1 hidden 0.5 hint False loss 0.0180 acc 0.884
+[21:27:38] recipe 2 epoch 13 stage 1 hidden 0.6 hint False loss 0.0139 acc 0.904
+[21:29:58] recipe 2 epoch 14 stage 1 hidden 0.7 hint False loss 0.0116 acc 0.926
+[21:32:15] recipe 2 epoch 15 stage 1 hidden 0.8 hint False loss 0.0109 acc 0.920
+[21:34:32] recipe 2 epoch 16 stage 1 hidden 0.9 hint False loss 0.0095 acc 0.946
+[21:36:49] recipe 2 epoch 17 stage 1 hidden 1.0 hint False loss 0.0085 acc 0.948
+[21:39:11] recipe 2 epoch 18 stage 2 hidden 1.0 hint False loss 0.0483 acc 0.894
+[21:41:33] recipe 2 epoch 19 stage 2 hidden 1.0 hint False loss 0.0181 acc 0.926
+[21:43:59] recipe 2 epoch 20 stage 3 hidden 1.0 hint False loss 0.1699 acc 0.628
+[21:46:28] recipe 2 epoch 21 stage 3 hidden 1.0 hint False loss 0.1147 acc 0.698
+[21:48:57] recipe 2 epoch 22 stage 3 hidden 1.0 hint False loss 0.0835 acc 0.864
+[21:51:24] recipe 2 epoch 23 stage 3 hidden 1.0 hint False loss 0.0580 acc 0.926
+[21:53:56] recipe 2 epoch 24 stage 4 hidden 1.0 hint False loss 0.1328 acc 0.876
+[21:56:28] recipe 2 epoch 25 stage 4 hidden 1.0 hint False loss 0.0962 acc 0.874
+[21:59:01] recipe 2 epoch 26 stage 4 hidden 1.0 hint False loss 0.0831 acc 0.896
+[22:01:32] recipe 2 epoch 27 stage 4 hidden 1.0 hint False loss 0.0735 acc 0.914
+[22:04:13] recipe 2 epoch 28 stage 5 hidden 1.0 hint False loss 0.0671 acc 0.912
+[22:04:17] recipe 2: learned
+=== exit 0 2026-12-24T22:04:17-07:00

@@ -1,0 +1,265 @@
+{
+ "recipe": 2,
+ "level": "A",
+ "seed": 997,
+ "stage": 5,
+ "in_stage": 1,
+ "epoch": 28,
+ "hint": false,
+ "log": [
+  {
+   "epoch": 1,
+   "stage": 0,
+   "share_hidden": 0.0,
+   "hint": false,
+   "loss": 0.15123741631396115,
+   "acc": 0.678,
+   "sec": 124.81591796875
+  },
+  {
+   "epoch": 2,
+   "stage": 0,
+   "share_hidden": 0.0,
+   "hint": false,
+   "loss": 0.04302791449507432,
+   "acc": 0.812,
+   "sec": 127.14311218261719
+  },
+  {
+   "epoch": 3,
+   "stage": 0,
+   "share_hidden": 0.0,
+   "hint": false,
+   "loss": 0.03005697723877217,
+   "acc": 0.81,
+   "sec": 127.20947647094727
+  },
+  {
+   "epoch": 4,
+   "stage": 0,
+   "share_hidden": 0.0,
+   "hint": false,
+   "loss": 0.02434751668312986,
+   "acc": 0.868,
+   "sec": 127.3757255077362
+  },
+  {
+   "epoch": 5,
+   "stage": 0,
+   "share_hidden": 0.0,
+   "hint": false,
+   "loss": 0.02073115003295243,
+   "acc": 0.856,
+   "sec": 127.34744882583618
+  },
+  {
+   "epoch": 6,
+   "stage": 0,
+   "share_hidden": 0.0,
+   "hint": false,
+   "loss": 0.01743811517870719,
+   "acc": 0.856,
+   "sec": 123.89289259910583
+  },
+  {
+   "epoch": 7,
+   "stage": 0,
+   "share_hidden": 0.0,
+   "hint": false,
+   "loss": 0.015183712267649493,
+   "acc": 0.908,
+   "sec": 127.05291295051575
+  },
+  {
+   "epoch": 8,
+   "stage": 1,
+   "share_hidden": 0.1,
+   "hint": false,
+   "loss": 0.0525425875052211,
+   "acc": 0.466,
+   "sec": 135.31235432624817
+  },
+  {
+   "epoch": 9,
+   "stage": 1,
+   "share_hidden": 0.2,
+   "hint": false,
+   "loss": 0.023023420655434685,
+   "acc": 0.444,
+   "sec": 132.6555790901184
+  },
+  {
+   "epoch": 10,
+   "stage": 1,
+   "share_hidden": 0.3,
+   "hint": false,
+   "loss": 0.023345908095195357,
+   "acc": 0.462,
+   "sec": 131.90382385253906
+  },
+  {
+   "epoch": 11,
+   "stage": 1,
+   "share_hidden": 0.4,
+   "hint": false,
+   "loss": 0.02440535627205723,
+   "acc": 0.548,
+   "sec": 131.76102685928345
+  },
+  {
+   "epoch": 12,
+   "stage": 1,
+   "share_hidden": 0.5,
+   "hint": false,
+   "loss": 0.017982947756536305,
+   "acc": 0.884,
+   "sec": 134.44256973266602
+  },
+  {
+   "epoch": 13,
+   "stage": 1,
+   "share_hidden": 0.6,
+   "hint": false,
+   "loss": 0.013943516328747916,
+   "acc": 0.904,
+   "sec": 133.4735381603241
+  },
+  {
+   "epoch": 14,
+   "stage": 1,
+   "share_hidden": 0.7,
+   "hint": false,
+   "loss": 0.011594677969696932,
+   "acc": 0.926,
+   "sec": 136.19030165672302
+  },
+  {
+   "epoch": 15,
+   "stage": 1,
+   "share_hidden": 0.8,
+   "hint": false,
+   "loss": 0.010871119324708292,
+   "acc": 0.92,
+   "sec": 132.629700422287
+  },
+  {
+   "epoch": 16,
+   "stage": 1,
+   "share_hidden": 0.9,
+   "hint": false,
+   "loss": 0.009455310938106518,
+   "acc": 0.946,
+   "sec": 133.37228655815125
+  },
+  {
+   "epoch": 17,
+   "stage": 1,
+   "share_hidden": 1.0,
+   "hint": false,
+   "loss": 0.008505624749315238,
+   "acc": 0.948,
+   "sec": 132.68575358390808
+  },
+  {
+   "epoch": 18,
+   "stage": 2,
+   "share_hidden": 1.0,
+   "hint": false,
+   "loss": 0.048281068212652045,
+   "acc": 0.894,
+   "sec": 137.92294764518738
+  },
+  {
+   "epoch": 19,
+   "stage": 2,
+   "share_hidden": 1.0,
+   "hint": false,
+   "loss": 0.01812090516198493,
+   "acc": 0.926,
+   "sec": 137.88626623153687
+  },
+  {
+   "epoch": 20,
+   "stage": 3,
+   "share_hidden": 1.0,
+   "hint": false,
+   "loss": 0.16993132836318442,
+   "acc": 0.628,
+   "sec": 142.42898750305176
+  },
+  {
+   "epoch": 21,
+   "stage": 3,
+   "share_hidden": 1.0,
+   "hint": false,
+   "loss": 0.11467125715820917,
+   "acc": 0.698,
+   "sec": 144.69687008857727
+  },
+  {
+   "epoch": 22,
+   "stage": 3,
+   "share_hidden": 1.0,
+   "hint": false,
+   "loss": 0.08347950004307288,
+   "acc": 0.864,
+   "sec": 145.00658321380615
+  },
+  {
+   "epoch": 23,
+   "stage": 3,
+   "share_hidden": 1.0,
+   "hint": false,
+   "loss": 0.05795200613127755,
+   "acc": 0.926,
+   "sec": 141.9785497188568
+  },
+  {
+   "epoch": 24,
+   "stage": 4,
+   "share_hidden": 1.0,
+   "hint": false,
+   "loss": 0.13280302616767586,
+   "acc": 0.876,
+   "sec": 148.13103008270264
+  },
+  {
+   "epoch": 25,
+   "stage": 4,
+   "share_hidden": 1.0,
+   "hint": false,
+   "loss": 0.09618163094855844,
+   "acc": 0.874,
+   "sec": 148.06003069877625
+  },
+  {
+   "epoch": 26,
+   "stage": 4,
+   "share_hidden": 1.0,
+   "hint": false,
+   "loss": 0.08309484295480485,
+   "acc": 0.896,
+   "sec": 148.02079033851624
+  },
+  {
+   "epoch": 27,
+   "stage": 4,
+   "share_hidden": 1.0,
+   "hint": false,
+   "loss": 0.07346208375945155,
+   "acc": 0.914,
+   "sec": 147.61034679412842
+  },
+  {
+   "epoch": 28,
+   "stage": 5,
+   "share_hidden": 1.0,
+   "hint": false,
+   "loss": 0.06711187629760908,
+   "acc": 0.912,
+   "sec": 156.10793280601501
+  }
+ ],
+ "outcome": "learned",
+ "commit": "30cf57b2a7848107a93b53df6c9ea788bd0d5576"
+}
