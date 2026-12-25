@@ -26,3 +26,18 @@ Three recipes are tried, each once, on one off-grid seed (997), on round 12's ta
 
 **Cost:** at most about 6 A100-hours per recipe, less if one gets stuck early. Code: `src/explore_forced.py`,
 `slurm/explore_forced.sbatch`, 5 tests in `tests/test_explore_forced.py`. Results: `results_forced/`.
+
+## Outcome (2026-12-25)
+
+| recipe | outcome | epochs |
+|---|---|---|
+| 1 mastery | stuck at stage 1: at chance (0.47–0.50) for all 25 epochs | 32 |
+| **2 ramp** | **learned: all five stages mastered with the name hidden** (0.948, 0.926, 0.926, 0.914, 0.912) | 28 |
+| 3 hint | stuck at stage 5 (0.58–0.85 over 15 epochs), after mastering stages 1–4 | 42 |
+
+- By the rule above, **recipe 2 is the one a later preregistration would use.**
+- Waiting longer was not enough. What GPT-2 needed was for the name to be hidden gradually: accuracy with the name hidden
+  jumped from 0.55 to 0.88 in the epoch in which half of the examples hid it.
+- One run per recipe, on one seed. Recipe 2 passed stage 5 at its first check, barely above the bar, and recipe 3 failed
+  there, so the last stage may be fragile. A preregistration needs a rule for seeds that do not get through.
+- All jobs finished on their first submission. 3.9 A100-hours in all. No use was measured.
