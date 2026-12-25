@@ -3,7 +3,7 @@
 ## What this is
 
 A preregistered study of when small transformers use their latent ("Coconut-style") thoughts. There are
-twelve finished rounds (R0–R11, 2,907 training runs), and a thirteenth, R12, that stopped at its pilots. Each round has a `PREREG_R*.md`, a `REPORT_R*.md`,
+thirteen finished rounds (R0–R11 and R13, 2,917 training runs), and one, R12, that stopped at its pilots. Each round has a `PREREG_R*.md`, a `REPORT_R*.md`,
 code in `src/`, tests in `tests/` and results in `results_r*/`. The paper is in `paper/main.tex`. The
 rules of the study come from `SPEC.md`.
 
@@ -53,4 +53,7 @@ driving it from their phone.
   the paper (Section 8). Before arXiv, two sources cited from summaries only still need checking: the anonymous
   preprint "The Curriculum Is the Mechanism" and the repository PeterLurf/latent-reasoning.
 - Round 12 stopped at its pilots: `REPORT_R12.md`. Run nothing more for it. A new attempt needs a new preregistration.
+- Round 13 (Coconut's curriculum without thoughts on ProsQA) is finished: `REPORT_R13.md`. Thoughts add nothing there.
+- The exploration `EXPLORE_FORCED.md` is finished: recipe 2 (hide the name gradually) works. Using it to test whether
+  forced thoughts persist needs a new preregistration. Run nothing more until then.
 - Before committing files from the cluster, replace the cluster username in every path with `$USER`.

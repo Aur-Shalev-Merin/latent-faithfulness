@@ -88,11 +88,14 @@ class Fmt:
 
 def run_latents(body, q, qm, k, n_after, hide=0, patch=None):
     """Prompt pass, then k passes that feed the last hidden state back. hide: the last `hide` prompt
-    positions are masked out for every later position. patch: {j: tensor} replaces thought j."""
+    positions are masked out for every later position (an int, or one int per row, added for
+    explore_forced.py). patch: {j: tensor} replaces thought j."""
     n = q.shape[1]
     pos = (torch.cat([qm, qm.new_ones(qm.shape[0], k + n_after)], 1).cumsum(1) - 1).clamp(min=0)
     later = qm.clone()
-    if hide:
+    if torch.is_tensor(hide):
+        later = later * (torch.arange(n, device=q.device)[None] < n - hide[:, None])
+    elif hide:
         later[:, n - hide:] = 0
     mask = torch.cat([later, qm.new_ones(qm.shape[0], k + n_after)], 1)
     out = body(inputs_embeds=body.wte(q), attention_mask=qm, position_ids=pos[:, :n], use_cache=True)
