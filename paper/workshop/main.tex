@@ -29,7 +29,7 @@ Independent researcher\\ \texttt{aur.merin@gmail.com}}\fi
 \maketitle
 
 \begin{abstract}
-Train GPT-2 to reason in latent ``thoughts'' with Coconut, and its accuracy on the ProsQA benchmark rises from 78\% to 98\%. Delete the thoughts, and it stays at 98\%. When does a model depend on its latent thoughts at all? The natural answer is need: a model uses its thoughts when it cannot do without them. In small transformers, over eleven preregistered rounds of training, that answer first seemed to hold, until we found that we had stopped our baselines too early. Where thoughts are needed, models do use them. But where they are not needed, the model's training history decides: for the same 36 seeds and the same tasks, the number whose answer depends on a thought ranges from 0 to 36. In GPT-2, history has a different effect. Coconut's curriculum taught it to answer directly, and under no history we tried did it show any sign of using its thoughts. A baseline trained without that curriculum made the thoughts look necessary, and the benchmark hid part of the story: a rule that never reads whom the question is about is wrong on only 2 of 800 problems, and undecided on 95. We end with three checks for anyone who hopes to read a model's latent thoughts.
+Train GPT-2 to reason in latent ``thoughts'' with Coconut, and its accuracy on the ProsQA benchmark rises from 78\% to 98\%. Delete the thoughts, and it stays at 98\%. When does a model depend on its latent thoughts at all? The natural answer is need: a model uses its thoughts when it cannot do without them. In small transformers, over eleven preregistered rounds of training, that answer first seemed to hold, until we found that we had stopped our baselines too early. Where thoughts are needed, models do use them. But where they are not needed, the model's training history decides: for the same 36 seeds and the same tasks, the number whose answer depends on a thought ranges from 0 to 36. In GPT-2, history has a different effect. The usual baseline without thoughts stops at 78\%, so the thoughts look essential. But when we give that baseline Coconut's curriculum, with every thought left out, it reaches the same 98\%. The curriculum had taught GPT-2 to answer directly, and the thoughts added nothing, during training or after it. The benchmark hid part of the story too: a rule that never reads whom the question is about is wrong on only 2 of 800 problems, and undecided on 95. We end with three checks for anyone who hopes to read a model's latent thoughts.
 \end{abstract}
 
 \section{A model that learned to think, and does not need to}
@@ -40,7 +40,7 @@ Take GPT-2, trained with Coconut on ProsQA, a benchmark introduced with the meth
 
 We are not the first to see this. Perturbing or removing the latent tokens of fine-tuned language models often changes little \citep{zhang2025do,dilgren2026are,cui2026how}, and \citet{rizvimartel2026illusion} report it for this very model and task. They also find that shallow models trained from scratch \emph{do} depend on their latents, and suggest that pretraining is a cause. So thoughts sometimes carry the reasoning and sometimes decorate it. \emph{What decides which?} Comparing a pretrained model with a different one trained from scratch changes many things at once. We hold the network, the task and the seed fixed, and vary only how the model is trained.
 
-We open with GPT-2 because it shows the puzzle most plainly, but we reached it last. Eleven rounds of experiments in a toy world came first (2,867 training runs), including a mistake that fooled us for several of them, and the GPT-2 round (40 runs) was designed from what they taught us. The toy world gives an answer:
+We open with GPT-2 because it shows the puzzle most plainly, but we reached it last. Eleven rounds of experiments in a toy world came first (2,867 training runs), including a mistake that fooled us for several of them, and the two GPT-2 rounds (50 runs) were designed from what they taught us. The toy world gives an answer:
 
 \begin{quote}
 \emph{When a task does not require latent thoughts, a model's training history decides whether it depends on them anyway.}
@@ -119,26 +119,27 @@ So the same network on the same task can depend on its thoughts always, sometime
 
 \section{Back to GPT-2}
 
-With that in hand, we turned to GPT-2. We trained four groups of ten GPT-2 models (124M parameters, pretrained) on ProsQA, with shared seeds, on Coconut's data and schedule, plus ten final epochs to let every group finish. A ProsQA problem lists facts such as ``Every lempus is a yerpus'' and ``Sally is a gerpus'', and asks which of two things Sally is. The answer is three to six facts away.
+With that in hand, we turned to GPT-2. We first trained four groups of ten GPT-2 models (124M parameters, pretrained) on ProsQA, with shared seeds, on Coconut's data and schedule, plus ten final epochs to let every group finish. A ProsQA problem lists facts such as ``Every lempus is a yerpus'' and ``Sally is a gerpus'', and asks which of two things Sally is. The answer is three to six facts away.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_gpt2.pdf}
-\caption{GPT-2 on ProsQA, 10 runs per group, one marker per run. (a) Accuracy with thoughts, without them, and when the same text asks about another person, for whom the other answer is right. (b) Questions on which the name-blind shortcut fails: twins at familiar distances where the shortcut is wrong (133), and pairs where it is tied and both versions must be right (94). A model that ignores the name scores 0 on the second. Dotted: one half. The questions in (b) were chosen after an early look at the results.}
+\caption{GPT-2 on ProsQA, 10 runs per group, one marker per run. (a) Accuracy with thoughts, without them, and when the same text asks about another person, for whom the other answer is right. (b) Questions on which the name-blind shortcut fails: twins at familiar distances where the shortcut is wrong (133), and pairs where it is tied and both versions must be right (94). A model that ignores the name scores 0 on the second. Dotted: one half. The questions in (b) were chosen after an early look at the results, and in advance for the second row.}
 \label{fig:gpt2}
 \end{figure}
 
 \begin{table}[b]
 \centering
 \small
-\caption{Four groups of GPT-2 models (means over 10 seeds; 800 held-out ProsQA problems; chance is 50\%). The twin asks the same text about another person, and has the opposite answer (Section~\ref{sec:twin}).}
+\caption{Five groups of GPT-2 models (means over 10 seeds; 800 held-out ProsQA problems; chance is 50\%). The twin asks the same text about another person, and has the opposite answer (Section~\ref{sec:twin}).}
 \label{tab:groups}
 \begin{tabular}{@{}lccc@{}}
 \toprule
 trained with & accuracy & thoughts deleted & on the twin \\
 \midrule
 Coconut's curriculum & 97.9 & 98.0 & 52.1 \\
-the same, starting from the no-thought model & 83.0 & 83.0 & 16.9 \\
+\textbf{the same curriculum, every thought left out} & \textbf{97.9} & -- & 51.3 \\
+Coconut's curriculum, starting from the no-thought model & 83.0 & 83.0 & 16.9 \\
 six thoughts, no curriculum & 78.1 & 78.1 & 21.6 \\
 no thoughts & 78.4 & -- & 21.7 \\
 \bottomrule
@@ -147,11 +148,13 @@ no thoughts & 78.4 & -- & 21.7 \\
 
 \textbf{The thoughts are not used.} For ProsQA, the swap test moves a thought between two questions about the same text with opposite answers. As predicted, all ten Coconut-trained models bypass their thoughts, with no swap score above 0.003. Accuracy is 97.9\% with thoughts and 98.0\% without (Figure~\ref{fig:gpt2}a). \citet{rizvimartel2026illusion} also report 17 of 500 test problems that their one model solves only with its latents. We do not see that: over 5,000 test answers, removing the thoughts loses 5 and gains 8.
 
-\textbf{The curriculum did the work.} Give GPT-2 the same six thoughts without Coconut's curriculum, and it stops at 78\%, the same place it stops with no thoughts at all (Table~\ref{tab:groups}). The 20 points come from the training stages, as a recent preprint also argues \citep{anonymous2026curriculum}.\footnote{We have been able to read only a summary of this preprint.} Working through written steps that were gradually taken away left GPT-2 with a better \emph{direct} route. In our small models the same kind of curriculum often left the reasoning in the thoughts. In GPT-2 it never did. We do not know which difference between the two matters: size, pretraining or task. Depth may play a part, since from-scratch models also rely on their latents less as they get deeper \citep{rizvimartel2026illusion}, though those authors argue that capacity is not the whole explanation.
+\textbf{Then what made it so good?} Give GPT-2 the same six thoughts without Coconut's curriculum, and it stops at 78\%, the same place it stops with no thoughts at all (Table~\ref{tab:groups}). That points at the curriculum. It does not settle the matter: thoughts that a finished model ignores might still have helped it learn. And compare Coconut at 98\% with the no-thought model at 78\%, as one usually would, and thoughts seem essential. By our own preregistered measure they were ``needed'', which would make GPT-2 an exception to the part of the old answer that had survived.
 
-\textbf{The baseline misleads again.} Look only at the usual comparison, Coconut at 98\% against no thoughts at 78\%, and thoughts seem essential. By our own preregistered measure they were ``needed'' here, and in the small models need had been enough. But GPT-2 reaches 98\% without them. The baseline just never learned how, and training it longer added less than a point. The likely missing piece is the curriculum. We did not train a no-thought model with the curriculum on ProsQA, so by our own standard this comparison is incomplete. In two pilots on a related task (one run each), such a model reached 0.99 and 1.00.
+\textbf{The missing baseline.} So we ran the comparison we should have run first. Ten more models, with the same seeds and the same stages, except that every thought was left out. Coconut turns written steps into thoughts, one by one. Here the steps just disappear, much as in \citet{deng2024from}. We predicted that the thoughts would turn out to add nothing. The models reach 97.9\%. The difference from Coconut is 0.0 points, with a 95\% interval of half a point either way.\footnote{The two means agree to the last digit by coincidence. Single seeds differ by up to 10 of 800 problems.}
 
-\textbf{And the past still holds.} We also gave ten models the baseline as their starting point, then trained them with Coconut's full curriculum. Same data, same stages, more training in total. They end at 83\%, and the best of them is well below the worst model that skipped this detour. A half-solution learned first seems to have held them back (noticed after the fact). In the small models, the partial routes we could observe, which solve only one hop, had given way.
+The 20 points were the curriculum's all along, as an anonymous preprint also argues.\footnote{\citet{anonymous2026curriculum}. We have been able to read only a summary of it.} Working through written steps that were gradually taken away left GPT-2 with a better \emph{direct} route, thoughts or no thoughts. They were never needed. An unfinished baseline had fooled us once more, and GPT-2 is no exception after all. In our small models, the same kind of curriculum often left the reasoning in the thoughts. We do not know which difference between the two matters: size, pretraining or task. Depth may play a part, since from-scratch models also rely on their latents less as they get deeper \citep{rizvimartel2026illusion}, though those authors argue that capacity is not the whole explanation.
+
+\textbf{And the past still holds.} We also gave ten models the no-thought model as their starting point, then trained them with Coconut's full curriculum. Same data, same stages, more training in total. They end at 83\%, and the best of them is well below the worst model that skipped this detour. A half-solution learned first seems to have held them back (noticed after the fact). In the small models, the partial routes we could observe, which solve only one hop, had given way.
 
 \section{The question the benchmark never asks}
 \label{sec:twin}
@@ -164,13 +167,13 @@ Sally is a scrompus. Every scrompus is a rempus. Every rempus is a sterpus. \dot
 \emph{Is \textbf{Sally} a hilpus or sterpus?} \ Sterpus.\hfill \emph{Is \textbf{Bob} a hilpus or sterpus?} \ Hilpus.\hspace*{1em}
 \end{quote}
 
-The test only works if a model gets both twins right. For three of our four groups, almost no pair qualified. (Three planned comparisons were lost to this, and we report them as not evaluable.)
+The test only works if a model gets both twins right. For three of our first four groups, almost no pair qualified. (Three planned comparisons were lost to this, and we report them as not evaluable.)
 
 Those models were giving both twins \emph{the same answer}. Ask about Sally or ask about Bob, and in 93--94\% of cases they do not change their mind. They hardly read whom the question is about.
 
-They can afford not to. In ProsQA's graphs, the right answer tends to lie farther from the people than the wrong one. A rule that always picks the farther option, and never looks at the name, is right on 88\% of the held-out problems, tied on 12\%, and wrong on 2 of 800. We did not set out to find this, and everything in this section is post hoc. A public repository reports a related shortcut,\footnote{\url{https://github.com/PeterLurf/latent-reasoning}; we learned of it later and have seen only a summary.} and we fixed how to read our follow-up before running it. Where the shortcut points the wrong way, at distances familiar from training, Coconut-trained GPT-2 is right 76\% of the time, which our reading, fixed before we ran it, calls ``mixed''. The other groups are right 37--44\% of the time, so they are not simply following this one rule (it would score 0), but they ignore the name all the same. Where the shortcut is tied, it gets both twins right in 80\% of pairs, and the others in 4--6\% (Figure~\ref{fig:gpt2}b).
+They can afford not to. In ProsQA's graphs, the right answer tends to lie farther from the people than the wrong one. A rule that always picks the farther option, and never looks at the name, is right on 88\% of the held-out problems, tied on 12\%, and wrong on 2 of 800. We did not set out to find this: in the first four groups, everything in this section is post hoc. A public repository reports a related shortcut,\footnote{\url{https://github.com/PeterLurf/latent-reasoning}; we learned of it later and have seen only a summary.} and we fixed how to read our follow-up before running it. Where the shortcut points the wrong way, at distances familiar from training, Coconut-trained GPT-2 is right 76\% of the time, which our reading, fixed before we ran it, calls ``mixed''. The other groups are right 37--44\% of the time, so they are not simply following this one rule (it would score 0), but they ignore the name all the same. Where the shortcut is tied, it gets both twins right in 80\% of pairs, and the others in 4--6\% (Figure~\ref{fig:gpt2}b).
 
-So the curriculum did teach GPT-2 something real: in most of these cases it answers for the person in question. But 98\% was never a measure of that. On twins whose answer is only one or two facts away, closer than anything in training, the same models are right 41\% of the time, and over all twins 52\%.
+So the curriculum did teach GPT-2 something real: in most of these cases it answers for the person in question. But 98\% was never a measure of that. On twins whose answer is only one or two facts away, closer than anything in training, the same models are right 41\% of the time, and over all twins 52\%. The models trained without thoughts, for which we fixed these questions in advance, score within a few points of this on every count.
 
 \section{Three questions to ask of any latent reasoner}
 
@@ -178,13 +181,13 @@ The same thing happened more than once in this study. Something looked like evid
 
 \begin{enumerate}
   \item \textbf{Does the answer change when you swap the thought?} Not when you look at it. Used and unused thoughts come with the same accuracy, and often from the same recipe with a different seed. This has to be measured model by model.
-  \item \textbf{Was the baseline taught as well as the model?} A model without thoughts deserves the same curriculum, minus the thoughts, and the time to finish. Otherwise the comparison measures the teaching. (We failed this check on ProsQA ourselves.)
+  \item \textbf{Was the baseline taught as well as the model?} A model without thoughts deserves the same curriculum, minus the thoughts, and the time to finish. Otherwise the comparison measures the teaching. On ProsQA, we ran this check last, and it changed the answer.
   \item \textbf{Does the model answer the twin?} Ask the same text a second question with the opposite answer. If the reply does not change, the model is not doing the reasoning you had in mind, in thoughts or in words.
 \end{enumerate}
 
 For monitoring, this cuts both ways. A thought is not worth reading just because a model produces it, or because the task is hard. But thoughts are not hopeless either. In small models, \emph{when} a route is learned decides whether it is kept, which suggests that dependence on thoughts could be trained in on purpose. A readable thought is only useful if the answer hangs on it.
 
-\textbf{Can it be done in a language model?} We tried. We built a version of the task in which every graph is asked about both people, hid the name from everything after the first thought, and planned to lift the block later, as in the small models. GPT-2 never learned to pass the name through. Our pilots stopped the experiment, as preregistered, before it could test anything. Making a pretrained model lean on its thoughts, by changing only its past, is the experiment we would most like to see done.
+\textbf{Can it be done in a language model?} We tried. We built a version of the task in which every graph is asked about both people, hid the name from everything after the first thought, and planned to lift the block later, as in the small models. GPT-2 never learned to pass the name through, and our pilots stopped the experiment, as preregistered, before it could test anything. Since then, one exploratory run has learned it, by hiding the name in more and more of the examples. Whether such a model keeps leaning on its thoughts once the block is lifted is what we want to know next.
 
 \textbf{Limits.} The controlled results come from one toy task and small networks. GPT-2 is one model on one benchmark, with ten seeds per group, and no run shows any use of its thoughts, so it cannot show what would make it start (20 of the 30 GPT-2 models with thoughts could not be classified by the swap test; removing their thoughts costs them nothing). In the small models, settings that need thoughts are also the shallow ones. The race between routes is a picture that fits our interventions, not a mechanism we have opened up. The shortcut and the trapped start were noticed after looking at results. The full paper reports every round, including predictions that failed.
 
@@ -216,7 +219,7 @@ An AI assistant (Claude, Anthropic) wrote the experiment and analysis code, prop
 \section{Preregistered tests behind the main claims}
 \label{app:tests}
 
-Intervals are Wilson 95\%. $p$-values are exact one-sided McNemar tests on paired seeds. The last column gives the verdict of the rule fixed in advance. Rounds and full rules are in the repository.
+Intervals are Wilson 95\%. $p$-values are exact one-sided McNemar tests on paired seeds (round 13: $t$ intervals and sign-flip tests on paired differences). The last column gives the verdict of the rule fixed in advance. Rounds and full rules are in the repository.
 
 \begin{center}
 \footnotesize
@@ -237,11 +240,14 @@ Coconut's curriculum creates unneeded use, first three settings (10) & 9/36 [0.1
 the same, four more settings (10) & 41/80 [0.40, 0.62]; without 9/80; $p=1\times10^{-8}$ & creates use \\
 used thoughts hold computed nodes, not the start (5) & 110/110 [0.97, 1.00] & holds \\
 Coconut-trained GPT-2 bypasses its thoughts (11) & 10/10 [0.72, 1.00] & supported \\
+on ProsQA, thoughts add nothing to the curriculum (13) & difference 0.000 [$-0.005$, 0.005] & supported \\
+the curriculum alone beats the usual baseline (13) & 0.195 [0.189, 0.202]; $p=0.001$ & supported \\
+without thoughts, GPT-2 reads the name as well (13) & 0.768 against 0.762 & supported \\
 GPT-2: use without the curriculum; effect of the curriculum and of the start on use (11) & too few usable pairs & not evaluable \\
 GPT-2 forced through its thoughts keeps using them (12) & pilots at chance & not run \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-One run of the 16 trained for 12,000 more steps changed status, from bypassing to not solving the task; none switched between bypassing and using. The three settings where no-thought models fail did so under the hop curriculum. Without a curriculum, one of them became nearly solved (0.997) and another misses our bar of 0.99 by 0.00004; round 8's rule counted the two below the bar (24 of 24), and the 33 of 36 in Section 4 covers all three. The other histories of the 36 seeds are: restarted without a block, 21; both routes trained from scratch, 26; hop counts mixed without stages, 5; from the solved no-thought model with Coconut's curriculum, 4, and with no curriculum, 0. The totals over 116 seeds (77, 50 and 9) pool rounds and are post hoc. So are the erasure result in Section 3, the whole analysis of the name-blind shortcut and the comparison of GPT-2's two starting points. The GPT-2 results were first opened when 38 of the 40 runs had finished. Nothing was changed afterwards.
+One run of the 16 trained for 12,000 more steps changed status, from bypassing to not solving the task; none switched between bypassing and using. The three settings where no-thought models fail did so under the hop curriculum. Without a curriculum, one of them became nearly solved (0.997) and another misses our bar of 0.99 by 0.00004; round 8's rule counted the two below the bar (24 of 24), and the 33 of 36 in Section 4 covers all three. The other histories of the 36 seeds are: restarted without a block, 21; both routes trained from scratch, 26; hop counts mixed without stages, 5; from the solved no-thought model with Coconut's curriculum, 4, and with no curriculum, 0. The totals over 116 seeds (77, 50 and 9) pool rounds and are post hoc. So are the erasure result in Section 3, the whole analysis of the name-blind shortcut and the comparison of GPT-2's two starting points. The results of the first GPT-2 round were opened when 38 of its 40 runs had finished, and those of the second (round 13) after all 10. Nothing was changed afterwards.
 \end{document}
