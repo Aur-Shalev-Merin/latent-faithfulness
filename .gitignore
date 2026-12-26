@@ -22,3 +22,10 @@ results_r9/*/models/
 results_r10/*/models/
 results_r11/models/
 results_r12/models/
+paper/workshop/*.aux
+paper/workshop/*.log
+paper/workshop/*.fls
+paper/workshop/*.fdb_latexmk
+paper/workshop/*.bbl
+paper/workshop/*.blg
+paper/workshop/*.out

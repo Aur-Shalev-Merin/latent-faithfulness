@@ -2,7 +2,7 @@
 added round 11 analysis, results_r11/posthoc_r11.json).
 
 python paper/make_figures.py   ->  paper/figures/fig_start.pdf, fig0_setup.pdf, fig1_cells.pdf, fig2_switch.pdf,
-                                   fig3_r5.pdf, fig_gpt2.pdf
+                                   fig3_r5.pdf, fig_gpt2.pdf, fig_history.pdf
 Nothing here computes a new statistic: shares and zones come from src/analyze_r4.py and
 src/analyze_r5.py; fig 3 only tallies the per-run records that those scripts read.
 """
@@ -92,7 +92,7 @@ def fig_cells(df, base):
     old = R4.cell_shares(R4.label(df, base, point="snapshot", yard="b_snap_mean"))
     new = R4.cell_shares(R4.label(df, base))
     m = old.merge(new, on=["L", "kstar"], suffixes=("_old", "_new"))
-    fig, ax = plt.subplots(figsize=(6.5, 3.0))
+    fig, ax = plt.subplots(figsize=(5.8, 3.0))
     ef = R4.E_FLOOR
     left = ef * 0.3                      # room for the labels of cells drawn at the floor
     ax.axvspan(left, 1 - R4.P_MIN, color=R4.ZONE_BG["P"], zorder=0)
@@ -110,10 +110,10 @@ def fig_cells(df, base):
         labels.setdefault((round(x1, 9), round(r.share_used_new, 9)), []).append(f"L{int(r.L)}k{int(r.kstar)}")
     for (x1, y1), names in labels.items():
         at_floor = x1 <= ef * 1.0001     # a column of cells at the floor: label to the left, one per row
-        ax.annotate(", ".join(names), (x1, y1), xytext=(-5, 0) if at_floor else (4, 3), textcoords="offset points",
-                    fontsize=6.5, color=A.INK2, ha="right" if at_floor else "left",
+        ax.annotate(", ".join(names), (x1, y1), xytext=(-5, 0) if at_floor else (2, -11) if "L5k4" in names else (-3, 6), textcoords="offset points",
+                    fontsize=7, color=A.INK2, ha="right" if at_floor else "left",
                     va="center" if at_floor else "baseline")
-    ax.scatter([], [], s=28, facecolor=A.SURFACE, edgecolor=A.INK2, label="no-thought models stopped at 0.95 (rounds 0–3)")
+    ax.scatter([], [], s=28, facecolor=A.SURFACE, edgecolor=A.INK2, label="no-thought models stopped at 0.95 (the old way)")
     ax.scatter([], [], s=34, color=BLUE, label="fully trained (3,000 more steps)")
     ax.set_xscale("log")
     ax.set_xlim(left, 0.12)
@@ -241,9 +241,9 @@ def fig_start():
             transform=ax.get_yaxis_transform(), fontweight="bold")
     from matplotlib.patches import Patch
     ax.legend(handles=[Patch(facecolor="#9aa3ae", edgecolor="white", hatch="////", linewidth=0,
-                             label="both routes trained to work, each on its own,\nbefore release (round 7)"),
+                             label="both routes trained first\n(round 7)"),
                        Patch(facecolor=COCO, linewidth=0,
-                             label="Coconut's curriculum: written steps\nreplaced by thoughts (round 10)")],
+                             label="Coconut's curriculum\n(round 10)")],
               loc="upper right", bbox_to_anchor=(1.0, 1.02), frameon=False, fontsize=6.5, handlelength=1.6)
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
@@ -311,27 +311,64 @@ def fig_r5():
     plt.close(fig)
 
 
+def fig_history():
+    """Workshop version of fig_start: seven histories of the same 36 seeds."""
+    c = start_counts()
+    COCO, LIGHT, GREY = "#d9963c", "#a9cbf2", "#c9ced6"
+    rows = [(0, "all hops from the first step", c["nocur"], GREY, False),
+            (1, "written steps turned into thoughts (Coconut)", c["coconut"], COCO, False),
+            (2, "hops added one at a time", c["scratch"], "#6fa6e6", False),
+            (4.1, "started from a model that answers directly", c["warm"], LIGHT, False),
+            (5.1, "the same, after training both routes", c["mixed_direct"], LIGHT, True),
+            (6.1, "forced through the thoughts, then released", c["forced"], BLUE, False),
+            (7.1, "the same, after training both routes", c["mixed_thought"], BLUE, True)]
+    fig, ax = plt.subplots(figsize=(5.5, 2.35))
+    for y, _, v, col, hatch in rows:
+        ax.barh(y, sum(v), 0.66, color=col, edgecolor="white" if hatch else "none", hatch="////" if hatch else None, linewidth=0)
+        ax.text(sum(v) + 0.5, y, str(sum(v)), va="center", ha="left", fontsize=8, color=A.INK2, fontweight="bold")
+    ax.set_yticks([r[0] for r in rows])
+    ax.set_yticklabels([r[1] for r in rows], fontsize=7.5)
+    for y, t in ((-0.85, "How is it taught?"), (3.25, "Which route comes first?")):
+        ax.text(-0.02, y, t, ha="right", va="center", fontsize=7.5, fontweight="bold", color=A.INK2, transform=ax.get_yaxis_transform())
+    ax.set_ylim(7.7, -1.3)
+    ax.set_xlim(0, 39)
+    ax.set_xticks([0, 9, 18, 27, 36])
+    ax.set_xlabel("models, out of the same 36 seeds, whose answer depends on a thought")
+    ax.tick_params(axis="y", length=0)
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    ax.grid(axis="x", color=A.GRID, lw=0.5)
+    ax.set_axisbelow(True)
+    fig.tight_layout()
+    fig.savefig(os.path.join(OUT, "fig_history.pdf"))
+    fig.savefig(os.path.join(OUT, "fig_history.png"), dpi=200)
+    plt.close(fig)
+
+
 def fig_gpt2():
     """Round 11, one dot per run. (a) accuracy with thoughts, without them, and when another person is asked
     about; (b) the two groups of questions on which reading the name shows (not preregistered)."""
     root = os.path.join(os.path.dirname(HERE), "results_r11")
     with open(os.path.join(root, "posthoc_r11.json")) as f:
         post = json.load(f)["runs"]
-    arms = [("PC", "Coconut's curriculum"), ("PW", "same, started from\nno-thought model"), ("PN", "thoughts,\nno curriculum"),
+    r13 = os.path.join(os.path.dirname(HERE), "results_r13")
+    arms = [("PC", "Coconut's curriculum"), ("PZ", "same curriculum,\nthoughts left out"),
+            ("PW", "Coconut, started from\nno-thought model"), ("PN", "thoughts,\nno curriculum"),
             ("PB", "no thoughts")]
     AMBER, GREY = "#d9963c", "#6b7480"
-    fig, (a, b) = plt.subplots(1, 2, figsize=(6.5, 2.95), sharey=True)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(6.0, 3.6), sharey=True)
     for i, (arm, _) in enumerate(arms):
         recs = []
-        for fn in sorted(glob.glob(os.path.join(root, arm, f"{arm}_s*.json"))):
+        for fn in sorted(glob.glob(os.path.join(r13 if arm == "PZ" else root, arm, f"{arm}_s*.json"))):
             with open(fn) as f:
                 recs.append(json.load(f))
         seeds = [str(r["seed"]) for r in recs]
-        left = [([r["acc_choice"] for r in recs], BLUE, "o", True, -0.2)]
+        left = [([r["acc_choice"] for r in recs], BLUE, "o", True, -0.27)]
         if "erase_all" in recs[0]:
             left.append(([r["erase_all"]["choice_markers_only"] for r in recs], BLUE, "o", False, 0.0))
-        left.append(([r["acc_choice_partners"] for r in recs], AMBER, "s", True, 0.2))
-        P = post[arm]
+        left.append(([r["acc_choice_partners"] for r in recs], AMBER, "s", True, 0.27))
+        P = (post[arm] if arm != "PZ" else
+             {str(r["seed"]): {k: {"full": r["strata"][k]} for k in ("acc", "both_right")} for r in recs})
         right = [([P[x]["acc"]["full"]["twin, rule wrong, 3+ hops"] for x in seeds], AMBER, "s", True, -0.12),
                  ([P[x]["both_right"]["full"]["tie, 3+ hops"] for x in seeds], GREY, "D", True, 0.12)]
         for ax, series in ((a, left), (b, right)):
@@ -340,23 +377,23 @@ def fig_gpt2():
     for ax in (a, b):
         ax.axvline(0.5, color="#b8bec7", lw=0.8, ls=":", zorder=0)
         ax.set_xlim(-0.02, 1.02)
-        ax.set_ylim(3.75, -0.55)
+        ax.set_ylim(4.6, -0.55)
         for side in ("top", "right"):
             ax.spines[side].set_visible(False)
-        for y in (0.5, 1.5, 2.5):
+        for y in (0.5, 1.5, 2.5, 3.5):
             ax.axhline(y, color="#eceff3", lw=0.7, zorder=0)
         ax.tick_params(axis="y", length=0)
         ax.set_xlabel("share right")
-    a.set_yticks(range(4))
+    a.set_yticks(range(5))
     a.set_yticklabels([x for _, x in arms], fontsize=7)
     a.set_title("(a) all 800 held-out problems", loc="left")
     b.set_title("(b) where the shortcut does not help", loc="left")
     h = lambda c, m, full, lab: plt.Line2D([], [], marker=m, ls="none", ms=4, mfc=c if full else "none", mec=c, label=lab)  # noqa: E731
     a.legend(handles=[h(BLUE, "o", True, "with thoughts"), h(BLUE, "o", False, "thoughts removed"),
-                      h(AMBER, "s", True, "another person asked about")], loc="upper center", bbox_to_anchor=(0.45, -0.27),
+                      h(AMBER, "s", True, "another person asked about")], loc="upper center", bbox_to_anchor=(0.45, -0.2),
              frameon=False, ncol=1, handletextpad=0.2)
     b.legend(handles=[h(AMBER, "s", True, "another person, shortcut wrong"),
-                      h(GREY, "D", True, "both versions right, shortcut tied")], loc="upper center", bbox_to_anchor=(0.5, -0.27),
+                      h(GREY, "D", True, "both versions right, shortcut tied")], loc="upper center", bbox_to_anchor=(0.5, -0.2),
              frameon=False, ncol=1, handletextpad=0.2)
     fig.tight_layout(w_pad=1.0)
     fig.savefig(os.path.join(OUT, "fig_gpt2.pdf"))
@@ -373,4 +410,5 @@ if __name__ == "__main__":
     fig_switch(df)
     fig_r5()
     fig_gpt2()
+    fig_history()
     print("wrote", sorted(os.listdir(OUT)))
