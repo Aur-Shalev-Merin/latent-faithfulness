@@ -241,9 +241,9 @@ def fig_start():
             transform=ax.get_yaxis_transform(), fontweight="bold")
     from matplotlib.patches import Patch
     ax.legend(handles=[Patch(facecolor="#9aa3ae", edgecolor="white", hatch="////", linewidth=0,
-                             label="both routes trained to work, each on its own,\nbefore release (round 7)"),
+                             label="both routes trained first\n(round 7)"),
                        Patch(facecolor=COCO, linewidth=0,
-                             label="Coconut's curriculum: written steps\nreplaced by thoughts (round 10)")],
+                             label="Coconut's curriculum\n(round 10)")],
               loc="upper right", bbox_to_anchor=(1.0, 1.02), frameon=False, fontsize=6.5, handlelength=1.6)
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
