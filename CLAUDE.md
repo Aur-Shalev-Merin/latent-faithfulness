@@ -50,8 +50,8 @@ driving it from their phone.
 ## Next planned work
 
 - Round 11 (GPT-2 with Coconut on ProsQA) is finished: `REPORT_R11.md`, with `PREREG_R11_ERRATA.md`. It is in
-  the paper (Section 8). Before arXiv, two sources cited from summaries only still need checking: the anonymous
-  preprint "The Curriculum Is the Mechanism" and the repository PeterLurf/latent-reasoning.
+  the paper (Section 8). Before arXiv, check the numbers cited from Table 1 of the Coconut paper (arXiv 2412.06769) against
+  the PDF: on ProsQA, without thoughts 95.5, pause as thought 96.6, Coconut 97.0, without the curriculum 76.1, iCoT 98.2.
 - Round 12 stopped at its pilots: `REPORT_R12.md`. Run nothing more for it. A new attempt needs a new preregistration.
 - Round 13 (Coconut's curriculum without thoughts on ProsQA) is finished: `REPORT_R13.md`. Thoughts add nothing there.
 - The exploration `EXPLORE_FORCED.md` is finished: recipe 2 (hide the name gradually) works. Using it to test whether
