@@ -56,4 +56,6 @@ driving it from their phone.
 - Round 13 (Coconut's curriculum without thoughts on ProsQA) is finished: `REPORT_R13.md`. Thoughts add nothing there.
 - The exploration `EXPLORE_FORCED.md` is finished: recipe 2 (hide the name gradually) works. Using it to test whether
   forced thoughts persist needs a new preregistration. Run nothing more until then.
+- Round 14 is that test: `PREREG_R14.md`, a DRAFT. Run nothing, the smoke run included, until the author has approved it and the
+  approved version is pushed.
 - Before committing files from the cluster, replace the cluster username in every path with `$USER`.
