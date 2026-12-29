@@ -50,12 +50,12 @@ driving it from their phone.
 ## Next planned work
 
 - Round 11 (GPT-2 with Coconut on ProsQA) is finished: `REPORT_R11.md`, with `PREREG_R11_ERRATA.md`. It is in
-  the paper (Section 8). Before arXiv, two sources cited from summaries only still need checking: the anonymous
-  preprint "The Curriculum Is the Mechanism" and the repository PeterLurf/latent-reasoning.
+  the paper (Section 8). The numbers cited from the Coconut paper were checked against its v4 PDF.
 - Round 12 stopped at its pilots: `REPORT_R12.md`. Run nothing more for it. A new attempt needs a new preregistration.
 - Round 13 (Coconut's curriculum without thoughts on ProsQA) is finished: `REPORT_R13.md`. Thoughts add nothing there.
 - The exploration `EXPLORE_FORCED.md` is finished: recipe 2 (hide the name gradually) works. Using it to test whether
-  forced thoughts persist needs a new preregistration. Run nothing more until then.
+  forced thoughts persist is round 14. Run nothing more for the exploration itself.
 - Round 14 is that test: `PREREG_R14.md`, approved. Order: smoke, F, then O if the gate passes (`src/grid_r14.py`). Look at no
   measure of use before every run is finished. Results go on the branch `r14-results`.
+- Cited from public code and summaries only, not read in full: Jia et al. 2026 (arXiv:2605.24286). Check it before arXiv.
 - Before committing files from the cluster, replace the cluster username in every path with `$USER`.
