@@ -1,7 +1,7 @@
 # PREREG_R14: does GPT-2 keep using its thoughts once it is no longer forced to?
 
-**Status: DRAFT, waiting for the author's approval. Nothing has been run. The AI assistant wrote the design, the code and
-this text at the author's request.**
+**Status: APPROVED by the author on 2026-12-29, and committed and pushed before any round 14 run, the smoke run included.
+Nothing had been trained at approval. The AI assistant wrote the design, the code and this text at the author's request.**
 
 In rounds 6 and 7, small models that first learned to answer *through* their thoughts kept using them after the direct
 route was opened (36 of 36 and 35 of 36 seeds). Round 12 was meant to test this in GPT-2, but GPT-2 never learned the
