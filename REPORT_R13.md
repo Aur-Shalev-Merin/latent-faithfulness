@@ -61,8 +61,9 @@ Both arms average 0.979125. The runs are different: over the 10 seeds, the diffe
   should have said so and did not. Nobody noticed until after the results.
 - **So this round is a replication, not a new test.** What it adds: ten paired seeds, a margin fixed in advance, 10 more
   epochs of decay, and the twin questions. It narrows the difference from 1.5 points to 0.0 [-0.5, 0.5].
-- The figures above come from a search engine's extraction of the paper's Table 1, because arXiv cannot be reached from where
-  this was written. They must be checked against the paper before it is cited in print.
+- The figures above were checked on 2026-12-29 against Table 1 of the paper (arXiv 2412.06769v4, read in full).
+- On math problems (GSM8K) the same paper finds that thoughts do help: 34.1% against 21.6% without them and 24.1% with pause
+  tokens. This round's verdict is about ProsQA only.
 - The anonymous preprint's model card (read in full on this date) gives the same result with pause tokens and one seed:
   96.6% against 97.0%, p = 0.845. Outside the training distribution its two models differ, in both directions. This round
   did not test that.
