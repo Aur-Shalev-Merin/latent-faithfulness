@@ -232,3 +232,18 @@ author has since stated that this feedback came from an AI: the author sent the 
 Claude session and passed its critique on. The same holds for the reviewer whose suggestion PREREG_R5
 tests (already identified as another AI model in REPORT_R4's second addendum) and for the feedback that
 proposed round 9. The preregistrations are left as committed; this note corrects them.
+
+## Addendum: use can come and go during the curriculum (post hoc)
+
+An independent review of the paper found that its sentence "under the curriculum, no run, at any stage, went from using
+a thought to bypassing it" is wrong for this round. Counted from the stored records (`src/check_reversals.py`):
+
+- 4 of the 36 released direct-first runs (JD2) scored above 0.7 at the end of an early stage and bypass at the end:
+  L4k3 seeds 405, 407 and 408, and L6k4 seed 409.
+- 6 of the 108 mixed-phase runs went from above 0.7 at one stage end to below 0.3 later: 1 in JD1 and 5 in JS1. In that
+  phase each step allows only one route.
+- No run of rounds 5 and 6, and no other released run of this round, did so.
+- Once the curriculum is over, use stays: all 269 runs of rounds 4-7 that used a thought at that point, outside the
+  mixed phase, still did after full training.
+
+The preregistered verdicts of this round use the final models only and do not change. The paper has been corrected.
