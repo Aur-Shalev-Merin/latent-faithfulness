@@ -57,5 +57,7 @@ driving it from their phone.
   forced thoughts persist is round 14. Run nothing more for the exploration itself.
 - Round 14 is that test: `PREREG_R14.md`, approved. Order: smoke, F, then O if the gate passes (`src/grid_r14.py`). Look at no
   measure of use before every run is finished. Results go on the branch `r14-results`.
-- Cited from public code and summaries only, not read in full: Jia et al. 2026 (arXiv:2605.24286). Check it before arXiv.
+- Cited from public code or summaries only, not read in full: Jia et al. 2026 (arXiv:2605.24286), Park et al.
+  (arXiv:2609.06746) and Gatmiry et al. 2026 (arXiv:2609.19717).
+- The full paper at this merge is the version prepared for arXiv (v1). Round 14's result goes into v2.
 - Before committing files from the cluster, replace the cluster username in every path with `$USER`.
