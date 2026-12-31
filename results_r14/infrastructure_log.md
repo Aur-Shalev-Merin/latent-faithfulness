@@ -8,3 +8,8 @@
   8 to 4 hours with `scontrol update JobId=39346137 TimeLimit=04:00:00`, to shorten the wait in the queue. No task was
   running. Nothing else was changed. A run that hits the limit is resubmitted with the identical command for its index
   and the same 4-hour limit, and resumes from its last finished epoch.
+- 2026-12-31: all 16 F tasks (job 39346137) finished on their first submission, 01:40 to 09:10. No failure, no time-out, no
+  resume.
+- 2026-12-31 09:11: the 12 pending O tasks (job 39538300, indices 0-3, 6-8, 10-14) got the same change at the author's request: time
+  limit lowered from 8 to 4 hours with `scontrol update JobId=39538300 TimeLimit=04:00:00`. The waiting reason was
+  Priority and no task was running. Nothing else was changed.
