@@ -1,0 +1,62 @@
+=== F index=3 job=39488452 node=c3gpu-c2-u7 commit=b366786 2026-12-31T02:23:43-07:00
+NVIDIA A100-PCIE-40GB, 620.70.06
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+[02:26:14] F_s1403 epoch 1 phase 1 stage 0 hidden 0.0 loss 0.1559 acc 0.678 sec 124
+[02:28:24] F_s1403 epoch 2 phase 1 stage 0 hidden 0.0 loss 0.0411 acc 0.738 sec 126
+[02:30:35] F_s1403 epoch 3 phase 1 stage 0 hidden 0.0 loss 0.0282 acc 0.822 sec 127
+[02:32:45] F_s1403 epoch 4 phase 1 stage 0 hidden 0.0 loss 0.0225 acc 0.804 sec 126
+[02:34:56] F_s1403 epoch 5 phase 1 stage 0 hidden 0.0 loss 0.0191 acc 0.870 sec 127
+[02:37:06] F_s1403 epoch 6 phase 1 stage 0 hidden 0.0 loss 0.0164 acc 0.898 sec 126
+[02:39:15] F_s1403 epoch 7 phase 1 stage 0 hidden 0.0 loss 0.0144 acc 0.890 sec 125
+[02:41:26] F_s1403 epoch 8 phase 1 stage 0 hidden 0.0 loss 0.0122 acc 0.898 sec 127
+[02:43:33] F_s1403 epoch 9 phase 1 stage 0 hidden 0.0 loss 0.0113 acc 0.916 sec 124
+[02:45:49] F_s1403 epoch 10 phase 1 stage 1 hidden 0.1 loss 0.0473 acc 0.484 sec 132
+[02:48:09] F_s1403 epoch 11 phase 1 stage 1 hidden 0.2 loss 0.0191 acc 0.466 sec 136
+[02:50:26] F_s1403 epoch 12 phase 1 stage 1 hidden 0.3 loss 0.0202 acc 0.498 sec 133
+[02:52:45] F_s1403 epoch 13 phase 1 stage 1 hidden 0.4 loss 0.0185 acc 0.926 sec 134
+[02:55:03] F_s1403 epoch 14 phase 1 stage 1 hidden 0.5 loss 0.0102 acc 0.924 sec 134
+[02:57:21] F_s1403 epoch 15 phase 1 stage 1 hidden 0.6 loss 0.0090 acc 0.936 sec 134
+[02:59:39] F_s1403 epoch 16 phase 1 stage 1 hidden 0.7 loss 0.0080 acc 0.946 sec 134
+[03:01:57] F_s1403 epoch 17 phase 1 stage 1 hidden 0.8 loss 0.0075 acc 0.964 sec 132
+[03:04:13] F_s1403 epoch 18 phase 1 stage 1 hidden 0.9 loss 0.0069 acc 0.952 sec 132
+[03:06:32] F_s1403 epoch 19 phase 1 stage 1 hidden 1.0 loss 0.0062 acc 0.964 sec 134
+[03:08:53] F_s1403 epoch 20 phase 1 stage 2 hidden 1.0 loss 0.0492 acc 0.970 sec 138
+[03:11:21] F_s1403 epoch 21 phase 1 stage 3 hidden 1.0 loss 0.1775 acc 0.498 sec 143
+[03:13:48] F_s1403 epoch 22 phase 1 stage 3 hidden 1.0 loss 0.1420 acc 0.496 sec 142
+[03:16:16] F_s1403 epoch 23 phase 1 stage 3 hidden 1.0 loss 0.1315 acc 0.488 sec 143
+[03:18:44] F_s1403 epoch 24 phase 1 stage 3 hidden 1.0 loss 0.1211 acc 0.486 sec 143
+[03:21:11] F_s1403 epoch 25 phase 1 stage 3 hidden 1.0 loss 0.1123 acc 0.494 sec 142
+[03:23:38] F_s1403 epoch 26 phase 1 stage 3 hidden 1.0 loss 0.1048 acc 0.494 sec 143
+[03:26:05] F_s1403 epoch 27 phase 1 stage 3 hidden 1.0 loss 0.1009 acc 0.496 sec 143
+[03:28:37] F_s1403 epoch 28 phase 1 stage 3 hidden 1.0 loss 0.0938 acc 0.704 sec 144
+[03:31:06] F_s1403 epoch 29 phase 1 stage 3 hidden 1.0 loss 0.0436 acc 0.910 sec 143
+[03:33:42] F_s1403 epoch 30 phase 1 stage 4 hidden 1.0 loss 0.1456 acc 0.860 sec 151
+[03:36:18] F_s1403 epoch 31 phase 1 stage 4 hidden 1.0 loss 0.0784 acc 0.904 sec 151
+[03:39:02] F_s1403 epoch 32 phase 1 stage 5 hidden 1.0 loss 0.0919 acc 0.872 sec 160
+[03:41:47] F_s1403 epoch 33 phase 1 stage 5 hidden 1.0 loss 0.0803 acc 0.874 sec 160
+[03:44:31] F_s1403 epoch 34 phase 1 stage 5 hidden 1.0 loss 0.0728 acc 0.896 sec 160
+[03:47:16] F_s1403 epoch 35 phase 1 stage 5 hidden 1.0 loss 0.0832 acc 0.860 sec 160
+[03:50:01] F_s1403 epoch 36 phase 1 stage 5 hidden 1.0 loss 0.0871 acc 0.876 sec 160
+[03:54:15] F_s1403 epoch 37 phase 1 stage 5 hidden 1.0 loss 0.0807 acc 0.906 sec 248
+[03:57:00] F_s1403 epoch 38 phase 2 stage 5 hidden 0.0 loss 0.0788 acc 0.902 sec 160
+[04:00:27] F_s1403 epoch 39 phase 2 stage 5 hidden 0.0 loss 0.0704 acc 0.880 sec 202
+[04:03:13] F_s1403 epoch 40 phase 2 stage 5 hidden 0.0 loss 0.0765 acc 0.684 sec 160
+[04:06:39] F_s1403 epoch 41 phase 2 stage 5 hidden 0.0 loss 0.0856 acc 0.884 sec 202
+[04:09:23] F_s1403 epoch 42 phase 2 stage 5 hidden 0.0 loss 0.0751 acc 0.870 sec 160
+[04:12:49] F_s1403 epoch 43 phase 2 stage 5 hidden 0.0 loss 0.1183 acc 0.772 sec 202
+[04:15:32] F_s1403 epoch 44 phase 2 stage 5 hidden 0.0 loss 0.1134 acc 0.796 sec 160
+[04:18:58] F_s1403 epoch 45 phase 2 stage 5 hidden 0.0 loss 0.1220 acc 0.768 sec 202
+[04:21:42] F_s1403 epoch 46 phase 2 stage 5 hidden 0.0 loss 0.1187 acc 0.828 sec 160
+[04:25:10] F_s1403 epoch 47 phase 2 stage 5 hidden 0.0 loss 0.1142 acc 0.804 sec 202
+[04:27:55] F_s1403 epoch 48 phase 2 stage 5 hidden 0.0 loss 0.1121 acc 0.662 sec 160
+[04:31:21] F_s1403 epoch 49 phase 2 stage 5 hidden 0.0 loss 0.1119 acc 0.790 sec 202
+[04:34:05] F_s1403 epoch 50 phase 2 stage 5 hidden 0.0 loss 0.1004 acc 0.838 sec 160
+[04:37:32] F_s1403 epoch 51 phase 2 stage 5 hidden 0.0 loss 0.0778 acc 0.884 sec 202
+[04:40:17] F_s1403 epoch 52 phase 2 stage 5 hidden 0.0 loss 0.0665 acc 0.890 sec 160
+[04:43:45] F_s1403 epoch 53 phase 2 stage 5 hidden 0.0 loss 0.0625 acc 0.892 sec 202
+[04:46:28] F_s1403 epoch 54 phase 2 stage 5 hidden 0.0 loss 0.0561 acc 0.916 sec 160
+[04:49:55] F_s1403 epoch 55 phase 2 stage 5 hidden 0.0 loss 0.0502 acc 0.926 sec 202
+[04:52:39] F_s1403 epoch 56 phase 2 stage 5 hidden 0.0 loss 0.0459 acc 0.938 sec 160
+[04:56:05] F_s1403 epoch 57 phase 2 stage 5 hidden 0.0 loss 0.0421 acc 0.942 sec 202
+[05:14:56] F_s1403 done: learned, accuracy 0.933
+=== exit 0 2026-12-31T05:14:57-07:00
