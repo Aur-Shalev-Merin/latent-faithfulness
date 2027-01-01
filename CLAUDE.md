@@ -64,4 +64,6 @@ driving it from their phone.
 - The full paper at this merge is the version for arXiv (v1). It includes round 14 and the corrections made after an
   independent AI review. The workshop version has neither.
 - Do not write that use never goes back to bypass: in round 7 it did during the curriculum (`src/check_reversals.py`).
+- `README.md` is the public front page. Keep its numbers in line with the paper, and add the arXiv number to its first section
+  and its citation once there is one.
 - Before committing files from the cluster, replace the cluster username in every path with `$USER`.
