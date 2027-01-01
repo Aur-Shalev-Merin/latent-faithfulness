@@ -1,0 +1,40 @@
+=== smoke index=none job=39344508 node=c3gpu-c2-u13 commit=b0ce732 2026-12-30T04:54:27-07:00
+NVIDIA A100-PCIE-40GB, 620.70.06
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+[04:55:39] F_s994 epoch 1 phase 1 stage 0 hidden 0.0 loss 1.2734 acc 0.000 sec 11
+[04:55:51] F_s994 epoch 2 phase 1 stage 1 hidden 0.1 loss 2.2080 acc 0.000 sec 8
+[04:56:05] F_s994 epoch 3 phase 1 stage 1 hidden 0.2 loss 1.0056 acc 0.000 sec 9
+[04:56:19] F_s994 epoch 4 phase 1 stage 1 hidden 0.3 loss 0.7237 acc 0.000 sec 9
+[04:56:34] F_s994 epoch 5 phase 1 stage 1 hidden 0.4 loss 0.5354 acc 0.000 sec 9
+[04:56:48] F_s994 epoch 6 phase 1 stage 1 hidden 0.5 loss 0.4055 acc 0.000 sec 9
+[04:57:01] F_s994 epoch 7 phase 1 stage 1 hidden 0.6 loss 0.3097 acc 0.050 sec 9
+[04:57:15] F_s994 epoch 8 phase 1 stage 1 hidden 0.7 loss 0.2695 acc 0.225 sec 9
+[04:57:29] F_s994 epoch 9 phase 1 stage 1 hidden 0.8 loss 0.2464 acc 0.400 sec 9
+[04:57:42] F_s994 epoch 10 phase 1 stage 1 hidden 0.9 loss 0.2213 acc 0.375 sec 9
+[04:57:56] F_s994 epoch 11 phase 1 stage 1 hidden 1.0 loss 0.1942 acc 0.025 sec 9
+[04:58:07] F_s994 epoch 12 phase 1 stage 2 hidden 1.0 loss 0.3192 acc 0.150 sec 8
+[04:58:20] F_s994 epoch 13 phase 1 stage 3 hidden 1.0 loss 0.4096 acc 0.450 sec 8
+[04:58:32] F_s994 epoch 14 phase 1 stage 4 hidden 1.0 loss 0.4055 acc 0.500 sec 8
+[04:59:00] F_s994 epoch 15 phase 1 stage 5 hidden 1.0 loss 0.2337 acc 0.500 sec 24
+[04:59:13] F_s994 epoch 16 phase 2 stage 5 hidden 0.0 loss 0.2592 acc 0.500 sec 8
+[04:59:33] F_s994 epoch 17 phase 2 stage 5 hidden 0.0 loss 0.2226 acc 0.500 sec 16
+[05:01:39] F_s994 done: learned
+[05:01:54] O_s994 epoch 1 phase 1 stage 0 hidden 0.0 loss 1.2728 acc 0.000 sec 9
+[05:02:08] O_s994 epoch 2 phase 1 stage 1 hidden 0.0 loss 2.2067 acc 0.000 sec 9
+[05:02:22] O_s994 epoch 3 phase 1 stage 1 hidden 0.0 loss 1.0333 acc 0.025 sec 9
+[05:02:36] O_s994 epoch 4 phase 1 stage 1 hidden 0.0 loss 0.6820 acc 0.000 sec 9
+[05:02:50] O_s994 epoch 5 phase 1 stage 1 hidden 0.0 loss 0.5365 acc 0.000 sec 9
+[05:03:04] O_s994 epoch 6 phase 1 stage 1 hidden 0.0 loss 0.4044 acc 0.000 sec 9
+[05:03:17] O_s994 epoch 7 phase 1 stage 1 hidden 0.0 loss 0.3129 acc 0.300 sec 9
+[05:03:31] O_s994 epoch 8 phase 1 stage 1 hidden 0.0 loss 0.2730 acc 0.000 sec 9
+[05:03:45] O_s994 epoch 9 phase 1 stage 1 hidden 0.0 loss 0.2466 acc 0.300 sec 9
+[05:03:58] O_s994 epoch 10 phase 1 stage 1 hidden 0.0 loss 0.2219 acc 0.375 sec 8
+[05:04:11] O_s994 epoch 11 phase 1 stage 1 hidden 0.0 loss 0.1917 acc 0.350 sec 9
+[05:04:23] O_s994 epoch 12 phase 1 stage 2 hidden 0.0 loss 0.3141 acc 0.200 sec 8
+[05:04:35] O_s994 epoch 13 phase 1 stage 3 hidden 0.0 loss 0.3606 acc 0.425 sec 8
+[05:04:47] O_s994 epoch 14 phase 1 stage 4 hidden 0.0 loss 0.4053 acc 0.500 sec 8
+[05:05:08] O_s994 epoch 15 phase 1 stage 5 hidden 0.0 loss 0.2412 acc 0.500 sec 16
+[05:05:20] O_s994 epoch 16 phase 2 stage 5 hidden 0.0 loss 0.2307 acc 0.525 sec 8
+[05:05:40] O_s994 epoch 17 phase 2 stage 5 hidden 0.0 loss 0.2188 acc 0.475 sec 16
+[05:07:45] O_s994 done: learned
+=== exit 0 2026-12-30T05:07:46-07:00

@@ -1,0 +1,1 @@
+{'F': 16, 'O': 12} {'finished': 16, 'learned': [1400, 1401, 1402, 1403, 1406, 1407, 1408, 1410, 1411, 1412, 1413, 1414], 'stuck': {1404: 'stuck at stage 5', 1405: 'stuck at stage 5', 1409: 'stuck at stage 3', 1415: 'stuck at stage 5'}, 'identity_ok': True, 'passed': True}

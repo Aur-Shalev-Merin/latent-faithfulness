@@ -1,0 +1,54 @@
+=== O index=10 job=39614798 node=c3gpu-c2-u9 commit=b0e2f28 2027-01-01T02:15:26-07:00
+NVIDIA A100-PCIE-40GB, 620.70.06
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+[02:17:45] O_s1410 epoch 1 phase 1 stage 0 hidden 0.0 loss 0.1538 acc 0.680 sec 124
+[02:19:56] O_s1410 epoch 2 phase 1 stage 0 hidden 0.0 loss 0.0405 acc 0.768 sec 127
+[02:22:08] O_s1410 epoch 3 phase 1 stage 0 hidden 0.0 loss 0.0289 acc 0.786 sec 128
+[02:24:19] O_s1410 epoch 4 phase 1 stage 0 hidden 0.0 loss 0.0240 acc 0.848 sec 128
+[02:26:31] O_s1410 epoch 5 phase 1 stage 0 hidden 0.0 loss 0.0195 acc 0.814 sec 127
+[02:28:40] O_s1410 epoch 6 phase 1 stage 0 hidden 0.0 loss 0.0170 acc 0.832 sec 125
+[02:30:50] O_s1410 epoch 7 phase 1 stage 0 hidden 0.0 loss 0.0147 acc 0.874 sec 126
+[02:33:01] O_s1410 epoch 8 phase 1 stage 0 hidden 0.0 loss 0.0127 acc 0.916 sec 127
+[02:35:10] O_s1410 epoch 9 phase 1 stage 0 hidden 0.0 loss 0.0112 acc 0.908 sec 125
+[02:37:21] O_s1410 epoch 10 phase 1 stage 0 hidden 0.0 loss 0.0102 acc 0.926 sec 127
+[02:39:39] O_s1410 epoch 11 phase 1 stage 1 hidden 0.0 loss 0.0441 acc 0.932 sec 134
+[02:41:58] O_s1410 epoch 12 phase 1 stage 1 hidden 0.0 loss 0.0121 acc 0.926 sec 136
+[02:44:15] O_s1410 epoch 13 phase 1 stage 1 hidden 0.0 loss 0.0105 acc 0.922 sec 133
+[02:46:34] O_s1410 epoch 14 phase 1 stage 1 hidden 0.0 loss 0.0095 acc 0.966 sec 136
+[02:48:50] O_s1410 epoch 15 phase 1 stage 1 hidden 0.0 loss 0.0082 acc 0.970 sec 132
+[02:51:06] O_s1410 epoch 16 phase 1 stage 1 hidden 0.0 loss 0.0081 acc 0.960 sec 132
+[02:53:23] O_s1410 epoch 17 phase 1 stage 1 hidden 0.0 loss 0.0075 acc 0.954 sec 133
+[02:55:39] O_s1410 epoch 18 phase 1 stage 1 hidden 0.0 loss 0.0069 acc 0.970 sec 132
+[02:57:55] O_s1410 epoch 19 phase 1 stage 1 hidden 0.0 loss 0.0064 acc 0.966 sec 132
+[03:00:11] O_s1410 epoch 20 phase 1 stage 1 hidden 0.0 loss 0.0060 acc 0.966 sec 132
+[03:02:33] O_s1410 epoch 21 phase 1 stage 2 hidden 0.0 loss 0.0672 acc 0.932 sec 138
+[03:05:00] O_s1410 epoch 22 phase 1 stage 3 hidden 0.0 loss 0.1769 acc 0.782 sec 144
+[03:07:28] O_s1410 epoch 23 phase 1 stage 3 hidden 0.0 loss 0.1151 acc 0.834 sec 144
+[03:09:58] O_s1410 epoch 24 phase 1 stage 3 hidden 0.0 loss 0.0905 acc 0.858 sec 146
+[03:12:26] O_s1410 epoch 25 phase 1 stage 3 hidden 0.0 loss 0.0679 acc 0.918 sec 144
+[03:14:54] O_s1410 epoch 26 phase 1 stage 3 hidden 0.0 loss 0.0520 acc 0.924 sec 144
+[03:17:29] O_s1410 epoch 27 phase 1 stage 4 hidden 0.0 loss 0.1245 acc 0.876 sec 151
+[03:20:02] O_s1410 epoch 28 phase 1 stage 4 hidden 0.0 loss 0.0891 acc 0.914 sec 149
+[03:23:31] O_s1410 epoch 29 phase 1 stage 5 hidden 0.0 loss 0.0741 acc 0.908 sec 204
+[03:26:13] O_s1410 epoch 30 phase 2 stage 5 hidden 0.0 loss 0.0549 acc 0.936 sec 159
+[03:29:37] O_s1410 epoch 31 phase 2 stage 5 hidden 0.0 loss 0.0430 acc 0.950 sec 200
+[03:32:19] O_s1410 epoch 32 phase 2 stage 5 hidden 0.0 loss 0.0360 acc 0.954 sec 158
+[03:35:43] O_s1410 epoch 33 phase 2 stage 5 hidden 0.0 loss 0.0313 acc 0.960 sec 200
+[03:38:25] O_s1410 epoch 34 phase 2 stage 5 hidden 0.0 loss 0.0274 acc 0.976 sec 158
+[03:41:49] O_s1410 epoch 35 phase 2 stage 5 hidden 0.0 loss 0.0229 acc 0.972 sec 200
+[03:44:30] O_s1410 epoch 36 phase 2 stage 5 hidden 0.0 loss 0.0221 acc 0.978 sec 158
+[03:47:54] O_s1410 epoch 37 phase 2 stage 5 hidden 0.0 loss 0.0200 acc 0.980 sec 200
+[03:50:35] O_s1410 epoch 38 phase 2 stage 5 hidden 0.0 loss 0.0185 acc 0.990 sec 157
+[03:53:59] O_s1410 epoch 39 phase 2 stage 5 hidden 0.0 loss 0.0169 acc 0.992 sec 200
+[03:56:40] O_s1410 epoch 40 phase 2 stage 5 hidden 0.0 loss 0.0144 acc 0.982 sec 157
+[04:00:02] O_s1410 epoch 41 phase 2 stage 5 hidden 0.0 loss 0.0127 acc 0.982 sec 198
+[04:02:43] O_s1410 epoch 42 phase 2 stage 5 hidden 0.0 loss 0.0108 acc 0.980 sec 157
+[04:06:05] O_s1410 epoch 43 phase 2 stage 5 hidden 0.0 loss 0.0099 acc 0.986 sec 199
+[04:08:46] O_s1410 epoch 44 phase 2 stage 5 hidden 0.0 loss 0.0082 acc 0.990 sec 156
+[04:12:09] O_s1410 epoch 45 phase 2 stage 5 hidden 0.0 loss 0.0060 acc 0.994 sec 199
+[04:14:51] O_s1410 epoch 46 phase 2 stage 5 hidden 0.0 loss 0.0055 acc 1.000 sec 158
+[04:18:14] O_s1410 epoch 47 phase 2 stage 5 hidden 0.0 loss 0.0047 acc 0.998 sec 199
+[04:20:54] O_s1410 epoch 48 phase 2 stage 5 hidden 0.0 loss 0.0036 acc 1.000 sec 156
+[04:24:17] O_s1410 epoch 49 phase 2 stage 5 hidden 0.0 loss 0.0037 acc 1.000 sec 199
+[04:42:56] O_s1410 done: learned, accuracy 0.999
+=== exit 0 2027-01-01T04:42:56-07:00

@@ -1,0 +1,54 @@
+=== F index=6 job=39500460 node=c3gpu-c2-u11 commit=b366786 2026-12-31T04:04:57-07:00
+NVIDIA A100-PCIE-40GB, 620.70.06
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+[04:07:28] F_s1406 epoch 1 phase 1 stage 0 hidden 0.0 loss 0.1563 acc 0.706 sec 126
+[04:09:39] F_s1406 epoch 2 phase 1 stage 0 hidden 0.0 loss 0.0412 acc 0.782 sec 127
+[04:11:52] F_s1406 epoch 3 phase 1 stage 0 hidden 0.0 loss 0.0300 acc 0.816 sec 129
+[04:14:05] F_s1406 epoch 4 phase 1 stage 0 hidden 0.0 loss 0.0234 acc 0.864 sec 129
+[04:16:17] F_s1406 epoch 5 phase 1 stage 0 hidden 0.0 loss 0.0200 acc 0.858 sec 128
+[04:18:30] F_s1406 epoch 6 phase 1 stage 0 hidden 0.0 loss 0.0168 acc 0.912 sec 128
+[04:20:48] F_s1406 epoch 7 phase 1 stage 1 hidden 0.1 loss 0.0587 acc 0.484 sec 134
+[04:23:08] F_s1406 epoch 8 phase 1 stage 1 hidden 0.2 loss 0.0246 acc 0.476 sec 136
+[04:25:26] F_s1406 epoch 9 phase 1 stage 1 hidden 0.3 loss 0.0251 acc 0.472 sec 134
+[04:27:48] F_s1406 epoch 10 phase 1 stage 1 hidden 0.4 loss 0.0244 acc 0.840 sec 137
+[04:30:09] F_s1406 epoch 11 phase 1 stage 1 hidden 0.5 loss 0.0166 acc 0.914 sec 136
+[04:32:29] F_s1406 epoch 12 phase 1 stage 1 hidden 0.6 loss 0.0130 acc 0.908 sec 136
+[04:34:49] F_s1406 epoch 13 phase 1 stage 1 hidden 0.7 loss 0.0117 acc 0.932 sec 137
+[04:37:07] F_s1406 epoch 14 phase 1 stage 1 hidden 0.8 loss 0.0107 acc 0.952 sec 134
+[04:39:27] F_s1406 epoch 15 phase 1 stage 1 hidden 0.9 loss 0.0095 acc 0.956 sec 136
+[04:41:45] F_s1406 epoch 16 phase 1 stage 1 hidden 1.0 loss 0.0088 acc 0.956 sec 134
+[04:44:07] F_s1406 epoch 17 phase 1 stage 2 hidden 1.0 loss 0.0845 acc 0.632 sec 138
+[04:46:29] F_s1406 epoch 18 phase 1 stage 2 hidden 1.0 loss 0.0161 acc 0.960 sec 138
+[04:48:56] F_s1406 epoch 19 phase 1 stage 3 hidden 1.0 loss 0.1733 acc 0.496 sec 142
+[04:51:23] F_s1406 epoch 20 phase 1 stage 3 hidden 1.0 loss 0.1282 acc 0.840 sec 144
+[04:53:51] F_s1406 epoch 21 phase 1 stage 3 hidden 1.0 loss 0.0550 acc 0.916 sec 143
+[04:56:25] F_s1406 epoch 22 phase 1 stage 4 hidden 1.0 loss 0.1345 acc 0.810 sec 150
+[04:59:00] F_s1406 epoch 23 phase 1 stage 4 hidden 1.0 loss 0.0956 acc 0.882 sec 150
+[05:01:34] F_s1406 epoch 24 phase 1 stage 4 hidden 1.0 loss 0.0831 acc 0.892 sec 151
+[05:04:09] F_s1406 epoch 25 phase 1 stage 4 hidden 1.0 loss 0.0738 acc 0.894 sec 150
+[05:06:43] F_s1406 epoch 26 phase 1 stage 4 hidden 1.0 loss 0.0659 acc 0.916 sec 150
+[05:09:26] F_s1406 epoch 27 phase 1 stage 5 hidden 1.0 loss 0.0812 acc 0.870 sec 159
+[05:12:08] F_s1406 epoch 28 phase 1 stage 5 hidden 1.0 loss 0.0701 acc 0.898 sec 159
+[05:16:22] F_s1406 epoch 29 phase 1 stage 5 hidden 1.0 loss 0.0633 acc 0.906 sec 248
+[05:19:05] F_s1406 epoch 30 phase 2 stage 5 hidden 0.0 loss 0.0600 acc 0.892 sec 159
+[05:22:30] F_s1406 epoch 31 phase 2 stage 5 hidden 0.0 loss 0.0531 acc 0.926 sec 201
+[05:25:14] F_s1406 epoch 32 phase 2 stage 5 hidden 0.0 loss 0.0546 acc 0.926 sec 159
+[05:28:40] F_s1406 epoch 33 phase 2 stage 5 hidden 0.0 loss 0.0486 acc 0.938 sec 201
+[05:31:23] F_s1406 epoch 34 phase 2 stage 5 hidden 0.0 loss 0.0481 acc 0.936 sec 159
+[05:34:49] F_s1406 epoch 35 phase 2 stage 5 hidden 0.0 loss 0.0427 acc 0.942 sec 202
+[05:37:32] F_s1406 epoch 36 phase 2 stage 5 hidden 0.0 loss 0.0445 acc 0.952 sec 159
+[05:40:57] F_s1406 epoch 37 phase 2 stage 5 hidden 0.0 loss 0.0401 acc 0.968 sec 202
+[05:43:41] F_s1406 epoch 38 phase 2 stage 5 hidden 0.0 loss 0.0384 acc 0.956 sec 160
+[05:47:07] F_s1406 epoch 39 phase 2 stage 5 hidden 0.0 loss 0.0365 acc 0.952 sec 202
+[05:49:50] F_s1406 epoch 40 phase 2 stage 5 hidden 0.0 loss 0.0361 acc 0.950 sec 159
+[05:53:15] F_s1406 epoch 41 phase 2 stage 5 hidden 0.0 loss 0.0337 acc 0.968 sec 201
+[05:55:59] F_s1406 epoch 42 phase 2 stage 5 hidden 0.0 loss 0.0264 acc 0.980 sec 159
+[05:59:24] F_s1406 epoch 43 phase 2 stage 5 hidden 0.0 loss 0.0238 acc 0.976 sec 201
+[06:02:07] F_s1406 epoch 44 phase 2 stage 5 hidden 0.0 loss 0.0227 acc 0.992 sec 159
+[06:05:32] F_s1406 epoch 45 phase 2 stage 5 hidden 0.0 loss 0.0188 acc 0.980 sec 201
+[06:08:15] F_s1406 epoch 46 phase 2 stage 5 hidden 0.0 loss 0.0159 acc 0.990 sec 159
+[06:11:40] F_s1406 epoch 47 phase 2 stage 5 hidden 0.0 loss 0.0136 acc 0.990 sec 201
+[06:14:22] F_s1406 epoch 48 phase 2 stage 5 hidden 0.0 loss 0.0127 acc 0.992 sec 159
+[06:17:48] F_s1406 epoch 49 phase 2 stage 5 hidden 0.0 loss 0.0120 acc 0.990 sec 201
+[06:36:41] F_s1406 done: learned, accuracy 0.992
+=== exit 0 2026-12-31T06:36:41-07:00

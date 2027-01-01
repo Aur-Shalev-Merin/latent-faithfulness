@@ -3,7 +3,7 @@
 ## What this is
 
 A preregistered study of when small transformers use their latent ("Coconut-style") thoughts. There are
-thirteen finished rounds (R0–R11 and R13, 2,917 training runs), and one, R12, that stopped at its pilots. Each round has a `PREREG_R*.md`, a `REPORT_R*.md`,
+fourteen finished rounds (R0–R11, R13 and R14, 2,945 training runs), and one, R12, that stopped at its pilots. Each round has a `PREREG_R*.md`, a `REPORT_R*.md`,
 code in `src/`, tests in `tests/` and results in `results_r*/`. The paper is in `paper/main.tex`. The
 rules of the study come from `SPEC.md`.
 
@@ -55,8 +55,10 @@ driving it from their phone.
 - Round 13 (Coconut's curriculum without thoughts on ProsQA) is finished: `REPORT_R13.md`. Thoughts add nothing there.
 - The exploration `EXPLORE_FORCED.md` is finished: recipe 2 (hide the name gradually) works. Using it to test whether
   forced thoughts persist is round 14. Run nothing more for the exploration itself.
-- Round 14 is that test: `PREREG_R14.md`, approved. Order: smoke, F, then O if the gate passes (`src/grid_r14.py`). Look at no
-  measure of use before every run is finished. Results go on the branch `r14-results`.
+- Round 14 is that test, and it is finished: `REPORT_R14.md`. 11 of 12 forced-first runs keep using a thought, 0 of 12 open ones
+  do. Always report the limits with it: 4 of 16 forced runs got stuck, use was fading in 4, most could also answer without
+  their thoughts, and the thoughts do not raise accuracy. It was the last experiment for the current paper.
+- The bit-for-bit tests in `tests/test_r7.py` and `tests/test_r10.py` need PyTorch 2.15; with 2.16 their fingerprints differ.
 - Checked against their PDFs on 2026-12-30 (the sections our claims rely on, not every appendix): Dilgren and Wiegreffe,
   Aswal et al., Qiu et al., Jia et al., Park et al. and Gatmiry et al.
 - The full paper at this merge is the final version prepared for arXiv (v1), corrected after an independent AI review.
