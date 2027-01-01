@@ -61,6 +61,8 @@ driving it from their phone.
 - The bit-for-bit tests in `tests/test_r7.py` and `tests/test_r10.py` need PyTorch 2.15; with 2.16 their fingerprints differ.
 - Checked against their PDFs on 2026-12-30 (the sections our claims rely on, not every appendix): Dilgren and Wiegreffe,
   Aswal et al., Qiu et al., Jia et al., Park et al. and Gatmiry et al.
+- Zou et al. (2602.01148) was checked on 2027-01-01 (main text and the proof of Theorem 5.1). Its "provable failure without a
+  curriculum" assumes a training set made only of wrong thoughts. Do not write that our results disprove the theorem.
 - The full paper at this merge is the version for arXiv (v1). It includes round 14 and the corrections made after an
   independent AI review. The workshop version has neither.
 - Do not write that use never goes back to bypass: in round 7 it did during the curriculum (`src/check_reversals.py`).
