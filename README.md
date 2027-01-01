@@ -115,4 +115,8 @@ rules, and drafted the reports and the paper. The author is responsible for the 
 }
 ```
 
+## License
+
+The code and data are under the [MIT License](LICENSE).
+
 Questions: aur.merin@gmail.com
