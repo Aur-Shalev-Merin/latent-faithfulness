@@ -416,6 +416,8 @@ def fig_r14():
         a.axhline(y, color="#b8bec7", lw=0.8, ls=":", zorder=0)
     a.text(0.2, 0.685, "above: uses a thought", fontsize=6.3, color=A.INK2, va="top")
     a.text(0.2, 0.285, "below: bypasses", fontsize=6.3, color=A.INK2, va="top")
+    a.axvline(10, color="#b8bec7", lw=0.8, ls=":", zorder=0)
+    a.text(10.25, 0.5, "learning rate\nstarts to fall", fontsize=6.3, color=A.INK2, va="center")
     a.text(20.5, 0.80, "forced\nfirst\n(12)", fontsize=7, color=A.INK, va="center")
     a.text(20.5, 0.02, "never\nforced\n(12)", fontsize=7, color=A.INK, va="center")
     a.set_xlim(0, 20)

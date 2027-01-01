@@ -30,10 +30,14 @@ Brackets are 95% Wilson intervals. The p-value is an exact one-sided McNemar tes
 ## Limits that belong next to the result
 
 1. **Four of the 16 F runs never learned the forced task** (three stuck at stage 5, one at stage 3). They have no partner and
-   are not in the comparison, as preregistered. Counting them as not using a thought gives 11 of 16.
+   are not in the comparison, as preregistered. Counting them as not using a thought gives 11 of 16 (69%), just under the 70% the
+   rule asks of runs that learned the task.
 2. **In some runs use was fading.** In 8 of the 12 F runs the swap score stays high to the end. In the other 4 (seeds 1401,
    1411, 1412 and 1413) it falls from 0.90-0.99 (mean of epochs 2-10) to 0.63-0.78 (mean of epochs 16-20), and one of them ends
    in between, at 0.62. Longer training might have changed more of them. "Keeps" means for 20 epochs.
+   Phase 2 has 10 epochs at a constant learning rate and then 10 in which the rate falls to zero. In these 4 runs the score
+   averages 0.90-0.99 in the first part (epochs 2-10) and 0.72-0.83 in the second (epochs 12-20), so most of the fall came while the rate
+   was falling. Training ends when the rate is zero, so this round cannot say whether use would have kept falling.
 3. **Most F runs could also answer without their thoughts.** With all thoughts removed, a forced choice between the two
    options is still right in 51-94% of cases (median 84%; chance is 50%). So the swap test shows which route the answer
    follows, not that the model has no other. When the thoughts are replaced by their mean instead, the forced choice is right

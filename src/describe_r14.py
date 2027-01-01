@@ -52,6 +52,8 @@ def main():
         "removed_gen": {"F": summary([r["removed_gen_F"] for r in R]), "O": summary([r["removed_gen_O"] for r in R])},
         "mean_replaced": {"F": summary([r["mean_all_F"] for r in R]), "O": summary([r["mean_all_O"] for r in R])},
         "fade": {s: (round(r["isr_early_F"], 3), round(r["isr_late_F"], 3)) for s, r in rows.items()},
+        "isr_F_constant_rate_then_decay": {s: [round(st.mean([p["swap"]["isr_any"] for p in F[s]["train"]["probes"] if lo <= p["phase2_epoch"] <= hi]), 3)
+                                               for lo, hi in ((2, 10), (12, 20))] for s in seeds},
         "first_thought_is_most_used": sum(r["j_star_F"] == 1 for r in R),
         "longer": {h: {a: summary([r[f"longer_{a}"][h] for r in R]) for a in "FO"} for h in ("6", "7")},
         "phase1_epochs": summary([r["phase1_epochs"] for r in R]), "by_seed": rows}
