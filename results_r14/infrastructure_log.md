@@ -13,3 +13,5 @@
 - 2026-12-31 09:11: the 12 pending O tasks (job 39538300, indices 0-3, 6-8, 10-14) got the same change at the author's request: time
   limit lowered from 8 to 4 hours with `scontrol update JobId=39538300 TimeLimit=04:00:00`. The waiting reason was
   Priority and no task was running. Nothing else was changed.
+- 2027-01-01: all 12 O tasks (job 39538300) finished on their first submission, 2026-12-31 23:42 to 2027-01-01 06:47.
+  No failure, no time-out, no resume.
