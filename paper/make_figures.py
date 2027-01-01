@@ -2,7 +2,7 @@
 added round 11 analysis, results_r11/posthoc_r11.json).
 
 python paper/make_figures.py   ->  paper/figures/fig_start.pdf, fig0_setup.pdf, fig1_cells.pdf, fig2_switch.pdf,
-                                   fig3_r5.pdf, fig_gpt2.pdf, fig_history.pdf
+                                   fig3_r5.pdf, fig_gpt2.pdf, fig_r14.pdf, fig_history.pdf
 Nothing here computes a new statistic: shares and zones come from src/analyze_r4.py and
 src/analyze_r5.py; fig 3 only tallies the per-run records that those scripts read.
 """
@@ -401,6 +401,54 @@ def fig_gpt2():
     plt.close(fig)
 
 
+def fig_r14():
+    """Round 14, one line or dot per run. (a) swap score during phase 2, in which nothing is hidden; (b) forced-choice
+    accuracy with the thoughts and with all of them removed (descriptive)."""
+    with open(os.path.join(os.path.dirname(HERE), "results_r14", "analysis_r14.json")) as f:
+        arms = json.load(f)["arms"]
+    AMBER = "#d9963c"
+    fig, (a, b) = plt.subplots(1, 2, figsize=(6.0, 2.45), gridspec_kw={"width_ratios": [1.45, 1]})
+    for arm, col, z in (("O", AMBER, 2), ("F", BLUE, 3)):
+        for r in arms[arm]["runs"].values():
+            e, y = zip(*[(x[0], x[1]) for x in r["isr_any_in_phase2"]])
+            a.plot(e, y, color=col, lw=1.1, alpha=0.75, zorder=z, clip_on=False)
+    for y in (0.3, 0.7):
+        a.axhline(y, color="#b8bec7", lw=0.8, ls=":", zorder=0)
+    a.text(0.2, 0.685, "above: uses a thought", fontsize=6.3, color=A.INK2, va="top")
+    a.text(0.2, 0.285, "below: bypasses", fontsize=6.3, color=A.INK2, va="top")
+    a.text(20.5, 0.80, "forced\nfirst\n(12)", fontsize=7, color=A.INK, va="center")
+    a.text(20.5, 0.02, "never\nforced\n(12)", fontsize=7, color=A.INK, va="center")
+    a.set_xlim(0, 20)
+    a.set_ylim(-0.02, 1.02)
+    a.set_xticks(range(0, 21, 5))
+    a.set_yticks([0, 0.5, 1])
+    a.set_xlabel("epochs with nothing hidden")
+    a.set_ylabel("swap score")
+    a.set_title("(a) does use last?", loc="left")
+    for i, (arm, col) in enumerate((("F", BLUE), ("O", AMBER))):
+        rs = list(arms[arm]["runs"].values())
+        b.plot([r["acc"] for r in rs], [i - 0.16] * len(rs), "o", ms=4.5, mfc=col, mec=col, mew=0.8, alpha=0.75, ls="none", clip_on=False)
+        b.plot([r["removed"]["choice"] for r in rs], [i + 0.16] * len(rs), "o", ms=4.5, mfc="none", mec=col, mew=0.9, ls="none", clip_on=False)
+    b.axvline(0.5, color="#b8bec7", lw=0.8, ls=":", zorder=0)
+    b.set_xlim(0.45, 1.0)
+    b.set_ylim(1.55, -0.55)
+    b.set_yticks([0, 1])
+    b.set_yticklabels(["forced\nfirst", "never\nforced"])
+    b.tick_params(axis="y", length=0)
+    b.set_xlabel("accuracy (0.5 is chance)")
+    b.set_title("(b) without thoughts", loc="left")
+    h = lambda full, lab: plt.Line2D([], [], marker="o", ls="none", ms=4.5, mfc=A.INK2 if full else "none", mec=A.INK2, label=lab)  # noqa: E731
+    b.legend(handles=[h(True, "with thoughts"), h(False, "thoughts removed")], loc="center left", bbox_to_anchor=(0.1, 0.53),
+             frameon=False, fontsize=6.5, handletextpad=0.2, labelspacing=0.3)
+    for ax in (a, b):
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+    fig.tight_layout(w_pad=3.2)
+    fig.savefig(os.path.join(OUT, "fig_r14.pdf"))
+    fig.savefig(os.path.join(OUT, "fig_r14.png"), dpi=200)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     fig_start()
@@ -410,5 +458,6 @@ if __name__ == "__main__":
     fig_switch(df)
     fig_r5()
     fig_gpt2()
+    fig_r14()
     fig_history()
     print("wrote", sorted(os.listdir(OUT)))
