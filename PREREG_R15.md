@@ -1,7 +1,9 @@
 # PREREG_R15: does forced use of thoughts last when GPT-2 trains much longer?
 
-**Status: DRAFT, waiting for the author's approval. Nothing has been run. The AI assistant wrote the design, the code and this
-text at the author's request. The idea for the round came from feedback on the paper.**
+**Status: APPROVED by the author on 2027-01-02, and committed and pushed before any round 15 run, the smoke run included.
+Nothing had been trained at approval. Round 14's 12 saved models were confirmed to exist the same day, from their file sizes only.
+The AI assistant wrote the design, the code and this text at the author's request. The idea for the round came from feedback on the
+paper.**
 
 In round 14, GPT-2 models that were first forced to answer through their thoughts mostly kept using them: 11 of 12 after 20
 epochs in which nothing forced them to. But in 4 of the 12 the swap score was falling, mostly while the learning rate was being
