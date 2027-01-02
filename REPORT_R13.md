@@ -67,4 +67,7 @@ Both arms average 0.979125. The runs are different: over the 10 seeds, the diffe
 - The anonymous preprint's model card (read in full on this date) gives the same result with pause tokens and one seed:
   96.6% against 97.0%, p = 0.845. Outside the training distribution its two models differ, in both directions. This round
   did not test that.
+- The manuscript behind that model card was read on 2027-01-02. Its numbers match the card. It says that it does not test a
+  curriculum with no thought positions at all, which is what this round does. It also finds that giving its Coconut model
+  another problem's thoughts leaves accuracy at 97.0%, in line with round 11. It rests on one seed.
 - The verdicts above are unchanged.
