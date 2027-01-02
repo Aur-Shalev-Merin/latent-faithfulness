@@ -57,7 +57,10 @@ driving it from their phone.
   forced thoughts persist is round 14. Run nothing more for the exploration itself.
 - Round 14 is that test, and it is finished: `REPORT_R14.md`. 11 of 12 forced-first runs keep using a thought, 0 of 12 open ones
   do. Always report the limits with it: 4 of 16 forced runs got stuck, use was fading in 4, most could also answer without
-  their thoughts, and the thoughts do not raise accuracy. It was the last experiment for the current paper.
+  their thoughts, and the thoughts do not raise accuracy. It is the last experiment in the first arXiv version.
+- Round 15 (the same 12 forced-first models trained for 90 more epochs) is a DRAFT: `PREREG_R15.md`. Run nothing for it, the smoke
+  run included, until the author has approved it. It needs round 14's saved models under `/projects/$USER/r14/models/F`: do not
+  delete them.
 - The bit-for-bit tests in `tests/test_r7.py` and `tests/test_r10.py` need PyTorch 2.15; with 2.16 their fingerprints differ.
 - Checked against their PDFs on 2026-12-30 (the sections our claims rely on, not every appendix): Dilgren and Wiegreffe,
   Aswal et al., Qiu et al., Jia et al., Park et al. and Gatmiry et al.
