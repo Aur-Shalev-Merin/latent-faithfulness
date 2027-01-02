@@ -1,0 +1,26 @@
+=== smoke index=none job=39644397 node=c3gpu-c2-u13 commit=87b12b8 2027-01-01T20:07:10-07:00
+NVIDIA A100-PCIE-40GB, 620.70.06
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+[20:07:59] F_s994 epoch 1 phase 1 stage 0 hidden 0.0 loss 1.2725 acc 0.000 sec 13
+[20:08:11] F_s994 epoch 2 phase 1 stage 1 hidden 0.1 loss 2.2084 acc 0.000 sec 7
+[20:08:24] F_s994 epoch 3 phase 1 stage 1 hidden 0.2 loss 1.0204 acc 0.000 sec 9
+[20:08:37] F_s994 epoch 4 phase 1 stage 1 hidden 0.3 loss 0.7204 acc 0.000 sec 9
+[20:08:51] F_s994 epoch 5 phase 1 stage 1 hidden 0.4 loss 0.5344 acc 0.000 sec 9
+[20:09:04] F_s994 epoch 6 phase 1 stage 1 hidden 0.5 loss 0.4007 acc 0.000 sec 9
+[20:09:18] F_s994 epoch 7 phase 1 stage 1 hidden 0.6 loss 0.3113 acc 0.000 sec 9
+[20:09:31] F_s994 epoch 8 phase 1 stage 1 hidden 0.7 loss 0.2686 acc 0.175 sec 9
+[20:09:44] F_s994 epoch 9 phase 1 stage 1 hidden 0.8 loss 0.2508 acc 0.375 sec 8
+[20:09:56] F_s994 epoch 10 phase 1 stage 1 hidden 0.9 loss 0.2140 acc 0.300 sec 8
+[20:10:10] F_s994 epoch 11 phase 1 stage 1 hidden 1.0 loss 0.2064 acc 0.000 sec 9
+[20:10:22] F_s994 epoch 12 phase 1 stage 2 hidden 1.0 loss 0.3174 acc 0.125 sec 8
+[20:10:34] F_s994 epoch 13 phase 1 stage 3 hidden 1.0 loss 0.4047 acc 0.425 sec 8
+[20:10:46] F_s994 epoch 14 phase 1 stage 4 hidden 1.0 loss 0.3716 acc 0.475 sec 8
+[20:11:14] F_s994 epoch 15 phase 1 stage 5 hidden 1.0 loss 0.2579 acc 0.500 sec 24
+[20:11:27] F_s994 epoch 16 phase 2 stage 5 hidden 0.0 loss 0.2481 acc 0.500 sec 8
+[20:11:46] F_s994 epoch 17 phase 2 stage 5 hidden 0.0 loss 0.2221 acc 0.500 sec 16
+[20:13:53] F_s994 done: learned
+[20:14:04] F_s994: start check passed
+[20:14:25] F_s994 epoch 1/2 loss 0.2212 sec 16 acc 0.525
+[20:14:45] F_s994 epoch 2/2 loss 0.2316 sec 16 acc 0.475
+[20:16:51] F_s994 done
+=== exit 0 2027-01-01T20:16:51-07:00
