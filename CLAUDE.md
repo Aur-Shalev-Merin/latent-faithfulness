@@ -63,6 +63,8 @@ driving it from their phone.
   Aswal et al., Qiu et al., Jia et al., Park et al. and Gatmiry et al.
 - Zou et al. (2602.01148) was checked on 2027-01-01 (main text and the proof of Theorem 5.1). Its "provable failure without a
   curriculum" assumes a training set made only of wrong thoughts. Do not write that our results disprove the theorem.
+- The anonymous ProsQA manuscript ("The Curriculum Is the Mechanism") was read on 2027-01-02. Do not cite its corruption results by
+  position: its Table A3 has accuracy at 97.0% with the last thought corrupted, and its Table A4 has 2.4%.
 - The full paper at this merge is the version for arXiv (v1). It includes round 14 and the corrections made after an
   independent AI review. The workshop version has neither.
 - Do not write that use never goes back to bypass: in round 7 it did during the curriculum (`src/check_reversals.py`).
